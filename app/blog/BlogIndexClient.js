@@ -10,13 +10,17 @@ const CATEGORIES = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Strategy', '
 export default function BlogIndexClient({ posts }) {
   const [active, setActive] = useState('All');
 
-  const { allPosts, featured, rest } = useMemo(() => {
+  const [search, setSearch] = useState('');
+  const { featured, rest, count, categories } = useMemo(() => {
     const allPosts = Array.isArray(posts) ? posts : [];
-    const filtered = active === 'All' ? allPosts : allPosts.filter(p => p.category === active);
-    const featured = allPosts.find(p => p.featured) || allPosts[0];
+    const term = search.trim().toLowerCase();
+    const categories = CATEGORIES.filter(cat => cat === 'All' || allPosts.some(p => p.category === cat));
+    const filtered = allPosts.filter(p => (active === 'All' || p.category === active) &&
+      [p.title, p.description, p.category].some(value => value?.toLowerCase().includes(term)));
+    const featured = active === 'All' && !term ? allPosts.find(p => p.featured) || allPosts[0] : null;
     const rest = filtered.filter(p => p.slug !== featured?.slug);
-    return { allPosts, featured, rest };
-  }, [posts, active]);
+    return { featured, rest, count: filtered.length, categories };
+  }, [posts, active, search]);
 
   return (
     <div style={{ minHeight: '100vh', background: '#080808', color: 'white', fontFamily: "'DM Sans', sans-serif" }}>
@@ -41,7 +45,10 @@ export default function BlogIndexClient({ posts }) {
 
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '48px 24px' }}>
 
-        {active === 'All' && featured && (
+        <input type="search" value={search} onChange={e => setSearch(e.target.value)}
+          aria-label="Search articles" placeholder="Search articles, e.g. liquidity"
+          style={{width:'100%',background:'#121212',border:'1px solid #777',color:'white',padding:'14px 16px',borderRadius:12,marginBottom:24,fontSize:16}} />
+        {featured && (
           <Link href={'/blog/' + featured.slug} style={{ textDecoration: 'none', display: 'block', marginBottom: '48px' }}>
             <div className="card" style={{ background: '#0C0C0C', border: '1px solid rgba(232,197,71,0.95)', borderRadius: '20px', overflow: 'hidden' }}>
               <div style={{ padding: '22px 32px 20px', background: 'linear-gradient(135deg, #111008 0%, #0F0F0E 60%, #0C0C0C 100%)', borderBottom: '1px solid rgba(212,168,67,0.22)' }}>
@@ -65,10 +72,10 @@ export default function BlogIndexClient({ posts }) {
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
           <h2 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '24px', color: 'white' }}>
-            ALL ARTICLES ({allPosts.length})
+            <span aria-live="polite">{active} articles ({count})</span>
           </h2>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {CATEGORIES.map(cat => (
+            {categories.map(cat => (
               <button type="button" key={cat} onClick={() => setActive(cat)} aria-pressed={active === cat} style={{
                 padding: '6px 14px', borderRadius: '100px',
                 border: '1px solid ' + (active === cat ? '#E8C547' : 'rgba(255,255,255,0.6)'),
@@ -83,7 +90,8 @@ export default function BlogIndexClient({ posts }) {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%,300px), 1fr))', gap: '16px' }}>
-          {rest.map(post => (
+          {!count && <p>No matching articles. <button type="button" style={{color:'#E8C547',textDecoration:'underline'}} onClick={() => { setSearch(''); setActive('All'); }}>Clear filters</button></p>}
+          {rest.map((post, index) => (
             <Link key={post.slug} href={'/blog/' + post.slug} style={{ textDecoration: 'none' }}>
               <div className="card" style={{ background: '#0C0C0C', border: '1px solid rgba(232,197,71,0.95)', borderRadius: '18px', overflow: 'hidden', height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ padding: '16px 20px 14px', background: 'linear-gradient(135deg, #111008 0%, #0E0E0E 100%)', borderBottom: '1px solid rgba(212,168,67,0.07)' }}>
@@ -93,9 +101,9 @@ export default function BlogIndexClient({ posts }) {
                   </div>
                   <h3 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '20px', color: 'white', lineHeight: 1.1, marginBottom: '10px' }}>{post.title}</h3>
                 </div>
-                <div style={{ height: '140px', overflow: 'hidden', background: '#090909', flexShrink: 0 }}>
+                {index < 6 && <div style={{ height: '140px', overflow: 'hidden', background: '#090909', flexShrink: 0 }}>
                   <ModuleBanner id={post.slug} title={post.title} label={post.category} width={300} height={140} />
-                </div>
+                </div>}
                 <div style={{ padding: '14px 20px 18px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                   <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.65, fontWeight: 300, marginBottom: '14px', flex: 1 }}>{post.description}</p>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

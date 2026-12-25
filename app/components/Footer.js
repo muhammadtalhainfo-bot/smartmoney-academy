@@ -52,7 +52,7 @@ export default function Footer() {
           {/* TOOLS */}
           <div>
             <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '10px', color: 'rgba(212,168,67,0.85)', letterSpacing: '0.15em', marginBottom: '16px' }}>TOOLS</div>
-            {[['/journal', 'Trade Journal'], ['/dashboard', 'Dashboard'], ['/practice', 'Daily Practice'], ['/strategies', 'Strategies'], ['/tools', 'Trading Tools'], ['/leaderboard', 'Leaderboard'], ['/certificate', 'Certificate'], ['/resources', 'Resources']].map(([href, label]) => (
+            {[['/pricing', 'Free vs Pro'], ['/journal', 'Trade Journal'], ['/dashboard', 'Dashboard'], ['/practice', 'Daily Practice'], ['/strategies', 'Strategies'], ['/tools', 'Trading Tools'], ['/leaderboard', 'Leaderboard'], ['/certificate', 'Certificate'], ['/resources', 'Resources']].map(([href, label]) => (
               <div key={href} style={{ marginBottom: '10px' }}>
                 <Link href={href} style={{ textDecoration: 'none', color: 'rgba(255,255,255,0.65)', fontSize: '13px', transition: 'color 0.2s' }} onMouseOver={e => e.target.style.color = '#E8C547'} onMouseOut={e => e.target.style.color = 'rgba(255,255,255,0.65)'}>{label}</Link>
               </div>
