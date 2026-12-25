@@ -276,6 +276,17 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        {!profile?.is_pro && (
+          <aside className="mb-8 rounded-xl border border-[#54492c] p-5" aria-label="Trading plan">
+            <h2 className="text-lg font-semibold text-white">Plan your next practice session</h2>
+            <p className="mt-2 text-sm text-gray-300">Choose one rule to test and write down when you would skip a setup.</p>
+            <div className="mt-4 flex flex-wrap gap-5 text-sm">
+              <Link className="text-[#E8C547] underline" href="/tools">Use the free checklist</Link>
+              <Link className="text-white underline" href="/pricing#preview">See a completed Pro example →</Link>
+            </div>
+          </aside>
+        )}
+
         {/* STATS ROW */}
         <div className="fade-up grid grid-cols-2 md:grid-cols-3 gap-4 mb-8" style={{ animationDelay: '0.1s' }}>
           {[
