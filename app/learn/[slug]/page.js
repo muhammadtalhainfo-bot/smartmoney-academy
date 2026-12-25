@@ -1,3 +1,4 @@
+import ChartStudy from '@/app/components/ChartStudy'
 import Link from 'next/link'
 import Navbar from '@/app/components/Navbar'
 import Footer from '@/app/components/Footer'
@@ -75,6 +76,7 @@ export default async function SEOGuide({ params }) {
           <strong style={{color:'#E8C547'}}>Educational note:</strong> ICT is a trading framework. Examples on this page are educational and do not guarantee a trading outcome. Test any rules before risking capital.
         </div>
 
+        <ChartStudy slug={slug} />
         {page.sections.map(([heading,body]) => (
           <section key={heading} style={{marginBottom:38}}>
             <h2 style={{fontSize:30,lineHeight:1.2,marginBottom:12}}>{heading}</h2>
@@ -92,6 +94,13 @@ export default async function SEOGuide({ params }) {
           </div>
         </section>
 
+        {['ict-trading-plan','ict-risk-management','how-to-backtest-ict','ict-2022-model'].includes(slug) && (
+          <aside style={{lineHeight:1.7,marginTop:28,color:'#d5d7da'}}>
+            <strong>Put one rule on paper.</strong> Write down what would make you skip a setup.
+            {' '}<Link style={{color:'#E8C547'}} href="/tools">Try the free checklist</Link> or{' '}
+            <Link style={{color:'#E8C547'}} href="/pricing#preview">preview the seven-part Pro plan</Link>.
+          </aside>
+        )}
         <section style={{borderTop:'1px solid rgba(255,255,255,.12)',paddingTop:30,marginTop:48}}>
           <h2 style={{fontSize:26}}>Continue learning</h2>
           <div style={{display:'flex',flexWrap:'wrap',gap:10,marginTop:16}}>

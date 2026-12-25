@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 310" width="940" height="620" font-family="Arial, sans-serif">
+<title>A useful journal entry. Separate the rule from the outcome. Before: Mark the prior high.. During: Record the closing price.. After: Did I follow my rule?.</title>
+<rect width="470" height="310" fill="#101315"/>
+<text x="22" y="29" fill="#e8c547" font-size="15" text-anchor="start" font-weight="400">ICT FLOW    /    STUDY EXAMPLE</text>
+<text x="22" y="66" fill="white" font-size="27" text-anchor="start" font-weight="700">A useful journal entry</text>
+<text x="22" y="94" fill="#b7c5d1" font-size="19" text-anchor="start" font-weight="400">Separate the rule from the outcome</text>
+<path d="M35 135 V264" stroke="#77642c" stroke-width="2"/>
+<circle cx="35" cy="135" r="8" fill="#e8c547"/>
+<text x="59" y="142" fill="#f2d478" font-size="19" text-anchor="start" font-weight="400">Before</text>
+<text x="144" y="142" fill="#e6ebf2" font-size="20" text-anchor="start" font-weight="400">Mark the prior high.</text>
+
+<circle cx="35" cy="199" r="8" fill="#e8c547"/>
+<text x="59" y="206" fill="#f2d478" font-size="19" text-anchor="start" font-weight="400">During</text>
+<text x="144" y="206" fill="#e6ebf2" font-size="20" text-anchor="start" font-weight="400">Record the closing price.</text>
+
+<circle cx="35" cy="263" r="8" fill="#e8c547"/>
+<text x="59" y="270" fill="#f2d478" font-size="19" text-anchor="start" font-weight="400">After</text>
+<text x="144" y="270" fill="#e6ebf2" font-size="20" text-anchor="start" font-weight="400">Did I follow my rule?</text>
+</svg>

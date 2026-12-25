@@ -16,7 +16,7 @@ const LEVEL_STYLE = {
 };
 
 // ─── Section component ───────────────────────────────────────────
-function Section({ section, index, diagramSrc, diagramAlt }) {
+function Section({ section, index }) {
   const [open, setOpen] = useState(index === 0);
 
 
@@ -58,6 +58,31 @@ function Quiz({ questions, lessonId }) {
   const [submitted, setSubmitted] = useState(false);
   const [completionState, setCompletionState] = useState('idle');
   const [completionMessage, setCompletionMessage] = useState('');
+  const draftKey = 'ictflow:quiz:' + lessonId;
+  function rememberAttempt() {
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify({
+        time: Date.now(), picks: questions.map((q, i) => [q.q, q.options[answers[i]]])
+      }));
+    } catch { /* Storage is optional. */ }
+  }
+
+  useEffect(() => {
+    if (window.location.hash !== '#quiz') return;
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(draftKey));
+      if (!draft || Date.now() - draft.time > 1800000 || draft.picks.length !== questions.length) return;
+      const choices = questions.map((q, i) => draft.picks[i][0] === q.q ? q.options.indexOf(draft.picks[i][1]) : -1);
+      if (choices.includes(-1)) return;
+      const frame = requestAnimationFrame(() => {
+        sessionStorage.removeItem(draftKey);
+        setAnswers({...choices});
+        document.getElementById('quiz')?.scrollIntoView();
+      });
+      return () => cancelAnimationFrame(frame);
+    } catch { /* Invalid or unavailable drafts leave a fresh quiz. */ }
+  }, [draftKey, questions]);
+
   const score = useMemo(
     () => submitted ? questions.filter((q, i) => answers[i] === q.answer).length : 0,
     [answers, questions, submitted]
@@ -73,7 +98,7 @@ function Quiz({ questions, lessonId }) {
 
       if (!session?.user || !session.access_token) {
         setCompletionState('auth_required');
-        setCompletionMessage('Sign in to save your completion and earn XP.');
+        setCompletionMessage('Sign in here, then resubmit your answers to save your progress.');
         return;
       }
 
@@ -103,7 +128,7 @@ function Quiz({ questions, lessonId }) {
 
       if (response.status === 401) {
         setCompletionState('auth_required');
-        setCompletionMessage('Your session has expired. Sign in again, then use Retry Save.');
+        setCompletionMessage('Your session has expired. Sign in again in this tab, then resubmit your answers.');
         return;
       }
 
@@ -235,7 +260,8 @@ function Quiz({ questions, lessonId }) {
             <div className="flex flex-col sm:flex-row gap-2 justify-center mt-4">
               {completionState === 'auth_required' ? (
                 <Link
-                  href={`/auth?next=/lesson/${lessonId}`}
+                  onClick={rememberAttempt}
+                  href={`/auth?next=/lesson/${lessonId}%23quiz`}
                   className="px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider"
                   style={{ background: 'linear-gradient(135deg,#D4A843,#F0C96A)', color: '#080808', fontWeight: 700, textDecoration: 'none' }}
                 >
@@ -271,7 +297,7 @@ function Quiz({ questions, lessonId }) {
 }
 
 // ─── Main page ───────────────────────────────────────────────────
-export default function LessonClient({ lesson, lessonId, moduleDiagramSrc }) {
+export default function LessonClient({ lesson, lessonId, moduleDiagramSrc, diagramAlt, diagramNote }) {
   const [shareMessage, setShareMessage] = useState('');
 
   // Lessons are fully public — no auth required for reading
@@ -379,6 +405,7 @@ export default function LessonClient({ lesson, lessonId, moduleDiagramSrc }) {
         {/* ── Intro ── */}
         <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg2)] mb-8">
           <p className="text-gray-300 leading-relaxed" style={{ fontWeight: 300 }}>{lesson.intro}</p>
+          <a href="#quiz" className="inline-block mt-4 text-sm underline text-[#E8C547]">Jump to the knowledge check · 70% to pass</a>
         </div>
 
 
@@ -389,15 +416,15 @@ export default function LessonClient({ lesson, lessonId, moduleDiagramSrc }) {
         <div className="mb-8 rounded-2xl overflow-hidden border border-[var(--border)]" style={{ background: '#0F0F0F' }}>
           <Image
             src={moduleDiagramSrc}
-            alt={lesson.title + '  --  ICT concept diagram'}
-            width={1200}
-            height={380}
+            alt={diagramAlt || lesson.title + ' — ICT concept diagram'}
+            width={diagramAlt ? 940 : 1200}
+            height={diagramAlt ? 620 : 710}
             sizes="(max-width: 768px) 100vw, 896px"
-            style={{ width: '100%', height: '380px', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
+            style={{ width: '100%', height: 'auto', objectFit: 'contain', objectPosition: 'center', display: 'block' }}
             onError={(e) => { e.currentTarget.parentElement.style.display = 'none'; }}
           />
           <div className="px-4 py-3 border-t border-[var(--border)]">
-            <p className="font-mono-custom text-xs text-gray-500">{lesson.imageCaption}</p>
+            <p className="font-mono-custom text-sm text-gray-300">{diagramNote || lesson.imageCaption}</p>
           </div>
         </div>
 
@@ -409,14 +436,12 @@ export default function LessonClient({ lesson, lessonId, moduleDiagramSrc }) {
               key={i}
               section={section}
               index={i}
-              diagramSrc={i === 0 ? moduleDiagramSrc : null}
-              diagramAlt={`${lesson.title} ICT concept diagram`}
             />
           ))}
         </div>
 
         {/* ── Quiz ── */}
-        <div className="mb-10">
+        <div id="quiz" style={{scrollMarginTop:86}} className="mb-10">
           <div className="font-mono-custom text-xs text-[var(--gold)] tracking-widest uppercase mb-5">{'// Test Your Understanding'}</div>
           <Quiz questions={lesson.quiz} lessonId={lessonId} />
         </div>

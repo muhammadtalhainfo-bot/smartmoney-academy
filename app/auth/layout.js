@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Sign In — ICT Flow',
+  title: 'Account access',
   description: 'Sign in or create your free ICT Flow account. Access your lessons, journal and progress dashboard.',
   robots: { index: false, follow: false },
   openGraph: {

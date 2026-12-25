@@ -177,7 +177,7 @@ export async function POST(req) {
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${baseUrl}/dashboard?upgraded=true`,
-      cancel_url: `${baseUrl}/pricing?cancelled=true`,
+      cancel_url: `${baseUrl}/pricing?cancelled=true&plan=${[process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE, process.env.STRIPE_YEARLY_PRICE_ID].includes(priceId) ? 'annual' : 'monthly'}`,
       metadata,
       subscription_data: { metadata },
       allow_promotion_codes: true,

@@ -1,3 +1,4 @@
+import ChartStudy from '@/app/components/ChartStudy'
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
@@ -109,26 +110,17 @@ export default function HomePage() {
         <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'1px', background:'linear-gradient(90deg, transparent, rgba(232,197,71,0.3), transparent)' }} />
       </section>
 
-      {/* ── WHY FREE ── */}
-      <section style={{ position:'relative', zIndex:10, background:'#0A0A0A', borderBottom:'1px solid rgba(232,197,71,0.1)', padding:'48px 24px' }}>
-        <div style={{ maxWidth:'900px', margin:'0 auto' }}>
-          <div style={{ textAlign:'center', marginBottom:'32px' }}>
-            <span style={{ fontFamily:'DM Mono,monospace', fontSize:'11px', color:'#D8B94F', letterSpacing:'0.15em' }}>{'// WHY IS IT FREE?'}</span>
-          </div>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(240px, 1fr))', gap:'16px' }}>
-            {[
-              { icon:'📖', title:'Knowledge, organized', desc:'ICT and SMC concepts are widely available in fragmented formats. ICT Flow turns them into a structured study path with practice and review tools.' },
-
-              { icon:'⚡', title:'Pro plan for serious traders', desc:'Advanced traders can unlock extra tools with Pro. But every lesson, every module? Always free.' },
-            ].map((item, i) => (
-              <div key={i} className="card-hover" style={{ padding:'20px', borderRadius:'14px', background:'rgba(232,197,71,0.02)' }}>
-                <div style={{ fontSize:'22px', marginBottom:'10px' }}>{item.icon}</div>
-                <div style={{ fontWeight:600, fontSize:'14px', color:'white', marginBottom:'6px' }}>{item.title}</div>
-                <div style={{ fontSize:'13px', color:'#C5CCD6', lineHeight:1.6, fontWeight:300 }}>{item.desc}</div>
-              </div>
-            ))}
-          </div>
+      <section aria-labelledby="study-title" style={{position:'relative',zIndex:1,display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,340px),1fr))',alignItems:'center',gap:'clamp(22px,4vw,56px)',maxWidth:1120,margin:'auto',padding:'54px 24px 24px'}}>
+        <div>
+          <p style={{color:'#E8C547',font:'12px DM Mono,monospace',letterSpacing:2}}>FREE EXERCISE · 01</p>
+          <h2 id="study-title" className="font-display" style={{fontSize:'clamp(40px,5vw,66px)',lineHeight:1.04,margin:'16px 0'}}>Can you spot a liquidity sweep?</h2>
+          <p style={{color:'#d0d5db',fontSize:17,lineHeight:1.65,marginBottom:18}}>The dashed line marks an earlier high. Compare the thin wick with the wider candle body, then check your answer.</p>
+          <Link href="/learn/ict-liquidity" style={{color:'#E8C547',fontWeight:600}}>Read the liquidity guide →</Link>
+          <p style={{marginTop:22,fontSize:15,lineHeight:1.6,color:'#c2c9d1'}}>All lessons are free. Want a written routine for your chart reviews?{' '}
+            <Link href="/pricing#preview" style={{textDecoration:'underline',color:'white'}}>Preview the Pro trading plan</Link>
+          </p>
         </div>
+        <ChartStudy slug="ict-liquidity" />
       </section>
 
       {/* ── HOW IT WORKS ── */}

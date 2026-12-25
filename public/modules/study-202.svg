@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 310" width="940" height="620" font-family="Arial, sans-serif">
+<title>Gold and exposure. Effect of a $2 move per troy ounce. 1 oz: $2. 5 oz: $10. 10 oz: $20.</title>
+<rect width="470" height="310" fill="#101315"/>
+<text x="22" y="29" fill="#e8c547" font-size="15" text-anchor="start" font-weight="400">ICT FLOW    /    STUDY EXAMPLE</text>
+<text x="22" y="66" fill="white" font-size="27" text-anchor="start" font-weight="700">Gold and exposure</text>
+<text x="22" y="94" fill="#b7c5d1" font-size="19" text-anchor="start" font-weight="400">Effect of a $2 move per troy ounce</text>
+<text x="22" y="131" fill="#e6ebf2" font-size="20" text-anchor="start" font-weight="400">1 oz</text>
+<text x="447" y="131" fill="#f2d478" font-size="21" text-anchor="end" font-weight="700">$2</text>
+<rect x="22" y="141" width="425" height="12" rx="6" fill="#293238"/>
+<rect x="22" y="141" width="42.5" height="12" rx="6" fill="#66d3be"/>
+<text x="22" y="195" fill="#e6ebf2" font-size="20" text-anchor="start" font-weight="400">5 oz</text>
+<text x="447" y="195" fill="#f2d478" font-size="21" text-anchor="end" font-weight="700">$10</text>
+<rect x="22" y="205" width="425" height="12" rx="6" fill="#293238"/>
+<rect x="22" y="205" width="212.5" height="12" rx="6" fill="#66d3be"/>
+<text x="22" y="259" fill="#e6ebf2" font-size="20" text-anchor="start" font-weight="400">10 oz</text>
+<text x="447" y="259" fill="#f2d478" font-size="21" text-anchor="end" font-weight="700">$20</text>
+<rect x="22" y="269" width="425" height="12" rx="6" fill="#293238"/>
+<rect x="22" y="269" width="425.0" height="12" rx="6" fill="#e8c547"/>
+</svg>

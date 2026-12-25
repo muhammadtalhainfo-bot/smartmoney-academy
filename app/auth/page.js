@@ -7,7 +7,7 @@ import { createClient } from '@/lib/supabase';
 import { trackEvent, trackLogin, trackSignUp } from '@/lib/analytics';
 import { CURRICULUM_STATS } from '@/lib/curriculum';
 function AuthPageInner() {
-  const [isLogin, setIsLogin] = useState(true);
+
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -20,6 +20,7 @@ function AuthPageInner() {
   const [forgotSent, setForgotSent] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [isLogin, setIsLogin] = useState(searchParams?.get('mode') !== 'signup');
   const requestedRedirect = searchParams?.get('redirect') || searchParams?.get('next') || '';
   function safeRedirect(value, fallback = '/dashboard') {
     if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return fallback;
@@ -146,10 +147,13 @@ function AuthPageInner() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#080808', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'DM Sans', sans-serif", padding: '24px', flexDirection: 'column' }}>
-      <h1 className="font-display text-4xl md:text-6xl text-white mb-8 text-center">Sign In</h1>
+      <h1 className="font-display text-4xl md:text-6xl text-white mb-8 text-center">{showForgot ? 'Reset password' : isLogin ? 'Sign In' : 'Create account'}</h1>
+      {requestedRedirect.startsWith('/pricing?plan=') && !showForgot && (
+        <p style={{color:'#e8c547',textAlign:'center',marginBottom:24}}>Continue to review your {requestedRedirect.endsWith('annual') ? 'annual' : 'monthly'} Pro plan. Signing in is free.</p>
+      )}
       <style>{`
 
-        .auth-input { background: #141414; border: 1px solid #E8C547; border-radius: 10px; color: #F5F5F5; padding: 12px 16px; font-size: 15px; font-family: 'DM Sans', sans-serif; outline: none; width: 100%; transition: border-color 0.2s; }
+        .auth-input { background: #141414; border: 1px solid #E8C547; border-radius: 10px; color: #F5F5F5; padding: 12px 16px; font-size: 15px; font-family: 'DM Sans', sans-serif; outline-offset: 3px; width: 100%; transition: border-color 0.2s; }
         .auth-input:focus { border-color: #E8C547; }
         .auth-input::placeholder { color: #B9C1CC; }
       `}</style>

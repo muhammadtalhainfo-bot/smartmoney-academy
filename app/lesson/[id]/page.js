@@ -26,6 +26,8 @@ export default async function LessonPage({ params }) {
       lesson={lesson}
       lessonId={lessonId}
       moduleDiagramSrc={moduleDiagramSrc}
+      diagramAlt={curriculumModule?.imageAlt}
+      diagramNote={curriculumModule?.imageNote}
     />
   );
 }

@@ -20,7 +20,7 @@ const FREE_FEATURES = [
 
 const PRO_FEATURES = [
   { text: 'Everything in Free', included: true },
-  { text: 'Certificate of completion', included: true },
+  { text: 'Certificate after completing all modules', included: true },
   { text: 'Professional trading-plan template', included: true },
   { text: 'Ad-free learning experience', included: true },
   { text: 'Cancel anytime', included: true },
@@ -29,7 +29,7 @@ const PRO_FEATURES = [
 const FAQS = [
   { q: 'Can I try before I pay?', a: `Yes — all ${CURRICULUM_STATS.moduleCount} modules are free with no credit card required. Sign up and start learning immediately.` },
   { q: 'What payment methods do you accept?', a: 'Payments are processed securely through Stripe. The checkout page shows the payment methods currently available for your region and plan.' },
-  { q: 'Can I cancel anytime?', a: 'Absolutely. Cancel with one click from your dashboard. No questions asked, no cancellation fees.' },
+  { q: 'Can I cancel anytime?', a: 'Absolutely. Open billing from your dashboard to manage your subscription. No questions asked, no cancellation fees.' },
   { q: 'Is this suitable for complete beginners?', a: 'Yes. The curriculum starts from zero — market structure basics — and progressively builds to advanced ICT models. No prior trading knowledge needed.' },
   { q: 'What is ICT / Smart Money Concepts?', a: "ICT (Inner Circle Trader) is a trading methodology associated with Michael Huddleston. It uses concepts such as market structure, liquidity, price imbalance and time-based market analysis." },
   { q: 'Do I get lifetime access?', a: 'Pro is a monthly or annual subscription. As long as your subscription is active, you get the premium tools and ad-free experience included in the plan.' },
@@ -43,7 +43,11 @@ export default function PricingPage() {
   const [checkoutError, setCheckoutError] = useState('');
 
   useEffect(() => {
-    trackEvent('pricing_view', { page: 'pricing' });
+    const query = new URLSearchParams(window.location.search);
+    const yearly = query.get('plan') === 'annual';
+    const frame = requestAnimationFrame(() => setAnnual(yearly));
+    trackEvent('pricing_view', { page: 'pricing', plan: yearly ? 'annual' : 'monthly' });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   async function handleCheckout() {
@@ -51,7 +55,7 @@ export default function PricingPage() {
     setCheckoutError('');
     try {
       const plan = annual ? 'annual' : 'monthly';
-      trackCheckoutStart(plan);
+      trackEvent('pro_plan_selected', { plan });
       const priceId = annual
         ? process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE
         : process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE;
@@ -69,12 +73,14 @@ export default function PricingPage() {
       });
 
       if (res.status === 401) {
-        router.push('/auth?redirect=/pricing');
+        trackEvent('checkout_login_required', { plan });
+        router.push('/auth?redirect=' + encodeURIComponent('/pricing?plan=' + plan));
         return;
       }
 
       const data = await res.json();
       if (data.url) {
+        trackCheckoutStart(plan);
         window.location.href = data.url;
       } else {
         setCheckoutError(data.error || 'Something went wrong. Please try again.');
@@ -115,14 +121,15 @@ export default function PricingPage() {
             SIMPLE PRICING
           </div>
           <h1 className="font-display" style={{ fontSize: 'clamp(48px, 9vw, 88px)', lineHeight: 1, marginBottom: '16px' }}>
-            <span className="shine">INVEST IN YOUR</span><br />
-            <span style={{ color: 'white' }}>TRADING EDGE</span>
+            <span className="shine">LEARN FOR FREE.</span><br />
+            <span style={{ color: 'white' }}>PLAN WITH PRO.</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '16px', lineHeight: 1.7, fontWeight: 300, marginBottom: '40px' }}>
-            All {CURRICULUM_STATS.moduleCount} modules are free. Upgrade when you want premium tools and an ad-free experience.
+            Study all {CURRICULUM_STATS.moduleCount} modules for free. Pro adds a seven-part trading plan, ad-free study and a certificate after you complete every module.
+            {' '}<a href="#preview" style={{color:'#E8C547',textDecoration:'underline'}}>See a sample plan</a>
           </p>
 
-          {/* BILLING TOGGLE */}
+          <div id="plans" style={{scrollMarginTop:90}} />
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '14px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '100px', padding: '6px 8px' }}>
             <button type="button" onClick={() => setAnnual(false)} aria-pressed={!annual} style={{ padding: '8px 20px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em', transition: 'all 0.2s', background: !annual ? '#E8C547' : 'transparent', color: !annual ? 'black' : 'rgba(255,255,255,0.85)' }}>
               MONTHLY
@@ -136,7 +143,7 @@ export default function PricingPage() {
       </section>
 
       {/* PRICING CARDS */}
-      <section style={{ maxWidth: '900px', margin: '0 auto', padding: '0 24px 80px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px', alignItems: 'start' }}>
+      <section style={{ scrollMarginTop: 90, maxWidth: '900px', margin: '0 auto', padding: '0 24px 80px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px', alignItems: 'start' }}>
 
         {/* FREE */}
         <div className="card-free" style={{ borderRadius: '20px', padding: '36px' }}>
@@ -147,14 +154,14 @@ export default function PricingPage() {
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '13px', marginBottom: '28px', lineHeight: 1.6 }}>
             Start your ICT journey with the fundamentals. No credit card required.
           </p>
-          <Link href="/auth" style={{ display: 'block', textAlign: 'center', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)', background: 'transparent', color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', marginBottom: '28px', transition: 'all 0.2s' }}
+          <Link href="/auth?mode=signup" style={{ display: 'block', textAlign: 'center', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)', background: 'transparent', color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', marginBottom: '28px', transition: 'all 0.2s' }}
             onMouseOver={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.6)'; e.currentTarget.style.color = 'white'; }}
             onMouseOut={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'; e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; }}>
             GET STARTED FREE →
           </Link>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {FREE_FEATURES.map((f, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', opacity: f.included ? 1 : 0.3 }}>
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', opacity: f.included ? 1 : 0.8 }}>
                 <span style={{ fontSize: '14px', color: f.included ? '#34D399' : 'rgba(255,255,255,0.85)', flexShrink: 0 }}>{f.included ? '✓' : '✗'}</span>
                 <span style={{ fontSize: '13px', color: f.included ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.6)', textDecoration: f.included ? 'none' : 'none' }}>{f.text}</span>
               </div>
@@ -182,7 +189,7 @@ export default function PricingPage() {
             </div>
           )}
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '13px', marginBottom: '28px', lineHeight: 1.6 }}>
-            Premium tools and an ad-free study experience for deeper study and review.
+            Define your setup, risk limits and reasons to skip a trade. Review the same rules after each session.
           </p>
 
           <button type="button" style={{ display: 'block', width: '100%', textAlign: 'center', padding: '15px', borderRadius: '10px', border: 'none', background: 'linear-gradient(135deg,#E8C547,#8A6B28)', color: 'black', fontFamily: 'DM Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', fontWeight: 600, cursor: 'pointer', marginBottom: '28px', transition: 'opacity 0.2s' }}
@@ -209,15 +216,25 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* SOCIAL PROOF */}
-      <section style={{ borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)', padding: '40px 24px', background: 'rgba(255,255,255,0.01)' }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '32px', textAlign: 'center' }}>
-          {[['Free', 'Learning Access'], ['38', 'ICT Modules'], ['89', 'Glossary Terms'], ['Free', 'To Start']].map(([val, label]) => (
-            <div key={label}>
-              <div className="font-display shine" style={{ fontSize: '48px', lineHeight: 1 }}>{val}</div>
-              <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '10px', color: 'rgba(255,255,255,0.65)', letterSpacing: '0.15em', marginTop: '6px' }}>{label}</div>
-            </div>
-          ))}
+      <section id="preview" aria-labelledby="preview-heading" style={{maxWidth:900,scrollMarginTop:90,margin:'0 auto 32px',padding:'0 24px'}}>
+        <div style={{padding:'clamp(18px,4vw,36px)',border:'1px solid #484336',borderRadius:18,background:'#111'}}>
+          <p style={{color:'#E8C547',font:'12px DM Mono,monospace',letterSpacing:1.5}}>PRO TEMPLATE · FILLED EXAMPLE</p>
+          <h2 id="preview-heading" className="font-display" style={{fontSize:40,lineHeight:1.1,margin:'14px 0'}}>A plan for a replay session</h2>
+          <p style={{lineHeight:1.65,color:'#cbd2db'}}>Here is how a student might fill out three sections. The full template also covers your profile, markets, schedule and goals.</p>
+          <dl style={{margin:'20px 0'}}>
+            {[
+              ['03','Setup','Mark the previous high before replay. Record whether the next candle closes above it or back below.'],
+              ['04','Risk','Practice in replay only. End the exercise after two examples.'],
+              ['06','Psychology','If I change my rule after seeing the result, flag the example and repeat it with a fresh chart.']
+            ].map(([id,label,value]) => <div key={id} style={{padding:'14px 0',borderTop:'1px solid #343434'}}>
+              <dt style={{color:'#E8C547',fontWeight:600}}>{id} · {label}</dt>
+              <dd style={{margin:'5px 0 0',lineHeight:1.6,color:'#e2e6ea'}}>{value}</dd>
+            </div>)}
+          </dl>
+          <div style={{display:'flex',gap:22,flexWrap:'wrap'}}>
+            <a href="#plans" style={{color:'#E8C547',fontWeight:700}}>Compare plans →</a>
+            <Link href="/tools" style={{color:'white',textDecoration:'underline'}}>Try the free checklist</Link>
+          </div>
         </div>
       </section>
 
@@ -250,7 +267,7 @@ export default function PricingPage() {
         <div style={{ maxWidth: '500px', margin: '0 auto', padding: '48px', background: 'rgba(212,168,67,0.04)', border: '1px solid rgba(232,197,71,0.95)', borderRadius: '20px' }}>
           <div className="font-display shine" style={{ fontSize: '40px', marginBottom: '12px' }}>START FREE TODAY</div>
           <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '14px', marginBottom: '24px', fontWeight: 300 }}>No credit card. No commitment. Just ICT education.</p>
-          <Link href="/auth" style={{ display: 'inline-block', padding: '14px 36px', background: 'linear-gradient(135deg,#E8C547,#8A6B28)', borderRadius: '10px', color: 'black', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', fontWeight: 600 }}>
+          <Link href="/auth?mode=signup" style={{ display: 'inline-block', padding: '14px 36px', background: 'linear-gradient(135deg,#E8C547,#8A6B28)', borderRadius: '10px', color: 'black', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', fontWeight: 600 }}>
             CREATE FREE ACCOUNT →
           </Link>
         </div>
