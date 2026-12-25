@@ -16,7 +16,7 @@ const LEVEL_STYLE = {
 };
 
 // ─── Section component ───────────────────────────────────────────
-function Section({ section, index, diagramSrc, diagramAlt }) {
+function Section({ section, index }) {
   const [open, setOpen] = useState(index === 0);
 
 
@@ -297,7 +297,7 @@ function Quiz({ questions, lessonId }) {
 }
 
 // ─── Main page ───────────────────────────────────────────────────
-export default function LessonClient({ lesson, lessonId, moduleDiagramSrc }) {
+export default function LessonClient({ lesson, lessonId, moduleDiagramSrc, diagramAlt, diagramNote }) {
   const [shareMessage, setShareMessage] = useState('');
 
   // Lessons are fully public — no auth required for reading
@@ -416,15 +416,15 @@ export default function LessonClient({ lesson, lessonId, moduleDiagramSrc }) {
         <div className="mb-8 rounded-2xl overflow-hidden border border-[var(--border)]" style={{ background: '#0F0F0F' }}>
           <Image
             src={moduleDiagramSrc}
-            alt={lesson.title + '  --  ICT concept diagram'}
-            width={1200}
-            height={380}
+            alt={diagramAlt || lesson.title + ' — ICT concept diagram'}
+            width={diagramAlt ? 940 : 1200}
+            height={diagramAlt ? 620 : 710}
             sizes="(max-width: 768px) 100vw, 896px"
             style={{ width: '100%', height: 'auto', objectFit: 'contain', objectPosition: 'center', display: 'block' }}
             onError={(e) => { e.currentTarget.parentElement.style.display = 'none'; }}
           />
           <div className="px-4 py-3 border-t border-[var(--border)]">
-            <p className="font-mono-custom text-xs text-gray-500">{lesson.imageCaption}</p>
+            <p className="font-mono-custom text-sm text-gray-300">{diagramNote || lesson.imageCaption}</p>
           </div>
         </div>
 
@@ -436,8 +436,6 @@ export default function LessonClient({ lesson, lessonId, moduleDiagramSrc }) {
               key={i}
               section={section}
               index={i}
-              diagramSrc={i === 0 ? moduleDiagramSrc : null}
-              diagramAlt={`${lesson.title} ICT concept diagram`}
             />
           ))}
         </div>
