@@ -60,7 +60,7 @@ const glossaryCount = glossaryTerms.length;
 const publicCountFiles = [
   ['app/page.js', fs.readFileSync('app/page.js', 'utf8')],
   ['app/about/page.js', fs.readFileSync('app/about/page.js', 'utf8')],
-  ['app/pricing/page.js', fs.readFileSync('app/pricing/page.js', 'utf8')],
+  ['app/pricing/PricingClient.js', fs.readFileSync('app/pricing/PricingClient.js', 'utf8')],
   ['app/admin/page.js', fs.readFileSync('app/admin/page.js', 'utf8')],
 ];
 for (const [label, content] of publicCountFiles) {
@@ -94,3 +94,4 @@ if (errors.length) {
 }
 
 console.log(`SEO guide quality guard passed for ${slugs.length} guides: metadata fields, worked examples, FAQs, and related-guide targets are present.`);
+

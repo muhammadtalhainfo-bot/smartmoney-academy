@@ -1,3 +1,4 @@
+import { billingReady, matchesOffer } from '@/lib/billing-ready';
 import Stripe from 'stripe';
 import { customerHasEntitledSubscription } from '@/lib/stripe-subscriptions';
 import { createHash } from 'node:crypto';
@@ -56,31 +57,24 @@ async function ensureStripeCustomer(stripe, admin, profile, user) {
     (candidate) => candidate.metadata?.ictflow_user_id === user.id
   );
 
-  if (!customer) {
-    const unassigned = customers.data.filter(
-      (candidate) => !candidate.metadata?.ictflow_user_id
-    );
-    if (unassigned.length === 1) customer = unassigned[0];
-  }
-
+  // Email alone does not establish ownership of a billing profile.
   if (!customer) {
     customer = await stripe.customers.create(
       { email, metadata: { ictflow_user_id: user.id } },
       { idempotencyKey: 'ictflow-customer-' + hashUserKey(user.id) }
     );
-  } else if (customer.metadata?.ictflow_user_id !== user.id) {
-    customer = await stripe.customers.update(customer.id, {
-      metadata: { ...customer.metadata, ictflow_user_id: user.id },
-    });
   }
 
   const { error: profileUpdateError } = await admin
     .from('profiles')
     .update({ stripe_customer_id: customer.id })
-    .eq('id', user.id);
+    .eq('id', user.id)
+    .is('stripe_customer_id', null)
+    .select('id')
+    .single();
 
   if (profileUpdateError) {
-    console.error('Stripe customer link failed:', profileUpdateError);
+    throw new Error('Could not save Stripe customer link.');
   }
 
   return customer.id;
@@ -107,11 +101,8 @@ export async function POST(req) {
 
     const priceId = typeof body.priceId === 'string' ? body.priceId.trim() : '';
 
-    if (!process.env.STRIPE_SECRET_KEY) {
-      return privateJson({ error: 'Payment is not configured.' }, { status: 500 });
-    }
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      return privateJson({ error: 'Authentication is not configured.' }, { status: 500 });
+    if (!billingReady()) {
+      return privateJson({ code: 'billing_paused', error: 'New Pro subscriptions are temporarily unavailable.' }, { status: 503 });
     }
     if (!priceId || !allowedPriceIds().includes(priceId)) {
       return privateJson({ error: 'Invalid subscription plan.' }, { status: 400 });
@@ -155,12 +146,20 @@ export async function POST(req) {
     }
 
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { timeout: 20_000 });
-    const { data: profile } = await supabase
+    const annual = [process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE, process.env.STRIPE_YEARLY_PRICE_ID].includes(priceId);
+    const price = await stripe.prices.retrieve(priceId);
+    if (!matchesOffer(price, annual, process.env.VERCEL_ENV === 'production')) {
+      return privateJson({ code: 'billing_paused', error: 'We could not verify the subscription price.' }, { status: 503 });
+    }
+    const { data: profile, error: lookupError } = await admin
       .from('profiles')
       .select('stripe_customer_id')
       .eq('id', user.id)
       .maybeSingle();
 
+    if (lookupError || !profile) {
+      return privateJson({ error: 'Unable to verify your billing profile. Please retry later.' }, { status: 503 });
+    }
     const stripeCustomerId = await ensureStripeCustomer(stripe, admin, profile, user);
     const hasActiveSubscription = await customerHasEntitledSubscription(stripe, stripeCustomerId);
     if (hasActiveSubscription) {
@@ -177,7 +176,7 @@ export async function POST(req) {
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${baseUrl}/dashboard?upgraded=true`,
-      cancel_url: `${baseUrl}/pricing?cancelled=true&plan=${[process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE, process.env.STRIPE_YEARLY_PRICE_ID].includes(priceId) ? 'annual' : 'monthly'}`,
+      cancel_url: `${baseUrl}/pricing?cancelled=true&plan=${annual ? 'annual' : 'monthly'}`,
       metadata,
       subscription_data: { metadata },
       allow_promotion_codes: true,
