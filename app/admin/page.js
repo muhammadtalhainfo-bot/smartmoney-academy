@@ -469,17 +469,21 @@ function BlogSection({ adminDbClient = adminDb }) {
   const [search, setSearch] = useState('');
   const [filterCat, setFilterCat] = useState('all');
 
-  const load = useCallback(async () => {
-    try {
-      const { data } = await adminDbClient('blog.list');
-      if (data) setPosts(data);
-    } catch (error) {
+  const load = useCallback((signal) => {
+    return Promise.resolve().then(() => adminDbClient('blog.list')).then(({ data }) => {
+      if (!signal?.aborted && data) setPosts(data);
+    }).catch(error => {
+      if (signal?.aborted) return;
       console.error('Admin blog load failed:', error);
       setMsg({ text: 'Unable to load blog posts.', type: 'error' });
-    }
+    });
   }, [adminDbClient]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const controller = new AbortController();
+    load(controller.signal);
+    return () => controller.abort();
+  }, [load]);
 
   const filtered = posts.filter(p => {
     const q = search.toLowerCase();
