@@ -5,7 +5,20 @@ import Script from 'next/script';
 
 const CONSENT_KEY = 'cookies_accepted';
 const CONSENT_EVENT = 'ictflow-cookie-consent';
+
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || '';
+
+export function AdSenseScript({ onReady, onError }) {
+  return (
+    <>
+      {ADSENSE_CLIENT ? (
+        <Script async crossOrigin="anonymous" strategy="afterInteractive"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          onReady={onReady} onError={onError} />
+      ) : null}
+    </>
+  );
+}
 
 export default function ThirdPartyScripts() {
   const [consent, setConsent] = useState(false);
@@ -37,15 +50,6 @@ export default function ThirdPartyScripts() {
         gtag('js', new Date());
         gtag('config', 'G-HRGZYFXQ5W');
       `}</Script>
-
-      {ADSENSE_CLIENT ? (
-        <Script
-          strategy="lazyOnload"
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
-      ) : null}
 
       <Script
         src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"

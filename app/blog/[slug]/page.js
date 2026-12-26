@@ -7,6 +7,7 @@ import { getPublishedBlogPosts } from '@/lib/blog-data';
 import { getRelatedBlogPosts } from '@/lib/related-blog-posts';
 import { serializeJsonLd } from '@/lib/jsonld';
 import { CURRICULUM_STATS } from '@/lib/curriculum';
+import ReplayExample from '../ReplayExample';
 import ArticlePractice from '../ArticlePractice';
 import { getArticlePractice } from '@/lib/article-practice';
 import AdSlot from '@/app/components/AdSlot';
@@ -47,6 +48,19 @@ function renderContent(content) {
     });
   }
   return null;
+}
+
+function ArticleBody({ content }) {
+  const blocks = renderContent(content)?.filter(Boolean) || [];
+  if (blocks.length < 5) return <div>{blocks}</div>;
+  const split = Math.floor(blocks.length / 2);
+  return (
+    <div>
+      {blocks.slice(0, split)}
+      <AdSlot />
+      {blocks.slice(split)}
+    </div>
+  );
 }
 
 export const revalidate = 300;
@@ -218,9 +232,8 @@ export default async function BlogPost({ params }) {
           </p>
         </div>
 
-        <AdSlot />
-
-        <div>{renderContent(post.content)}</div>
+        <ArticleBody key={post.slug} content={post.content} />
+        <ReplayExample slug={post.slug} />
         {practice && <ArticlePractice key={post.slug} practice={practice} />}
 
         {relatedPosts.length > 0 && (

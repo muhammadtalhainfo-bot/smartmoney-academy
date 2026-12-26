@@ -14,15 +14,19 @@ export default function CookieBanner() {
     } catch {
       setShow(true);
     }
+    const reopen = () => setShow(true);
+    window.addEventListener('ictflow-cookie-settings', reopen);
+    return () => window.removeEventListener('ictflow-cookie-settings', reopen);
   }, []);
 
   const setConsent = (accepted) => {
     try {
-      if (accepted) localStorage.setItem('cookies_accepted', 'true');
-      else localStorage.setItem('cookies_declined', 'true');
+      localStorage.removeItem(accepted ? 'cookies_declined' : 'cookies_accepted');
+      localStorage.setItem(accepted ? 'cookies_accepted' : 'cookies_declined', 'true');
     } catch {}
     setShow(false);
     window.dispatchEvent(new Event('ictflow-cookie-consent'));
+    if (!accepted && window.location.pathname === '/cookies') window.location.reload();
   };
 
   const accept = () => setConsent(true);

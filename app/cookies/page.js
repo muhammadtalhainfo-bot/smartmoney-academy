@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import CookieSettings from '../components/CookieSettings';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
 
@@ -28,6 +28,7 @@ export default function CookiesPage() {
         <div style={{ marginBottom: '40px' }}>
           <h2 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '28px', color: '#E8C547', marginBottom: '12px', letterSpacing: '0.05em' }}>Managing Cookies</h2>
           <p style={{ color: 'rgba(255,255,255,0.65)', lineHeight: '1.8', fontSize: '15px' }}>You can control cookies through your browser settings and any consent controls presented on the site. Disabling some cookies may affect login, analytics, or advertising functionality. In regions where additional consent is required for personalized advertising, ICT Flow must use the applicable Google-supported consent tooling before personalized ads are served.</p>
+          <CookieSettings />
         </div>
         <div style={{ marginBottom: '40px' }}>
           <h2 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '28px', color: '#E8C547', marginBottom: '12px', letterSpacing: '0.05em' }}>Contact</h2>
