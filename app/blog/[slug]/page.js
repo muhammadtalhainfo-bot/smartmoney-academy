@@ -7,6 +7,8 @@ import { getPublishedBlogPosts } from '@/lib/blog-data';
 import { getRelatedBlogPosts } from '@/lib/related-blog-posts';
 import { serializeJsonLd } from '@/lib/jsonld';
 import { CURRICULUM_STATS } from '@/lib/curriculum';
+import ArticlePractice from '../ArticlePractice';
+import { getArticlePractice } from '@/lib/article-practice';
 import AdSlot from '@/app/components/AdSlot';
 
 function renderContent(content) {
@@ -130,6 +132,7 @@ export default async function BlogPost({ params }) {
 
   const canonical = `https://ictflow.com/blog/${post.slug}`;
   const coverImage = post.image || '/images/market-structure.png';
+  const practice = getArticlePractice(post.slug);
   const relatedPosts = getRelatedBlogPosts(post, posts);
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -218,6 +221,7 @@ export default async function BlogPost({ params }) {
         <AdSlot />
 
         <div>{renderContent(post.content)}</div>
+        {practice && <ArticlePractice key={post.slug} practice={practice} />}
 
         {relatedPosts.length > 0 && (
           <section aria-labelledby="related-reading-heading" style={{ marginTop: '56px', paddingTop: '28px', borderTop: '1px solid rgba(255,255,255,0.14)' }}>
@@ -249,13 +253,11 @@ export default async function BlogPost({ params }) {
           </section>
         )}
 
-        <div style={{ marginTop: '64px', padding: '32px', background: '#111111', border: '1px solid rgba(212,168,67,0.22)', borderRadius: '16px', textAlign: 'center' }}>
-          <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '28px', color: 'white', marginBottom: '8px' }}>READY TO APPLY THIS?</div>
-          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '14px', marginBottom: '24px' }}>{CURRICULUM_STATS.moduleCount} free ICT modules. Structured learning. Zero fluff.</p>
-          <Link href="/courses" style={{ background: 'linear-gradient(135deg,#E8C547,#F0C96A)', color: '#080808', padding: '12px 32px', borderRadius: '8px', fontFamily: 'DM Mono, monospace', fontSize: '12px', fontWeight: 700, letterSpacing: '0.1em', textDecoration: 'none' }}>
-            START LEARNING FREE
+        {!practice && (
+          <Link href="/courses" className="mt-10 inline-block text-[#E8C547] underline">
+            Browse all {CURRICULUM_STATS.moduleCount} free modules →
           </Link>
-        </div>
+        )}
 
         <div style={{ marginTop: '40px', paddingTop: '24px', borderTop: '1px solid rgba(255,255,255,0.15)' }}>
           <Link href="/blog" style={{ color: '#E8C547', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em' }}>
