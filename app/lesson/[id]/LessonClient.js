@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase';
-import { trackLessonStart, trackLessonComplete, trackShare } from '@/lib/analytics';
+import { trackEvent, trackLessonStart, trackLessonComplete, trackShare } from '@/lib/analytics';
 import Link from 'next/link';
 import Image from 'next/image';
 import AdSlot from '@/app/components/AdSlot';
@@ -317,7 +317,7 @@ function Quiz({ questions, lessonId }) {
 }
 
 // ─── Main page ───────────────────────────────────────────────────
-export default function LessonClient({ lesson, lessonId, moduleDiagramSrc, diagramAlt, diagramNote }) {
+export default function LessonClient({ guides = [], lesson, lessonId, moduleDiagramSrc, diagramAlt, diagramNote }) {
   const [shareMessage, setShareMessage] = useState('');
 
   // Lessons are fully public — no auth required for reading
@@ -466,6 +466,27 @@ export default function LessonClient({ lesson, lessonId, moduleDiagramSrc, diagr
           <Quiz questions={lesson.quiz} lessonId={lessonId} />
         </div>
 
+        <aside aria-label="Practice plan" className="mb-10 rounded-2xl border border-[#51452a] bg-[#15140f] p-5 sm:p-7">
+          <p className="font-mono-custom text-xs uppercase tracking-widest text-[#E8C547]">Replay exercise</p>
+          <h2 className="mt-2 text-xl font-semibold text-white">What would change your mind?</h2>
+          <p className="mt-2 text-sm leading-relaxed text-gray-300">Pause a historical chart. Write one observation about {lesson.title} and one thing that would contradict it. Reveal the next candle and compare it with your notes.</p>
+          <p className="mt-3 text-sm text-gray-300">Use the free checklist or see how the seven-part Pro template organizes a practice session.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
+            <Link href="/pricing#preview" onClick={() => trackEvent('plan_preview_click', { source_page: 'lesson', lesson_id: lessonId })}
+              className="rounded-lg bg-[#E8C547] px-4 py-3 font-semibold text-black">Try a Pro plan example →</Link>
+            <Link className="text-white underline" href="/tools">Free checklist</Link>
+          </div>
+        </aside>
+
+        {guides.length > 0 && (
+          <nav aria-label="Related guides" className="mb-10">
+            <h2 className="mb-3 text-lg font-semibold text-white">Related guides</h2>
+            {guides.map(guide => (
+              <Link key={guide.slug} href={`/learn/${guide.slug}`} className="block py-2 text-sm text-[#E8C547] underline">{guide.title}</Link>
+            ))}
+          </nav>
+        )}
+
         {/* ── Navigation ── */}
         <div className="grid grid-cols-2 gap-4">
           {lesson.prevLesson ? (
@@ -495,7 +516,7 @@ export default function LessonClient({ lesson, lessonId, moduleDiagramSrc, diagr
             <div className="font-mono-custom text-xs text-[var(--gold)] tracking-widest uppercase mb-1">{'// What to study next'}</div>
             <div className="text-white font-semibold">Continue your ICT journey</div>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             {lesson.nextLesson && (
               <Link href={`/lesson/${lesson.nextLesson.id}`} className="btn-gold px-6 py-3 rounded-xl font-mono-custom text-xs tracking-widest uppercase" style={{ background: 'linear-gradient(135deg,#D4A843,#F0C96A)', color: '#080808', textDecoration: 'none', fontWeight: 700 }}>
                 Next: {lesson.nextLesson.title} →

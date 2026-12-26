@@ -1,6 +1,7 @@
 export const SEO_PAGES = [
   {
     slug:'what-is-ict-trading',
+    lessonId: 1,
     title:'What Is ICT Trading? A Beginner-Friendly Guide',
     meta:'Learn what ICT trading means, how the methodology is structured, and how concepts such as market structure, liquidity, FVGs and time-based models fit together.',
     category:'Beginners',
@@ -19,6 +20,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-market-structure',
+    lessonId: 1,
     title:'ICT Market Structure: BOS, CHOCH and MSS Explained',
     meta:'Understand ICT market structure, including higher highs, lower lows, Break of Structure, CHOCH and Market Structure Shift, with a practical top-down workflow.',
     category:'Core Concepts',
@@ -37,6 +39,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-liquidity',
+    lessonId: 2,
     title:'ICT Liquidity: Buy-Side, Sell-Side and Liquidity Sweeps',
     meta:'Learn how ICT traders define liquidity, including buy-side liquidity, sell-side liquidity, equal highs, equal lows and liquidity sweeps.',
     category:'Core Concepts',
@@ -55,6 +58,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'fair-value-gap-trading',
+    lessonId: 3,
     title:'Fair Value Gap (FVG) Trading: ICT Explanation',
     meta:'Learn what a Fair Value Gap is in ICT trading, how the three-candle imbalance is identified, and how traders use FVGs within a broader setup.',
     category:'Core Concepts',
@@ -73,6 +77,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-order-block',
+    lessonId: 4,
     title:'ICT Order Blocks Explained: What They Are and How Traders Use Them',
     meta:'Learn the ICT order block concept, how traders identify bullish and bearish order blocks, and why context and invalidation rules matter.',
     category:'Core Concepts',
@@ -91,6 +96,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-silver-bullet',
+    lessonId: 5,
     title:'ICT Silver Bullet Strategy: Time Windows, FVG and Rules',
     meta:'Understand the ICT Silver Bullet model, its time-window concept, liquidity context, displacement and Fair Value Gap entry structure.',
     category:'Models',
@@ -109,6 +115,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'how-to-backtest-ict',
+    lessonId: 28,
     title:'How to Backtest an ICT Trading Strategy',
     meta:'Learn a repeatable process for backtesting ICT setups, defining rules, recording samples, measuring results and avoiding hindsight bias.',
     category:'Process',
@@ -128,6 +135,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-2022-model',
+    lessonId: 8,
     title:'ICT 2022 Model Explained: A Practical Guide',
     meta:'Learn the core ideas commonly associated with the ICT 2022 model, including liquidity, displacement, market structure and FVG-based execution.',
     category:'Models',
@@ -146,6 +154,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-vs-smc',
+    lessonId: 13,
     title:'ICT vs SMC: What Is the Difference?',
     meta:'Compare ICT and Smart Money Concepts terminology, overlap, differences in teaching style, and how traders can define their own rules.',
     category:'Beginners',
@@ -164,6 +173,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-trading-plan',
+    lessonId: 31,
     title:'How to Build an ICT Trading Plan',
     meta:'Create a structured ICT trading plan covering markets, sessions, bias, entry rules, risk limits, journaling and review.',
     category:'Process',
@@ -182,6 +192,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'nas100-ict-strategy',
+    lessonId: 201,
     title:'NAS100 ICT Trading: A Framework for Studying the Index',
     meta:'Learn how traders apply ICT concepts to NAS100, including session timing, liquidity, volatility and risk considerations.',
     category:'Markets',
@@ -200,6 +211,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'xauusd-ict-trading',
+    lessonId: 202,
     title:'XAUUSD ICT Trading: Gold, Sessions and Risk',
     meta:'Learn how traders study gold with ICT concepts, including liquidity, session timing, volatility and position sizing.',
     category:'Markets',
@@ -218,6 +230,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-risk-management',
+    lessonId: 29,
     title:'ICT Trading Risk Management: Position Size, Stops and R-Multiples',
     meta:'Learn the risk-management principles that should sit underneath any ICT trading plan, including position sizing, invalidation, R-multiples and drawdown control.',
     category:'Risk Management',
@@ -236,6 +249,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-killzones',
+    lessonId: 5,
     title:'ICT Killzones Explained: London, New York and Session Timing',
     meta:'Learn how ICT Killzones organize analysis around market sessions and how to test time-based setups.',
     category:'Sessions',
@@ -254,6 +268,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-displacement',
+    lessonId: 3,
     title:'ICT Displacement Explained: What Traders Look For',
     meta:'Learn how displacement is described in ICT trading and how to turn the concept into testable rules.',
     category:'Core Concepts',
@@ -272,6 +287,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-ote',
+    lessonId: 8,
     title:'ICT Optimal Trade Entry (OTE): Fibonacci Retracement Guide',
     meta:'Learn how OTE is commonly described in ICT trading and how to test Fibonacci-based entry rules.',
     category:'Core Concepts',
@@ -290,6 +306,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-smt-divergence',
+    lessonId: 10,
     title:'ICT SMT Divergence Explained: Correlated Markets and Confirmation',
     meta:'Learn the ICT SMT divergence concept, how traders compare correlated instruments, and how to define it objectively.',
     category:'Advanced Concepts',
@@ -308,6 +325,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-power-of-three',
+    lessonId: 6,
     title:'ICT Power of Three (AMD) Explained',
     meta:'Learn the ICT Power of Three framework—Accumulation, Manipulation and Distribution—and how to study it without treating it as guaranteed.',
     category:'Models',
@@ -326,6 +344,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-breaker-block',
+    lessonId: 4,
     title:'ICT Breaker Block Explained: From Failed Order Block to New Role',
     meta:'Learn how breaker blocks are described in ICT trading and how they relate to failed order blocks and market structure.',
     category:'Advanced Concepts',
@@ -344,6 +363,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-mitigation-block',
+    lessonId: 4,
     title:'ICT Mitigation Block Explained: A Practical Framework',
     meta:'Learn how mitigation blocks are described in ICT trading and how to define the concept objectively.',
     category:'Advanced Concepts',
@@ -362,6 +382,7 @@ export const SEO_PAGES = [
   },
   {
     slug:'ict-premium-discount',
+    lessonId: 7,
     title:'ICT Premium and Discount: Dealing Range Explained',
     meta:'Learn how ICT traders divide a dealing range into premium and discount, how equilibrium is used, and how to test the framework.',
     category:'Core Concepts',
