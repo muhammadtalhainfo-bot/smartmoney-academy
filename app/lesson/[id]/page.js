@@ -8,6 +8,14 @@ export function generateStaticParams() {
   return MODULES.map((module) => ({ id: String(module.id) }));
 }
 
+// Keep both lesson links in dashboard order, including the non-sequential tracks.
+function lessonLink(index) {
+  const entry = MODULES[index];
+  if (!entry) return null;
+  const target = ALL_LESSONS[entry.id] || LEGACY_LESSONS[entry.id];
+  return target ? { id: entry.id, title: target.title } : null;
+}
+
 export default async function LessonPage({ params }) {
   const { id } = await params;
   if (!/^\d+$/.test(id)) notFound();
@@ -18,12 +26,18 @@ export default async function LessonPage({ params }) {
   const lesson = ALL_LESSONS[lessonId] || LEGACY_LESSONS[lessonId];
   if (!lesson) notFound();
 
-  const curriculumModule = MODULES.find((module) => module.id === lessonId);
+  const index = MODULES.findIndex((entry) => entry.id === lessonId);
+  const curriculumModule = MODULES[index];
+  const linkedLesson = curriculumModule ? {
+    ...lesson,
+    prevLesson: lessonLink(index - 1),
+    nextLesson: lessonLink(index + 1),
+  } : lesson;
   const moduleDiagramSrc = curriculumModule?.image || lesson.image || '/images/market-structure.webp';
 
   return (
     <LessonClient
-      lesson={lesson}
+      lesson={linkedLesson}
       lessonId={lessonId}
       moduleDiagramSrc={moduleDiagramSrc}
       diagramAlt={curriculumModule?.imageAlt}
