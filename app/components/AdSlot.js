@@ -1,116 +1,96 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Script from 'next/script';
 import { createClient } from '@/lib/supabase';
 
-const CONSENT_KEY = 'cookies_accepted';
-const CONSENT_EVENT = 'ictflow-cookie-consent';
+// Public identifiers from the ICT Flow responsive display unit.
+const publisher = 'ca-pub-4615893071983318';
+const unit = '1147573749';
 
-export default function AdSlot({ slot, className = '' }) {
-  const [show, setShow] = useState(false);
-  const [consent, setConsent] = useState(false);
-  const supabase = useMemo(() => createClient(), []);
+export default function AdSlot({ className = '' }) {
+  const [eligible, setEligible] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const placement = useRef(null);
 
   useEffect(() => {
-    const syncConsent = () => {
-      try {
-        setConsent(window.localStorage.getItem(CONSENT_KEY) === 'true');
-      } catch {
-        setConsent(false);
-      }
+    if (window.location.hostname !== 'ictflow.com' ||
+        !/^\/(?:blog|lesson)\/[^/]+\/?$/.test(window.location.pathname)) return;
+    const client = createClient();
+    let lastAccount;
+    let revision = 0;
+    let timer;
+    let active = true;
+
+    function refresh() {
+      const request = ++revision;
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        let allowed = false;
+        try {
+          if (localStorage.getItem('cookies_accepted') === 'true' &&
+              localStorage.getItem('cookies_declined') !== 'true') {
+            const { data, error } = await client.auth.getSession();
+            if (!error && !data.session) allowed = true;
+            else if (!error && data.session?.user?.id) {
+              const result = await client.from('profiles').select('is_pro')
+                .eq('id', data.session.user.id).maybeSingle();
+              allowed = !result.error && result.data?.is_pro === false;
+            }
+          }
+        } catch { /* Unknown consent or account status keeps ads off. */ }
+        if (active && revision === request) setEligible(allowed);
+      }, 0);
+    }
+
+    function reset() {
+      setEligible(false);
+      refresh();
+    }
+    function syncStorage(event) {
+      if (!event.key || ['cookies_accepted', 'cookies_declined'].includes(event.key)) reset();
+    }
+    const { data: { subscription } } = client.auth.onAuthStateChange((event, session) => {
+      const account = session?.user?.id;
+      if (account !== lastAccount || event === 'SIGNED_OUT' || event === 'USER_UPDATED') reset();
+      else refresh();
+      lastAccount = account;
+    });
+    window.addEventListener('storage', syncStorage);
+    window.addEventListener('ictflow-cookie-consent', reset);
+    refresh();
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      subscription.unsubscribe();
+      window.removeEventListener('storage', syncStorage);
+      window.removeEventListener('ictflow-cookie-consent', reset);
     };
-    syncConsent();
-    window.addEventListener(CONSENT_EVENT, syncConsent);
-    return () => window.removeEventListener(CONSENT_EVENT, syncConsent);
   }, []);
 
   useEffect(() => {
-    let mounted = true;
-
-    async function check() {
-      if (!consent) {
-        if (mounted) setShow(false);
-        return;
-      }
-
-      const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
-      const adSlot = slot || process.env.NEXT_PUBLIC_ADSENSE_SLOT;
-      if (!client || !adSlot) {
-        if (mounted) setShow(false);
-        return;
-      }
-
+    const element = placement.current;
+    if (!eligible || !ready || !element || element.hasAttribute('data-adsbygoogle-status')) return;
+    const frame = requestAnimationFrame(() => {
+      if (!element.isConnected || !element.offsetWidth || element.hasAttribute('data-adsbygoogle-status')) return;
       try {
-        const { data: { session }, error: authError } = await supabase.auth.getSession();
-        const user = session?.user || null;
-        const isExpectedNoSession =
-          !user &&
-          authError &&
-          (
-            authError.name === 'AuthSessionMissingError' ||
-            String(authError.message || '').toLowerCase().includes('session missing')
-          );
-
-        if (authError && !isExpectedNoSession) throw authError;
-
-        let shouldShow = true;
-        if (user) {
-          const { data: profile, error: profileError } = await supabase
-            .from('profiles')
-            .select('is_pro')
-            .eq('id', user.id)
-            .maybeSingle();
-          if (profileError) throw profileError;
-          shouldShow = profile?.is_pro !== true;
-        }
-
-        if (mounted) setShow(shouldShow);
-      } catch (error) {
-        console.error('Ad eligibility check failed:', error);
-        if (mounted) setShow(false);
-      }
-    }
-
-    check();
-
-    let refreshTimer = null;
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
-      if (refreshTimer) clearTimeout(refreshTimer);
-      refreshTimer = setTimeout(() => {
-        refreshTimer = null;
-        check();
-      }, 0);
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch { setFailed(true); }
     });
+    return () => cancelAnimationFrame(frame);
+  }, [eligible, ready]);
 
-    return () => {
-      mounted = false;
-      if (refreshTimer) clearTimeout(refreshTimer);
-      subscription?.unsubscribe();
-    };
-  }, [slot, consent, supabase]);
-
-  useEffect(() => {
-    if (!show) return;
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {}
-  }, [show]);
-
-  if (!show) return null;
-
+  if (!eligible || failed) return null;
   return (
-    <div className={className} style={{ margin: '28px auto', maxWidth: '970px', minHeight: '90px', textAlign: 'center' }}>
-      <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '9px', color: '#9DA6B2', letterSpacing: '0.12em', marginBottom: '6px' }}>
-        ADVERTISEMENT
-      </div>
-      <ins
-        className="adsbygoogle"
-        style={{ display: 'block', minHeight: '90px' }}
-        data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT}
-        data-ad-slot={slot || process.env.NEXT_PUBLIC_ADSENSE_SLOT}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      />
-    </div>
+    <aside aria-label="Advertisement" className={className + ' ict-ad'}>
+      <Script async crossOrigin="anonymous" strategy="afterInteractive"
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisher}`}
+        onReady={() => setReady(true)} onError={() => setFailed(true)} />
+      <div className="mb-2 font-mono text-xs tracking-wider text-gray-400">ADVERTISEMENT</div>
+      <ins ref={placement} className="adsbygoogle" style={{ display: 'block' }}
+        data-ad-client={publisher} data-ad-slot={unit}
+        data-ad-format="auto" data-full-width-responsive="true" />
+    </aside>
   );
 }

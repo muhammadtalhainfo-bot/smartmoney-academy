@@ -107,3 +107,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   img, video, svg, canvas { max-width: 100%; }
   button, [role="button"] { touch-action: manipulation; }
 }
+
+.ict-ad { margin: 42px auto; max-width: 970px; min-height: 110px; text-align: center; }
+.ict-ad:has(ins[data-ad-status="unfilled"]) { display: none; }

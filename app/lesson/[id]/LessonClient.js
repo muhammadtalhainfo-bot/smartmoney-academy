@@ -430,7 +430,6 @@ export default function LessonClient({ guides = [], lesson, lessonId, moduleDiag
 
 
 
-        <AdSlot />
 
         {/* ── Module Banner Image ── */}
         <div className="mb-8 rounded-2xl overflow-hidden border border-[var(--border)]" style={{ background: '#0F0F0F' }}>
@@ -447,6 +446,8 @@ export default function LessonClient({ guides = [], lesson, lessonId, moduleDiag
             <p className="font-mono-custom text-sm text-gray-300">{diagramNote || lesson.imageCaption}</p>
           </div>
         </div>
+
+        <AdSlot key={lessonId} />
 
         {/* ── Content sections ── */}
         <div className="mb-10">
