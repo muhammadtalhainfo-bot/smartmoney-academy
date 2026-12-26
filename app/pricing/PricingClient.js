@@ -9,6 +9,27 @@ import { trackEvent, trackCheckoutStart } from '@/lib/analytics';
 import { PRO_ANNUAL_PRICE_USD, PRO_MONTHLY_PRICE_USD } from '@/lib/pricing';
 import { CURRICULUM_STATS } from '@/lib/curriculum';
 
+const EXAMPLES = [
+  {
+    label: 'Market structure',
+    setup: 'Mark the last lower high. Before revealing the next candle, write down whether a wick or a close above it would change your reading.',
+    risk: 'Use replay only. Stop after two examples, even if neither breaks the level.',
+    review: 'If I moved the level after seeing the result, I will flag the example and repeat it on a fresh chart.',
+  },
+  {
+    label: 'Liquidity',
+    setup: 'Mark two equal highs. Record whether the first candle that trades above them closes above or back below the level.',
+    risk: 'Use historical data only. If the chart skips over the level, record it as unclear.',
+    review: 'I will keep examples that contradict my expectation and count them separately.',
+  },
+  {
+    label: 'Trade review',
+    setup: 'Pick three past journal entries in date order. Hide the outcomes and check each entry against the rule written before the session.',
+    risk: 'Review existing entries only. If the original rule is missing, mark the entry as unscored.',
+    review: 'I will score rule adherence before revealing the outcome so a profitable mistake cannot change my grade.',
+  },
+];
+
 const FREE_FEATURES = [
   { text: `All ${CURRICULUM_STATS.moduleCount} modules and ${CURRICULUM_STATS.lessonCount}+ lessons`, included: true },
   { text: 'ICT Glossary (89 terms)', included: true },
@@ -37,6 +58,8 @@ const FAQS = [
 ];
 
 export default function PricingClient({ available }) {
+  const [example, setExample] = useState(0);
+  const sample = EXAMPLES[example];
   const [paused, setPaused] = useState(!available);
   const router = useRouter();
   const [annual, setAnnual] = useState(false);
@@ -131,7 +154,7 @@ export default function PricingClient({ available }) {
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '16px', lineHeight: 1.7, fontWeight: 300, marginBottom: '40px' }}>
             Study all {CURRICULUM_STATS.moduleCount} modules for free. Pro adds a seven-part trading plan, ad-free study and a certificate after you complete every module.
-            {' '}<a href="#preview" style={{color:'#E8C547',textDecoration:'underline'}}>See a sample plan</a>
+            {' '}<a href="#preview" style={{color:'#E8C547',textDecoration:'underline'}}>Try three plan examples</a>
           </p>
 
           <div id="plans" style={{scrollMarginTop:90}} />
@@ -233,20 +256,34 @@ export default function PricingClient({ available }) {
       <section id="preview" aria-labelledby="preview-heading" style={{maxWidth:900,scrollMarginTop:90,margin:'0 auto 32px',padding:'0 24px'}}>
         <div style={{padding:'clamp(18px,4vw,36px)',border:'1px solid #484336',borderRadius:18,background:'#111'}}>
           <p style={{color:'#E8C547',font:'12px DM Mono,monospace',letterSpacing:1.5}}>PRO TEMPLATE · FILLED EXAMPLE</p>
-          <h2 id="preview-heading" className="font-display" style={{fontSize:40,lineHeight:1.1,margin:'14px 0'}}>A plan for a replay session</h2>
-          <p style={{lineHeight:1.65,color:'#cbd2db'}}>Here is how a student might fill out three sections. The full template also covers your profile, markets, schedule and goals.</p>
-          <dl style={{margin:'20px 0'}}>
+          <h2 id="preview-heading" className="font-display" style={{fontSize:40,lineHeight:1.1,margin:'14px 0'}}>Try a trading plan example</h2>
+          <p style={{lineHeight:1.65,color:'#cbd2db'}}>Choose a practice goal to see three sections of the Pro template. The full plan also covers your profile, markets, schedule and goals.</p>
+          <div role="group" aria-label="Practice goal" style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:20}}>
+            {EXAMPLES.map((item, index) => (
+              <button key={item.label} type="button" aria-pressed={example === index}
+                onClick={() => {
+                  setExample(index);
+                  trackEvent('plan_example_selected', { example: item.label });
+                }}
+                style={{padding:'11px 15px',borderRadius:10,border:'1px solid #796936',cursor:'pointer',
+                  background:example === index ? '#E8C547' : 'transparent',color:example === index ? '#111' : '#eee'}}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <dl aria-live="polite" style={{margin:'20px 0'}}>
             {[
-              ['03','Setup','Mark the previous high before replay. Record whether the next candle closes above it or back below.'],
-              ['04','Risk','Practice in replay only. End the exercise after two examples.'],
-              ['06','Psychology','If I change my rule after seeing the result, flag the example and repeat it with a fresh chart.']
+              ['03','Setup',sample.setup],
+              ['04','Risk',sample.risk],
+              ['06','Psychology',sample.review],
             ].map(([id,label,value]) => <div key={id} style={{padding:'14px 0',borderTop:'1px solid #343434'}}>
               <dt style={{color:'#E8C547',fontWeight:600}}>{id} · {label}</dt>
               <dd style={{margin:'5px 0 0',lineHeight:1.6,color:'#e2e6ea'}}>{value}</dd>
             </div>)}
           </dl>
           <div style={{display:'flex',gap:22,flexWrap:'wrap'}}>
-            <a href="#plans" style={{color:'#E8C547',fontWeight:700}}>Compare plans →</a>
+            <a href="#plans" onClick={() => trackEvent('plan_example_compare', { example: sample.label })}
+              style={{color:'#E8C547',fontWeight:700}}>Compare Pro options · ${monthlyPrice}/month or ${annualPrice}/year →</a>
             <Link href="/tools" style={{color:'white',textDecoration:'underline'}}>Try the free checklist</Link>
           </div>
         </div>

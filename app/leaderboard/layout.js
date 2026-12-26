@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'ICT Leaderboard — Top ICT Flow Students',
+  title: 'Student Leaderboard and Learning Progress',
   description: 'See the top ICT Flow students ranked by lessons completed, quiz scores and trading journal entries. Compete, improve and track your progress on the leaderboard.',
   alternates: { canonical: 'https://ictflow.com/leaderboard' },
   openGraph: {

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'ICT 2022 Mentorship — All Episodes Summarised | ICT Flow',
+  title: 'ICT 2022 Mentorship — All Episodes Summarised',
   description: 'Every ICT 2022 YouTube mentorship episode summarised with key concepts, timestamps and takeaways. The fastest way to absorb the full ICT 2022 curriculum.',
   keywords: ['ICT 2022 mentorship', 'ICT Michael Huddleston mentorship', 'ICT 2022 episodes', 'inner circle trader 2022', 'ICT mentorship summary'],
   alternates: { canonical: 'https://ictflow.com/mentorship' },

@@ -66,7 +66,7 @@ export async function generateMetadata({ params }) {
   const socialImage = moduleRecord?.image || '/og-image.png';
 
   return {
-    title: `${meta.title} — ICT Trading Education`,
+    title: meta.title.length > 34 ? meta.title : `${meta.title} Lesson & Quiz`,
     description: meta.description,
     alternates: {
       canonical: `https://ictflow.com/lesson/${id}`,
@@ -101,6 +101,14 @@ export default async function LessonLayout({ children, params }) {
     ? (moduleRecord.image.startsWith('http') ? moduleRecord.image : `https://ictflow.com${moduleRecord.image}`)
     : 'https://ictflow.com/og-image.png';
 
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Courses', item: 'https://ictflow.com/courses' },
+      { '@type': 'ListItem', position: 2, name: meta.title, item: canonical },
+    ],
+  };
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -126,7 +134,7 @@ export default async function LessonLayout({ children, params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd([jsonLd, breadcrumbs]) }}
       />
       {children}
     </>

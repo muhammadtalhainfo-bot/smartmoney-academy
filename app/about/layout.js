@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'About ICT Flow — Structured ICT Trading Education',
+  title: 'About Our Trading Curriculum',
   description: 'ICT Flow is a trading education platform built to make ICT and Smart Money Concepts easier to study through a structured curriculum and practical tools.',
   alternates: { canonical: 'https://ictflow.com/about' },
   twitter: { card: 'summary_large_image', title: 'About ICT Flow', description: 'Structured ICT and Smart Money Concepts education with practical study tools.', images: ['https://ictflow.com/og-image.png'], creator: '@riskfirsttrad' },

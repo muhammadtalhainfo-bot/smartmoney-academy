@@ -3,7 +3,7 @@ import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
 
 export const metadata = {
-  title: 'Editorial Standards | ICT Flow',
+  title: 'Editorial Standards',
   description: 'How ICT Flow researches, writes, reviews, updates, and presents its independent trading education content.',
   alternates: { canonical: 'https://ictflow.com/editorial-policy' },
   robots: { index: true, follow: true },

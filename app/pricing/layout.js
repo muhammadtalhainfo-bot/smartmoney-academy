@@ -1,8 +1,8 @@
 import { CURRICULUM_STATS } from '@/lib/curriculum';
 
 export const metadata = {
-  title: 'ICT Flow Pricing — Free Curriculum & Pro Tools',
-  description: `Study all ${CURRICULUM_STATS.moduleCount} ICT modules and ${CURRICULUM_STATS.lessonCount}+ lessons for free. Pro adds optional advanced tools and an ad-free experience.`,
+  title: 'Free vs Pro Pricing and Trading Plan Examples',
+  description: `Study all ${CURRICULUM_STATS.moduleCount} modules free. Try a sample trading plan, compare monthly and annual Pro prices and see what ad-free study includes.`,
   alternates: { canonical: 'https://ictflow.com/pricing' },
   openGraph: {
     title: 'ICT Flow Pricing — Free Curriculum & Pro Tools',

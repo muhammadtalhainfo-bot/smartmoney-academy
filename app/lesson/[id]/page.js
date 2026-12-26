@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { MODULES } from '@/lib/curriculum';
 import { ALL_LESSONS } from './lesson-data';
 import { LESSONS_EXTRA as LEGACY_LESSONS } from './lessons-data';
+import { SEO_PAGES } from '@/app/learn/seo-data';
 import LessonClient from './LessonClient';
 
 export function generateStaticParams() {
@@ -37,6 +38,7 @@ export default async function LessonPage({ params }) {
 
   return (
     <LessonClient
+      guides={SEO_PAGES.filter(guide => guide.lessonId === lessonId).map(({ slug, title }) => ({ slug, title }))}
       lesson={linkedLesson}
       lessonId={lessonId}
       moduleDiagramSrc={moduleDiagramSrc}

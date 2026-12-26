@@ -97,7 +97,7 @@ export async function generateMetadata({ params }) {
   const image = absoluteImageUrl(post.image);
 
   return {
-    title,
+    title: title.replace(/(?:\s*[|–—-]\s*ICT Flow)+$/i, ''),
     description,
     alternates: { canonical },
     openGraph: {
