@@ -84,9 +84,12 @@ function Quiz({ questions, lessonId }) {
   }, [draftKey, questions]);
 
   const score = useMemo(
-    () => submitted ? questions.filter((q, i) => answers[i] === q.answer).length : 0,
-    [answers, questions, submitted]
+    () => questions.filter((q, i) => answers[i] === q.answer).length,
+    [answers, questions]
   );
+
+  const required = Math.ceil(questions.length * 0.7);
+  const answered = Object.keys(answers).length;
 
   const saveCompletion = async () => {
     setCompletionState('saving');
@@ -160,12 +163,11 @@ function Quiz({ questions, lessonId }) {
   };
 
   const submitQuiz = async () => {
-    const sc = questions.filter((q, i) => answers[i] === q.answer).length;
     setSubmitted(true);
 
-    if ((sc / questions.length) * 100 < 70) {
+    if (score < required) {
       setCompletionState('quiz_failed');
-      setCompletionMessage(`You scored ${Math.round((sc / questions.length) * 100)}%. A score of 70% is required to record this lesson.`);
+      setCompletionMessage(`You scored ${Math.round((score / questions.length) * 100)}%. A score of 70% is required to record this lesson.`);
       return;
     }
 
@@ -173,7 +175,15 @@ function Quiz({ questions, lessonId }) {
   };
 
   const retryQuiz = () => {
-    setAnswers({});
+    const retained = {};
+    questions.forEach((question, index) => {
+      if (answers[index] === question.answer) retained[index] = answers[index];
+    });
+    const missed = questions.findIndex((question, index) => answers[index] !== question.answer);
+    setAnswers(retained);
+    requestAnimationFrame(() => {
+      document.getElementById(`question-${missed}`)?.focus();
+    });
     setSubmitted(false);
     setCompletionState('idle');
     setCompletionMessage('');
@@ -184,8 +194,15 @@ function Quiz({ questions, lessonId }) {
       <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '11px', color: '#D4A843', letterSpacing: '0.15em' }} className="mb-4">
         {'// KNOWLEDGE CHECK'}
       </div>
+      <p className="text-sm text-gray-300 mb-3">Get {required} of {questions.length} correct to pass. Progress saves to your account when signed in.</p>
+      <div className="mb-6" role="status">
+        <p className="text-xs text-[#E8C547] mb-2">{answered} of {questions.length} answered</p>
+        <div className="flex gap-2" aria-hidden="true">
+          {questions.map((_, i) => <span key={i} className={`h-1 flex-1 rounded-full ${answers[i] == null ? 'bg-gray-700' : 'bg-[#E8C547]'}`} />)}
+        </div>
+      </div>
       {questions.map((q, qi) => (
-        <div key={qi} className="mb-6">
+        <div key={qi} id={`question-${qi}`} tabIndex={-1} className="mb-6 scroll-mt-24">
           <p className="text-white text-sm font-medium mb-3">{qi + 1}. {q.q}</p>
           <div className="space-y-2">
             {q.options.map((opt, oi) => {
@@ -206,7 +223,7 @@ function Quiz({ questions, lessonId }) {
                   onClick={() => setAnswers(prev => ({ ...prev, [qi]: oi }))}
                   className={`w-full text-left px-4 py-3 rounded-xl border text-sm transition-all ${style}`}
                 >
-                  {opt}
+                  {submitted && (oi === q.answer ? '✓ Correct answer · ' : answers[qi] === oi ? '✗ Your answer · ' : '')}{opt}
                 </button>
               );
             })}
@@ -235,7 +252,7 @@ function Quiz({ questions, lessonId }) {
             {score}/{questions.length}
           </div>
           <p className="text-gray-400 text-sm mt-1">
-            {score === questions.length ? '🎯 Perfect! You nailed it.' : score >= questions.length / 2 ? '💪 Good job. Review the ones you missed.' : '📖 Re-read the lesson and try again.'}
+            {score === questions.length ? 'All answers correct!' : score >= required ? 'You passed. Review the answer you missed.' : 'Review the corrections above, then try the missed questions again.'}
           </p>
 
           {completionState === 'saving' && (
@@ -280,6 +297,9 @@ function Quiz({ questions, lessonId }) {
             </div>
           )}
 
+          {(completionState === 'saved' || completionState === 'already_completed') && (
+            <Link href="/dashboard" className="inline-block mt-4 underline text-[#E8C547]">View my progress →</Link>
+          )}
           {completionState === 'quiz_failed' && (
             <button
               type="button"
@@ -287,7 +307,7 @@ function Quiz({ questions, lessonId }) {
               className="mt-4 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider"
               style={{ border: '1px solid rgba(212,168,67,0.35)', background: 'transparent', color: '#E8C547', fontWeight: 700 }}
             >
-              Retry Quiz
+              Retry missed questions
             </button>
           )}
         </div>
@@ -405,7 +425,7 @@ export default function LessonClient({ lesson, lessonId, moduleDiagramSrc, diagr
         {/* ── Intro ── */}
         <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg2)] mb-8">
           <p className="text-gray-300 leading-relaxed" style={{ fontWeight: 300 }}>{lesson.intro}</p>
-          <a href="#quiz" className="inline-block mt-4 text-sm underline text-[#E8C547]">Jump to the knowledge check · 70% to pass</a>
+          <a href="#quiz" className="inline-block mt-4 text-sm underline text-[#E8C547]">Jump to the quiz · {lesson.quiz.length} questions</a>
         </div>
 
 
