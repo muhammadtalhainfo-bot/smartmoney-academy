@@ -227,7 +227,7 @@ export default function DashboardPage() {
           <div className="flex items-end justify-between flex-wrap gap-4">
             <div>
               <h1 className="font-display leading-none" style={{ fontSize: 'clamp(36px, 6vw, 72px)' }}>
-                <span className="text-white">WELCOME BACK, </span>
+                <span className="text-white">{completedModules ? 'WELCOME BACK, ' : 'WELCOME, '}</span>
                 <span className="gold-gradient">{displayName.toUpperCase()}</span>
               </h1>
               <p className="text-gray-200 text-sm mt-1" style={{ fontWeight: 300 }}>
@@ -235,9 +235,9 @@ export default function DashboardPage() {
               </p>
             </div>
             <div className="flex items-center gap-3 flex-wrap">
-              <Link href="/courses">
+              <Link href={nextModule ? `/lesson/${nextModule.id}` : "/courses"}>
                 <div className="px-6 py-3 rounded-xl font-mono-c text-sm tracking-wider uppercase font-bold cursor-pointer" style={{ background: 'linear-gradient(135deg, #E8C547, #F0C96A)', color: '#080808' }}>
-                  Continue Learning →
+                  {!nextModule ? 'Review modules' : completedModules ? 'Continue learning' : 'Start lesson 1'} →
                 </div>
               </Link>
               {profile?.is_pro ? (
@@ -276,7 +276,17 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {!profile?.is_pro && (
+        {completedModules === 0 && nextModule ? (
+          <aside className="mb-8 rounded-xl border border-[#54492c] bg-[#14130f] p-5" aria-label="First lesson">
+            <p className="font-mono-c text-xs uppercase tracking-widest text-[#E8C547]">First lesson · 3 questions</p>
+            <h2 className="mt-2 text-xl font-semibold text-white">{nextModule.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-gray-300">Find the lower highs and lower lows on a chart. Then answer all three questions correctly to save your first completion and earn 70 XP.</p>
+            <div className="mt-4 flex flex-wrap gap-5 text-sm">
+              <Link className="text-[#E8C547] underline" href={`/lesson/${nextModule.id}`}>Read the lesson →</Link>
+              <Link className="text-white underline" href={`/lesson/${nextModule.id}#quiz`}>Take the quiz</Link>
+            </div>
+          </aside>
+        ) : !profile?.is_pro && (
           <aside className="mb-8 rounded-xl border border-[#54492c] p-5" aria-label="Trading plan">
             <h2 className="text-lg font-semibold text-white">Plan your next practice session</h2>
             <p className="mt-2 text-sm text-gray-300">Choose one rule to test and write down when you would skip a setup.</p>
@@ -357,7 +367,7 @@ export default function DashboardPage() {
                 {recentCompletions.length === 0 ? (
                   <div className="text-center py-8">
                     <p className="font-mono-c text-xs" style={{ color: '#A8A8A8' }}>No modules completed yet</p>
-                    <Link href="/courses" className="inline-block mt-3 font-mono-c text-xs" style={{ color: '#E8C547' }}>Start your first module →</Link>
+                    <Link href="/lesson/1" className="inline-block mt-3 font-mono-c text-xs" style={{ color: '#E8C547' }}>Start Market Structure →</Link>
                   </div>
                 ) : (
                   <div className="space-y-3">

@@ -2,7 +2,6 @@
 // Production build checkpoint
 
 import { useMemo, useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
@@ -280,7 +279,6 @@ export default function FoundationsPage() {
   const pct = Math.round((completed.length / TOPICS.length) * 100);
   const mono = { fontFamily: 'DM Mono, monospace' };
 
-  const isWelcome = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('welcome') === '1';
 
   return (
     <div style={{ minHeight: '100vh', background: '#080808', color: 'white', fontFamily: "'DM Sans', sans-serif" }}>
@@ -301,22 +299,6 @@ export default function FoundationsPage() {
 
       <Navbar active="/foundations" />
 
-      {/* Welcome banner for new signups */}
-      {isWelcome && (
-        <div style={{ background: 'linear-gradient(135deg, rgba(52,211,153,0.1), rgba(52,211,153,0.05))', borderBottom: '1px solid rgba(52,211,153,0.2)', padding: '14px 24px' }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '20px' }}>🎉</span>
-            <div style={{ flex: 1 }}>
-              <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#34D399', fontWeight: 700 }}>Welcome to ICT Flow! </span>
-              <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)' }}>Start here — complete Trading Foundations before jumping into ICT modules.</span>
-            </div>
-            <a href="/courses" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#34D399', border: '1px solid rgba(52,211,153,0.3)', borderRadius: '7px', padding: '6px 14px', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-              Skip to Courses →
-            </a>
-          </div>
-        </div>
-      )}
-
       {/* Hero */}
       <section style={{ padding: '80px 24px 64px', borderBottom: '1px solid rgba(232,197,71,0.95)', background: 'linear-gradient(180deg, #111111 0%, #080808 100%)', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(212,168,67,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(212,168,67,0.025) 1px, transparent 1px)', backgroundSize: '60px 60px', pointerEvents: 'none' }} />
@@ -330,13 +312,16 @@ export default function FoundationsPage() {
             Start from zero. Learn the real basics before touching ICT, SMC, or any advanced strategy. This is a foundation for understanding trading mechanics, risk, and disciplined practice.
           </p>
           <p style={{ ...mono, fontSize: '11px', color: 'rgba(232,197,71,0.95)', marginBottom: '36px', letterSpacing: '0.05em' }}>
-            Complete this before starting the ICT 2022 Mentorship or any module
+            Foundations progress stays in this browser. Pass a module quiz while signed in to save XP to your dashboard.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '48px' }}>
             <button type="button" onClick={() => { setActiveStep('All'); document.getElementById('topics').scrollIntoView({ behavior: 'smooth' }); }}
               className="btn-gold" style={{ padding: '14px 28px', borderRadius: '12px', ...mono, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', border: 'none', cursor: 'pointer' }}>
-              Start Beginner Journey →
+              Explore the basics →
             </button>
+            <Link href="/lesson/1" style={{ padding: '14px 20px', borderRadius: '12px', ...mono, fontSize: '12px', border: '1px solid #E8C547', color: '#E8C547', textDecoration: 'none' }}>
+              Start lesson 1 · Market Structure →
+            </Link>
             <Link href="/glossary" style={{ padding: '14px 28px', borderRadius: '12px', ...mono, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', border: '1px solid #E8C547', color: 'rgba(255,255,255,0.6)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
               View Trading Glossary
             </Link>
@@ -528,13 +513,13 @@ export default function FoundationsPage() {
       <section style={{ padding: '64px 24px', borderTop: '1px solid rgba(232,197,71,0.95)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
           <div style={{ ...mono, fontSize: '10px', color: 'rgba(232,197,71,0.95)', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '12px' }}>{'// What\'s Next'}</div>
-          <h2 className="font-display" style={{ fontSize: '56px', color: 'white', marginBottom: '16px' }}>READY FOR THE REAL THING?</h2>
+          <h2 className="font-display" style={{ fontSize: '56px', color: 'white', marginBottom: '16px' }}>READ YOUR FIRST CHART</h2>
           <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.85)', maxWidth: '500px', margin: '0 auto 40px', lineHeight: 1.7, fontWeight: 300 }}>
-            You&apos;ve built the foundation. Now step into the full ICT curriculum and study how ICT-style frameworks interpret market behavior.
+            Learn to spot a change in market structure, then test yourself with three questions.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/mentorship" className="btn-gold" style={{ padding: '16px 32px', borderRadius: '12px', ...mono, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
-              ICT 2022 Mentorship →
+            <Link href="/lesson/1" className="btn-gold" style={{ padding: '16px 32px', borderRadius: '12px', ...mono, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
+              Start lesson 1 →
             </Link>
             <Link href="/courses" style={{ padding: '16px 32px', borderRadius: '12px', ...mono, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', border: '1px solid #E8C547', color: 'rgba(255,255,255,0.6)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
               View All Modules
