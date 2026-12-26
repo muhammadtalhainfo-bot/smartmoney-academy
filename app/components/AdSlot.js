@@ -1,12 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Script from 'next/script';
+import { AdSenseScript } from './ThirdPartyScripts';
 import { createClient } from '@/lib/supabase';
 
-// Public identifiers from the ICT Flow responsive display unit.
-const publisher = 'ca-pub-4615893071983318';
-const unit = '1147573749';
+const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+const adSlot = process.env.NEXT_PUBLIC_ADSENSE_SLOT;
 
 export default function AdSlot({ className = '' }) {
   const [eligible, setEligible] = useState(false);
@@ -15,9 +14,10 @@ export default function AdSlot({ className = '' }) {
   const placement = useRef(null);
 
   useEffect(() => {
+    if (!client || !adSlot) return;
     if (window.location.hostname !== 'ictflow.com' ||
         !/^\/(?:blog|lesson)\/[^/]+\/?$/.test(window.location.pathname)) return;
-    const client = createClient();
+    const supabase = createClient();
     let lastAccount;
     let revision = 0;
     let timer;
@@ -31,10 +31,10 @@ export default function AdSlot({ className = '' }) {
         try {
           if (localStorage.getItem('cookies_accepted') === 'true' &&
               localStorage.getItem('cookies_declined') !== 'true') {
-            const { data, error } = await client.auth.getSession();
+            const { data, error } = await supabase.auth.getSession();
             if (!error && !data.session) allowed = true;
             else if (!error && data.session?.user?.id) {
-              const result = await client.from('profiles').select('is_pro')
+              const result = await supabase.from('profiles').select('is_pro')
                 .eq('id', data.session.user.id).maybeSingle();
               allowed = !result.error && result.data?.is_pro === false;
             }
@@ -51,7 +51,7 @@ export default function AdSlot({ className = '' }) {
     function syncStorage(event) {
       if (!event.key || ['cookies_accepted', 'cookies_declined'].includes(event.key)) reset();
     }
-    const { data: { subscription } } = client.auth.onAuthStateChange((event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       const account = session?.user?.id;
       if (account !== lastAccount || event === 'SIGNED_OUT' || event === 'USER_UPDATED') reset();
       else refresh();
@@ -84,12 +84,10 @@ export default function AdSlot({ className = '' }) {
   if (!eligible || failed) return null;
   return (
     <aside aria-label="Advertisement" className={className + ' ict-ad'}>
-      <Script async crossOrigin="anonymous" strategy="afterInteractive"
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisher}`}
-        onReady={() => setReady(true)} onError={() => setFailed(true)} />
+      <AdSenseScript onReady={() => setReady(true)} onError={() => setFailed(true)} />
       <div className="mb-2 font-mono text-xs tracking-wider text-gray-400">ADVERTISEMENT</div>
       <ins ref={placement} className="adsbygoogle" style={{ display: 'block' }}
-        data-ad-client={publisher} data-ad-slot={unit}
+        data-ad-client={client} data-ad-slot={adSlot}
         data-ad-format="auto" data-full-width-responsive="true" />
     </aside>
   );

@@ -6,6 +6,20 @@ import Script from 'next/script';
 const CONSENT_KEY = 'cookies_accepted';
 const CONSENT_EVENT = 'ictflow-cookie-consent';
 
+const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || '';
+
+export function AdSenseScript({ onReady, onError }) {
+  return (
+    <>
+      {ADSENSE_CLIENT ? (
+        <Script async crossOrigin="anonymous" strategy="afterInteractive"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          onReady={onReady} onError={onError} />
+      ) : null}
+    </>
+  );
+}
+
 export default function ThirdPartyScripts() {
   const [consent, setConsent] = useState(false);
 
