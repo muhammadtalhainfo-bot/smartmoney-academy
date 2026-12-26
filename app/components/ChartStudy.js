@@ -14,16 +14,16 @@ const studies = {
   'ict-power-of-three': [6, sweep, 146, 65, 1, 'Range', 'Where does price first leave the marked range after candle 5?', 'Candle 6 moves above the range of candles 2–5, then closes back inside. Candle 7 closes below the range. This is one possible sequence, not a prediction.']
 }
 
-export default function ChartStudy({ slug }) {
+export default function ChartStudy({ slug, compact = false, onToggle }) {
   const study = studies[slug]
   if (!study) return null
   const [lesson, bars, bottom, top, start, label, question, answer] = study
   const x = i => 22 + i * 34
   const gold = '#f5d56d'
   return (
-    <figure style={{margin:'0 0 36px',padding:'clamp(14px,3vw,26px)',border:'1px solid #454133',borderRadius:18,background:'linear-gradient(135deg,#171915,#0d1014)',textAlign:'left'}}>
+    <figure style={{margin:compact ? 0 : '0 0 36px',padding:'clamp(14px,3vw,26px)',border:'1px solid #454133',borderRadius:18,background:'linear-gradient(135deg,#171915,#0d1014)',textAlign:'left'}}>
       <div style={{color:gold,font:'12px DM Mono,monospace',letterSpacing:1.5}}>CHART STUDY · SIMULATED</div>
-      <svg viewBox="0 0 406 224" width="100%" style={{display:'block',maxWidth:610,margin:'6px auto'}} role="img" aria-label={label + '. ' + answer}>
+      <svg viewBox="0 0 406 224" width="100%" style={{display:'block',maxWidth:610,margin:'6px auto'}} role="img" aria-label={label + '. ' + question + ' ' + bars.map(([open, high, low, close], i) => 'Candle ' + (i + 1) + ' opens at ' + (200-open) + ', high ' + (200-high) + ', low ' + (200-low) + ', closes at ' + (200-close)).join('. ') + '. Marked level ' + (200-top) + (top === bottom ? '' : ' to ' + (200-bottom))}>
         {[30,70,110,150,190].map(y => <path key={y} d={`M6 ${y} H280`} stroke="#ffffff18"/>)}
         <rect x={x(start)-10} y={top} width={290-x(start)} height={bottom-top} fill="#e8c54724"/>
         {[...new Set([top,bottom])].map(y => <path key={y} d={`M${x(start)-10} ${y} H287`} stroke={gold} strokeDasharray="4 4"/>)}
@@ -38,7 +38,7 @@ export default function ChartStudy({ slug }) {
       </svg>
       <figcaption style={{color:'#edf1f6',lineHeight:1.55,fontSize:16}}>
         <strong>{question}</strong>
-        <details style={{marginTop:6}}>
+        <details onToggle={onToggle} style={{marginTop:6}}>
           <summary style={{cursor:'pointer',color:gold,padding:'10px 0'}}>Check your answer</summary>
           <p style={{margin:'0 0 14px',color:'#cdd5de'}}>{answer}</p>
           <Link href={`/lesson/${lesson}`} style={{color:gold,textDecoration:'underline'}}>Practice in the free module →</Link>

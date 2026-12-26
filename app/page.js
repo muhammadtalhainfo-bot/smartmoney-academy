@@ -1,4 +1,4 @@
-import ChartStudy from '@/app/components/ChartStudy'
+import HomeStudy from '@/app/components/HomeStudy';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
@@ -63,65 +63,7 @@ export default function HomePage() {
 
       <Navbar active="/" />
 
-      {/* ── HERO ── */}
-      <section className="grid-bg" style={{ position:'relative', zIndex:10, minHeight:'90vh', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', textAlign:'center', padding:'80px 24px' }}>
-        <div style={{ position:'absolute', top:'35%', left:'50%', transform:'translate(-50%,-50%)', width:'min(700px,90vw)', height:'min(700px,90vw)', background:'radial-gradient(circle, rgba(212,168,67,0.1) 0%, transparent 65%)', pointerEvents:'none' }} />
-
-        {/* Live badge */}
-        <div className="fade-up d1" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'6px 16px', borderRadius:'100px', border:'1px solid rgba(232,197,71,0.3)', background:'rgba(232,197,71,0.04)', marginBottom:'28px' }}>
-          <span style={{ width:7, height:7, borderRadius:'50%', background:'#E8C547', display:'inline-block', animation:'pulse 2s infinite' }} />
-          <span style={{ fontFamily:'DM Mono,monospace', fontSize:'11px', color:'#E8C547', letterSpacing:'0.15em' }}>FREE ICT & SMART MONEY EDUCATION</span>
-        </div>
-
-        <h1 className="fade-up d2 font-display" style={{ fontSize:'clamp(56px, 10vw, 120px)', lineHeight:0.9, marginBottom:'24px', maxWidth:'1100px' }}>
-          <span style={{ display:'block', color:'white' }}>LEARN ICT</span>
-          <span className="gold-text" style={{ display:'block' }}>WITH STRUCTURE</span>
-        </h1>
-
-        <p className="fade-up d3" style={{ color:'rgba(255,255,255,0.6)', fontSize:'clamp(15px, 2vw, 18px)', maxWidth:'520px', lineHeight:1.7, marginBottom:'12px', fontWeight:300 }}>
-          {`Study a structured ${CURRICULUM_STATS.moduleCount}-module ICT curriculum — from market structure and liquidity to execution, risk management, indices, gold and crypto.`}
-          <strong style={{ color:'rgba(255,255,255,0.9)', fontWeight:500 }}> Start free, then choose whether Pro tools are useful to you.</strong>
-        </p>
-
-        <p className="fade-up d3" style={{ color:'rgba(232,197,71,0.7)', fontFamily:'DM Mono,monospace', fontSize:'11px', letterSpacing:'0.12em', marginBottom:'36px' }}>
-          STRUCTURED LEARNING FOR TRADERS
-        </p>
-
-        <div className="fade-up d4" style={{ display:'flex', flexWrap:'wrap', gap:'12px', justifyContent:'center', marginBottom:'56px' }}>
-          <Link href="/lesson/1" className="btn-gold" style={{ padding:'16px 32px', borderRadius:'12px', fontFamily:'DM Mono,monospace', fontSize:'12px', letterSpacing:'0.12em', textTransform:'uppercase', textDecoration:'none', display:'inline-block' }}>
-            Start Lesson 1 — Free →
-          </Link>
-          <Link href="/courses" style={{ padding:'16px 32px', borderRadius:'12px', fontFamily:'DM Mono,monospace', fontSize:'12px', letterSpacing:'0.12em', textTransform:'uppercase', textDecoration:'none', border:'1px solid rgba(232,197,71,0.3)', color:'rgba(255,255,255,0.7)', transition:'all 0.2s', display:'inline-block' }}
-            className="hero-outline">
-            Explore {CURRICULUM_STATS.moduleCount} Modules
-          </Link>
-        </div>
-
-        {/* Stats */}
-        <div className="fade-up d5" style={{ display:'flex', gap:'48px', flexWrap:'wrap', justifyContent:'center' }}>
-          {[[String(CURRICULUM_STATS.moduleCount), 'ICT Modules'], [`${CURRICULUM_STATS.lessonCount}+`, 'Lessons'], ['$0', 'Cost'], ['2026', 'Updated']].map(([v, l]) => (
-            <div key={l} style={{ textAlign:'center' }}>
-              <div className="font-display gold-text" style={{ fontSize:'42px' }}>{v}</div>
-              <div style={{ fontFamily:'DM Mono,monospace', fontSize:'11px', color:'#C5CCD6', letterSpacing:'0.15em', textTransform:'uppercase', marginTop:'4px' }}>{l}</div>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'1px', background:'linear-gradient(90deg, transparent, rgba(232,197,71,0.3), transparent)' }} />
-      </section>
-
-      <section aria-labelledby="study-title" style={{position:'relative',zIndex:1,display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,340px),1fr))',alignItems:'center',gap:'clamp(22px,4vw,56px)',maxWidth:1120,margin:'auto',padding:'54px 24px 24px'}}>
-        <div>
-          <p style={{color:'#E8C547',font:'12px DM Mono,monospace',letterSpacing:2}}>FREE EXERCISE · 01</p>
-          <h2 id="study-title" className="font-display" style={{fontSize:'clamp(40px,5vw,66px)',lineHeight:1.04,margin:'16px 0'}}>Can you spot a liquidity sweep?</h2>
-          <p style={{color:'#d0d5db',fontSize:17,lineHeight:1.65,marginBottom:18}}>The dashed line marks an earlier high. Compare the thin wick with the wider candle body, then check your answer.</p>
-          <Link href="/learn/ict-liquidity" style={{color:'#E8C547',fontWeight:600}}>Read the liquidity guide →</Link>
-          <p style={{marginTop:22,fontSize:15,lineHeight:1.6,color:'#c2c9d1'}}>All lessons are free. Want a written routine for your chart reviews?{' '}
-            <Link href="/pricing#preview" style={{textDecoration:'underline',color:'white'}}>Preview the Pro trading plan</Link>
-          </p>
-        </div>
-        <ChartStudy slug="ict-liquidity" />
-      </section>
+      <HomeStudy modules={MODULES.map(({ id, title }) => ({ id, title }))} />
 
       {/* ── HOW IT WORKS ── */}
       <section style={{ position:'relative', zIndex:10, padding:'96px 24px', background:'#080808' }}>
@@ -338,14 +280,14 @@ export default function HomePage() {
         <div style={{ maxWidth:'640px', margin:'0 auto', textAlign:'center' }}>
           <div style={{ fontFamily:'DM Mono,monospace', fontSize:'11px', color:'#D8B94F', letterSpacing:'0.15em', marginBottom:'16px' }}>{'// BEGIN NOW'}</div>
           <h2 className="font-display" style={{ fontSize:'clamp(40px, 7vw, 72px)', color:'white', lineHeight:1, marginBottom:'16px' }}>
-            READY TO BUILD<br /><span className="gold-text">A STRUCTURED PROCESS?</span>
+            SAVE YOUR <span className="gold-text">PROGRESS</span>
           </h2>
           <p style={{ color:'#C5CCD6', fontSize:'15px', lineHeight:1.7, fontWeight:300, marginBottom:'36px' }}>
-            {`Build a structured trading study process around concepts, practice and review. ${CURRICULUM_STATS.moduleCount} modules. ${CURRICULUM_STATS.lessonCount}+ lessons. Start free.`}
+            Sign in to save passed quizzes, track XP and find your next lesson on the dashboard.
           </p>
           <div style={{ display:'flex', flexWrap:'wrap', gap:'12px', justifyContent:'center' }}>
-            <Link href="/lesson/1" className="btn-gold" style={{ padding:'16px 36px', borderRadius:'12px', fontFamily:'DM Mono,monospace', fontSize:'13px', letterSpacing:'0.12em', textTransform:'uppercase', textDecoration:'none', display:'inline-block' }}>
-              Start Lesson 1 Now — Free →
+            <Link href="/dashboard" className="btn-gold" style={{ padding:'16px 36px', borderRadius:'12px', fontFamily:'DM Mono,monospace', fontSize:'13px', letterSpacing:'0.12em', textTransform:'uppercase', textDecoration:'none', display:'inline-block' }}>
+              Open my dashboard →
             </Link>
             <Link href="/glossary" style={{ padding:'16px 28px', borderRadius:'12px', fontFamily:'DM Mono,monospace', fontSize:'12px', letterSpacing:'0.12em', textTransform:'uppercase', textDecoration:'none', border:'1px solid rgba(232,197,71,0.2)', color:'#C5CCD6', display:'inline-block' }}>
               ICT Glossary
