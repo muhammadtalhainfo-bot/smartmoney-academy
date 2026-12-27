@@ -5,7 +5,7 @@ import EmailCapture from '@/app/components/EmailCapture';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
-import { trackEvent, trackCheckoutStart } from '@/lib/analytics';
+import { analyticsAllowed, trackEvent, trackCheckoutStart } from '@/lib/analytics';
 import { PRO_ANNUAL_PRICE_USD, PRO_MONTHLY_PRICE_USD } from '@/lib/pricing';
 import { CURRICULUM_STATS } from '@/lib/curriculum';
 
@@ -71,9 +71,24 @@ export default function PricingClient({ available }) {
     const query = new URLSearchParams(window.location.search);
     const yearly = query.get('plan') === 'annual';
     const frame = requestAnimationFrame(() => setAnnual(yearly));
-    trackEvent('pricing_view', { page: 'pricing', plan: yearly ? 'annual' : 'monthly' });
-    return () => cancelAnimationFrame(frame);
-  }, []);
+    let recorded = false;
+    function recordView() {
+      if (recorded || !analyticsAllowed()) return;
+      recorded = true;
+      const source = query.get('from');
+      trackEvent('pricing_view', {
+        page: 'pricing', plan: yearly ? 'annual' : 'monthly',
+        entry_point: ['courses', 'sessions', 'amd'].includes(source) ? source : 'other',
+        billing_available: available ? 1 : 0,
+      });
+    }
+    recordView();
+    window.addEventListener('ictflow-cookie-consent', recordView);
+    return () => {
+      window.removeEventListener('ictflow-cookie-consent', recordView);
+      cancelAnimationFrame(frame);
+    };
+  }, [available]);
 
   async function handleCheckout() {
     setCheckoutLoading(true);
@@ -159,10 +174,10 @@ export default function PricingClient({ available }) {
 
           <div id="plans" style={{scrollMarginTop:90}} />
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '14px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '100px', padding: '6px 8px' }}>
-            <button type="button" onClick={() => setAnnual(false)} aria-pressed={!annual} style={{ padding: '8px 20px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em', transition: 'all 0.2s', background: !annual ? '#E8C547' : 'transparent', color: !annual ? 'black' : 'rgba(255,255,255,0.85)' }}>
+            <button type="button" onClick={() => { setAnnual(false); trackEvent('billing_period_selected', { plan: 'monthly' }); }} aria-pressed={!annual} style={{ padding: '8px 20px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em', transition: 'all 0.2s', background: !annual ? '#E8C547' : 'transparent', color: !annual ? 'black' : 'rgba(255,255,255,0.85)' }}>
               MONTHLY
             </button>
-            <button type="button" onClick={() => setAnnual(true)} aria-pressed={annual} style={{ padding: '8px 20px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em', transition: 'all 0.2s', background: annual ? '#E8C547' : 'transparent', color: annual ? 'black' : 'rgba(255,255,255,0.85)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button type="button" onClick={() => { setAnnual(true); trackEvent('billing_period_selected', { plan: 'annual' }); }} aria-pressed={annual} style={{ padding: '8px 20px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em', transition: 'all 0.2s', background: annual ? '#E8C547' : 'transparent', color: annual ? 'black' : 'rgba(255,255,255,0.85)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               ANNUAL
               <span style={{ background: annual ? 'rgba(0,0,0,0.2)' : 'rgba(52,211,153,0.15)', color: annual ? 'black' : '#34D399', fontSize: '9px', padding: '2px 7px', borderRadius: '100px', fontWeight: 600 }}>SAVE {savings}%</span>
             </button>
