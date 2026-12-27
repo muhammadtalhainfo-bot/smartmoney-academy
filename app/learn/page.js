@@ -53,6 +53,11 @@ export default function LearnHub() {
           <p style={{maxWidth:720,color:'rgba(255,255,255,.7)',fontSize:18,lineHeight:1.7}}>
             Clear explanations of ICT and Smart Money Concepts, with practical rules, examples and limitations. Learn the framework, then test ideas yourself.
           </p>
+          <nav aria-label="Practice with numbers" className="mt-6 flex flex-wrap gap-4 text-[#E8C547] underline">
+            <Link href="/learn/ict-ote#exercise">OTE calculator</Link>
+            <Link href="/learn/ict-premium-discount#exercise">Premium and discount calculator</Link>
+            <Link href="/learn/ict-smt-divergence#exercise">SMT divergence test</Link>
+          </nav>
         </header>
         <section style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,280px),1fr))',gap:18}}>
           {SEO_PAGES.map(p => (
