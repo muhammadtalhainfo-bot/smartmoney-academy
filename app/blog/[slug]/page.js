@@ -1,3 +1,4 @@
+import PsychologyReview from '../PsychologyReview';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -18,6 +19,17 @@ import SessionClock from '../SessionClock';
 function articleForSearch(posts, slug) {
   const post = posts.find(item => item?.slug === slug);
   if (!post) return null;
+  if (slug === 'trading-psychology-complete-guide') {
+    const title = '5 Trading Psychology Tips for FOMO and Revenge Trading';
+    const description = 'Review one simulated trade with five questions. Spot a late entry, a skipped pause or a change in risk, then write one rule to test in your next replay.';
+    const content = Array.isArray(post.content) ? post.content.map(block => {
+      if (block?.type !== 'heading') return block;
+      if (block.text?.startsWith('Chapter 5:')) return { ...block, text: 'Chapter 5 — When discipline helps and where it falls short' };
+      if (block.text?.startsWith('Chapter 6:')) return { ...block, text: 'Chapter 6 — Building confidence from a record' };
+      return block;
+    }) : post.content;
+    return { ...post, title, description, metaTitle: title, metaDesc: description, content };
+  }
   if (slug === 'ict-killzones-guide') {
     return { ...post, title: 'ICT Killzone Times and Local Time Converter',
       metaTitle: 'ICT Killzone Times – New York, London & Asia Converter',
@@ -246,6 +258,7 @@ export default async function BlogPost({ params }) {
           <p style={{ fontSize: '17px', color: 'rgba(255,255,255,0.75)', lineHeight: 1.8, fontWeight: 300, marginBottom: '32px', borderLeft: '3px solid #E8C547', paddingLeft: '20px' }}>{post.description}</p>
         )}
 
+        {slug === 'trading-psychology-complete-guide' && <PsychologyReview />}
         {slug === 'ict-killzones-guide' && (
           <>
             <SessionClock />
