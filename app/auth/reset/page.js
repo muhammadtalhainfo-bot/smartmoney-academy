@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase';
 
 export default function ResetPasswordPage() {
@@ -10,7 +10,7 @@ export default function ResetPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
-  const router = useRouter();
+
   const redirectTimerRef = useRef(null);
 
   useEffect(() => () => {
@@ -23,14 +23,27 @@ export default function ResetPasswordPage() {
     if (password !== confirm) { setError('Passwords do not match'); return; }
     if (password.length < 8) { setError('Password must be at least 8 characters'); return; }
     setLoading(true);
-    const supabase = createClient();
-    const { error } = await supabase.auth.updateUser({ password });
+    let error;
+    try {
+      const supabase = createClient();
+      const { data, error: sessionError } = await supabase.auth.getUser();
+      if (sessionError || !data?.user || new URLSearchParams(window.location.search).has('error')) {
+        setError('This link is invalid or expired. Request a new reset email in this browser.');
+        setLoading(false);
+        return;
+      }
+      ({ error } = await supabase.auth.updateUser({ password }));
+    } catch {
+      setError('Unable to connect. Please try again.');
+      setLoading(false);
+      return;
+    }
     setLoading(false);
     if (error) {
       setError('Unable to update your password. Please request a new reset link and try again.');
     } else {
       setSuccess(true);
-      redirectTimerRef.current = setTimeout(() => router.push('/dashboard'), 2000);
+      redirectTimerRef.current = setTimeout(() => window.location.replace('/dashboard'), 800);
     }
   };
 
@@ -61,7 +74,7 @@ export default function ResetPasswordPage() {
                 placeholder="Repeat password"
                 style={{ width: '100%', background: '#080808', border: '1px solid #E8C547', borderRadius: '8px', padding: '12px 14px', color: 'white', fontSize: '14px', boxSizing: 'border-box', outline: 'none' }} />
             </div>
-            {error && <div role="alert" aria-live="assertive" style={{ color: '#FCA5A5', fontFamily: 'DM Mono, monospace', fontSize: '12px', marginBottom: '14px' }}>{error}</div>}
+            {error && <div role="alert" aria-live="assertive" style={{ color: '#FCA5A5', fontFamily: 'DM Mono, monospace', fontSize: '12px', marginBottom: '14px' }}>{error} <Link href="/auth" className="underline">Return to sign in</Link></div>}
             <button type="submit" disabled={loading}
               style={{ width: '100%', background: 'linear-gradient(135deg, #E8C547, #F0C96A)', color: '#080808', border: 'none', borderRadius: '10px', padding: '14px', fontFamily: 'DM Mono, monospace', fontSize: '12px', fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer', letterSpacing: '0.1em', opacity: loading ? 0.7 : 1 }}>
               {loading ? 'UPDATING...' : 'UPDATE PASSWORD'}
