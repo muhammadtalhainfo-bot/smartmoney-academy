@@ -1,3 +1,4 @@
+import GuideExercise from '../GuideExercise'
 import ChartStudy from '@/app/components/ChartStudy'
 import Link from 'next/link'
 import Navbar from '@/app/components/Navbar'
@@ -221,6 +222,7 @@ export default async function SEOGuide({ params }) {
         </div>
 
         <ChartStudy slug={slug} />
+        <GuideExercise slug={slug} />
         {page.sections.map(([heading,body]) => (
           <section key={heading} style={{marginBottom:38}}>
             <h2 style={{fontSize:30,lineHeight:1.2,marginBottom:12}}>{heading}</h2>
