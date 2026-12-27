@@ -79,6 +79,20 @@ async function run() {
     console.log('PASS signup, email confirmation and dashboard')
     await page.close()
     page = await fresh()
+    phase = 'unavailable email service'
+    await goto('/auth?mode=forgot')
+    const recover = '**/auth/v1/recover*'
+    await page.route(recover, route => route.fulfill({
+      status: 400, contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body: JSON.stringify({ code: 'email_address_not_authorized', error_code: 'email_address_not_authorized', msg: 'Delivery unavailable' }),
+    }))
+    await page.getByLabel('Password reset email address').fill(email)
+    await submit()
+    await page.getByText(/Password reset email is unavailable/).waitFor()
+    await page.getByRole('button', { name: 'Continue with Google' }).waitFor()
+    await page.unroute(recover)
+    console.log('PASS email service restriction feedback')
     phase = 'send recovery'
     await goto('/auth?mode=forgot')
     await page.getByLabel('Password reset email address').fill(email)

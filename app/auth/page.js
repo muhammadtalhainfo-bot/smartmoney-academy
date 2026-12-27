@@ -70,7 +70,8 @@ function AuthPageInner() {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectTo)}`,
+        redirectTo: window.location.origin + '/auth/callback' +
+          (redirectTo === '/dashboard' ? '' : '?next=' + encodeURIComponent(redirectTo)),
       }
     });
     if (error) {
@@ -157,7 +158,13 @@ function AuthPageInner() {
     });
     setLoading(false);
     if (error) {
-      setError('Unable to send the reset link. Please check the email address and try again.');
+      if (error.status === 429 || error.code === 'over_email_send_rate_limit') {
+        setError('Too many email requests. Wait before requesting another link.');
+      } else if (error.code === 'email_address_not_authorized' || error.status >= 500) {
+        setError('Password reset email is unavailable right now. Please try again later.');
+      } else {
+        setError('Could not request a reset link. Check your connection and try again.');
+      }
     } else { setForgotSent(true); }
   };
 
@@ -253,8 +260,9 @@ function AuthPageInner() {
             {showForgot && (
               <div style={{ background: 'rgba(212,168,67,0.05)', border: '1px solid rgba(232,197,71,0.95)', borderRadius: '12px', padding: '18px' }}>
                 <div style={{ fontFamily: 'DM Mono', fontSize: '10px', color: '#E8C547', marginBottom: '12px', letterSpacing: '0.12em' }}>{'// RESET PASSWORD'}</div>
+                <p className="mb-3 text-sm leading-6 text-gray-200">Open the newest link in this browser. If you normally sign in with Google, use the same Google account instead.</p>
                 {forgotSent ? (
-                  <div style={{ color: '#34D399', fontFamily: 'DM Sans', fontSize: '13px' }}>If your account exists, check your inbox and spam folder. Open the latest reset link in this browser.</div>
+                  <div style={{ color: '#34D399', fontFamily: 'DM Sans', fontSize: '13px' }}>If your account exists, check your inbox and spam folder for the reset email.</div>
                 ) : (
                   <>
                     <input name="email" required autoComplete="email" aria-label="Password reset email address" value={forgotEmail} onChange={e => setForgotEmail(e.target.value)}
@@ -272,6 +280,7 @@ function AuthPageInner() {
                     </div>
                   </>
                 )}
+                <button type="button" disabled={loading} onClick={guard(handleGoogle)} className="mt-4 w-full rounded-lg border border-[#786847] px-3 py-3 text-sm text-white">Continue with Google</button>
               </div>
             )}
 
