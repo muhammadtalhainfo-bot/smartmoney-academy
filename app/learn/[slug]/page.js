@@ -223,6 +223,14 @@ export default async function SEOGuide({ params }) {
         </div>
 
         {slug === 'ict-liquidity' ? <LiquidityReplay /> : <ChartStudy slug={slug} />}
+        {slug === 'ict-order-block' && (
+          <section style={{lineHeight:1.7,margin:'28px 0'}}>
+            <h2 style={{fontSize:28}}>Order block vs breaker block</h2>
+            <p>Suppose you mark a bullish zone from 98 to 100 and require a close below 98 to invalidate it. A wick to 97 followed by a close at 99 leaves the zone intact under that rule. A close at 97 invalidates it. To study a possible breaker, wait for a return from below and record whether the old zone acts as resistance. Without that return, log only the failed block.</p>
+            <p>Compare the <Link className="underline text-[#E8C547]" href="/blog/ict-bullish-order-block-complete">bullish example</Link> with the <Link className="underline text-[#E8C547]" href="/blog/ict-bearish-order-block-complete">bearish example</Link>, then test your labels on a <Link className="underline text-[#E8C547]" href="/blog/ict-single-candle-order-block-scob">single-candle block</Link>.</p>
+            <p>For another comparison, study <Link className="underline text-[#E8C547]" href="/learn/ict-mitigation-block">mitigation blocks</Link> and the <Link className="underline text-[#E8C547]" href="/blog/ict-displacement-move-explained">displacement move</Link> that follows a zone.</p>
+          </section>
+        )}
         <GuideExercise slug={slug} />
         <aside style={{borderLeft:'3px solid #E8C547',padding:'8px 18px',margin:'24px 0 36px'}}>
           <strong>Can you explain it without the chart?</strong>
