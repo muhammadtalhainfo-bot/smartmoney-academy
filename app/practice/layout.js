@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'ICT Practice Quiz — Test Your ICT & SMC Knowledge',
-  description: 'Test your ICT and Smart Money Concepts knowledge with interactive quizzes. Market Structure, Liquidity, FVGs, Order Blocks, AMD and more. Track your score and improve.',
+  title: 'Free ICT Trading Quiz | Daily SMC Practice Questions',
+  description: 'Practice ICT trading concepts with five free daily questions. Check answers, retry mistakes and review market structure, liquidity and fair value gaps.',
   keywords: ['ICT trading quiz', 'smart money concepts test', 'ICT knowledge test', 'trading quiz', 'ICT practice questions'],
   alternates: { canonical: 'https://ictflow.com/practice' },
   openGraph: {
