@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase';
 import { trackEvent, trackLessonStart, trackLessonComplete, trackShare } from '@/lib/analytics';
 import Link from 'next/link';
 import Image from 'next/image';
+import StudyLab from './StudyLab';
 import AdSlot from '@/app/components/AdSlot';
 
 
@@ -447,6 +448,7 @@ export default function LessonClient({ guides = [], lesson, lessonId, moduleDiag
           </div>
         </div>
 
+        <StudyLab key={lessonId} lessonId={lessonId} />
         <AdSlot key={lessonId} />
 
         {/* ── Content sections ── */}
