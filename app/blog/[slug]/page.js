@@ -34,14 +34,14 @@ function articleForSearch(posts, slug) {
     return { ...post, title, description, metaTitle: title, metaDesc: description, content };
   }
   if (slug === 'ict-killzones-guide') {
-    return { ...post, title: 'ICT Killzone Times and Local Time Converter',
-      metaTitle: 'ICT Killzone Times – New York, London & Asia Converter',
+    return { ...post, title: 'ICT Kill Zone Times and Local Time Converter',
+      metaTitle: 'ICT Kill Zone Times | New York, London & Asia Converter',
       metaDesc: 'Convert ICT session times from New York to your time zone for any study date. Check the Asian range, London and New York AM with daylight saving.',
       description: 'The New York morning kill zone in this guide runs from 7 to 11 AM New York time. London runs from 2 to 5 AM, and the Asian reference range runs from 7 PM to midnight. Convert each window below.' };
   }
   if (slug === 'power-of-three-amd-model') {
     return { ...post, title: 'ICT Power of Three (AMD) Explained with a Chart',
-      metaTitle: 'ICT Power of Three (AMD) – Chart Example and Quiz',
+      metaTitle: 'ICT Power of Three (AMD) Explained | 8-Candle Example',
       metaDesc: 'See accumulation, manipulation and distribution on an eight-candle chart. Test the ICT Power of Three pattern and learn when the labels break down.',
       description: 'The ICT Power of Three, or AMD, describes a range, a false break and an expansion in the other direction. The names refer to accumulation, manipulation and distribution. They describe a chart interpretation and cannot establish intent.' };
   }
@@ -266,6 +266,9 @@ export default async function BlogPost({ params }) {
         {slug === 'ict-killzones-guide' && (
           <>
             <SessionClock />
+            <h2 className="mt-6 mb-3 text-2xl font-semibold">When does the New York kill zone start in UTC?</h2>
+            <p className="mb-4 leading-relaxed text-gray-300">For the 7–11 AM New York window used here, a January replay runs from 12:00 to 16:00 UTC. In July the same local hours run from 11:00 to 15:00 UTC. A 15:30 UTC candle falls inside the January window and outside the July window. Set the converter to the chart date before labeling a candle.</p>
+            <p className="mb-4 text-gray-300">Record the date, time zone and session boundary in your notes. <Link className="underline text-[#E8C547]" href="/pricing?from=sessions#preview">See how the Pro plan organizes a replay session</Link>.</p>
             <p className="mb-6 leading-relaxed text-gray-300">For a replay, compare the same time window on two dates. See <Link className="text-[#E8C547] underline" href="/lesson/19">session timing and market hours</Link> and <Link className="text-[#E8C547] underline" href="/lesson/25">how to identify a Judas swing</Link>.</p>
           </>
         )}
@@ -274,6 +277,9 @@ export default async function BlogPost({ params }) {
             <h2 className="mb-3 text-2xl font-semibold">Can you identify the three phases?</h2>
             <p className="mb-4 leading-relaxed text-gray-300">Use candles 2 through 5 to fix the range. Read candle 6 before looking at 7 and 8. Mark the first wick outside the range and the first close beyond the opposite side.</p>
             <ChartStudy slug="ict-power-of-three" />
+            <h2 className="mt-6 mb-3 text-2xl font-semibold">What would rule out the AMD label?</h2>
+            <p className="mb-4 leading-relaxed text-gray-300">Suppose the range is 100–104. A low of 99 followed by a close at 101 records a sweep. If the next high is 105 but the close is 103, the opposite boundary still has no close beyond it. Under the close-based rule above, mark this example incomplete. A close at 105 would change that label. Score both cases before checking what happened next.</p>
+            <p className="mb-4 text-gray-300">Use a <Link className="underline text-[#E8C547]" href="/pricing?from=amd#preview">filled Pro plan example</Link> to compare your rule with a written checklist.</p>
             <p className="leading-relaxed text-gray-300">If candles 7 and 8 had stayed inside, the chart would show a failed break without the final expansion. Keep that case in your sample. Compare <Link className="text-[#E8C547] underline" href="/lesson/9">market maker models</Link> or <Link className="text-[#E8C547] underline" href="/lesson/28">build a backtest</Link>.</p>
           </section>
         )}
