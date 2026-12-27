@@ -202,7 +202,7 @@ function AuthPageInner() {
             ))}
           </div>
 
-          <form onSubmit={guard(showForgot ? handleForgotPassword : handleAuth)} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <form method="post" onSubmit={guard(showForgot ? handleForgotPassword : handleAuth)} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
             {!showForgot && <>
             {/* Email */}

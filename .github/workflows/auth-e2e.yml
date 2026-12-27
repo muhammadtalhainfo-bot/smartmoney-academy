@@ -1,0 +1,60 @@
+name: Account lifecycle
+on:
+  pull_request:
+    paths:
+      - 'app/auth/**'
+      - 'lib/auth-flow.mjs'
+      - 'lib/supabase.js'
+      - '.github/workflows/auth-e2e.yml'
+      - 'scripts/account-e2e.cjs'
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Start disposable Supabase with email confirmation and Mailpit
+        run: |
+          mkdir "$RUNNER_TEMP/auth-test"
+          cd "$RUNNER_TEMP/auth-test"
+          npm install --no-save supabase@2 playwright-core@1
+          npx supabase init
+          sed -i '/^\[auth.email\]$/,/^\[/s/^enable_confirmations = false/enable_confirmations = true/;s|^site_url = .*|site_url = "http://localhost:3000"|;s|^additional_redirect_urls = .*|additional_redirect_urls = ["http://localhost:3000/**"]|' supabase/config.toml
+          grep -q '^enable_confirmations = true' supabase/config.toml
+          npx supabase start -x studio,storage-api,imgproxy,realtime,edge-runtime,logflare,vector,supavisor > /dev/null
+          key=$(npx supabase status -o json | jq -er '.ANON_KEY // .PUBLISHABLE_KEY')
+          echo "::add-mask::$key"
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$key" >> "$GITHUB_ENV"
+          # Only the tables needed to render dashboard progress in this disposable database.
+          docker exec -i supabase_db_auth-test psql -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          create table public.profiles(id uuid primary key, name text, username text, xp int default 0, streak int default 0, longest_streak int default 0, is_pro boolean default false);
+          create table public.lesson_completions(user_id uuid, lesson_id int, quiz_score int, completed_at timestamptz);
+          grant select on public.profiles, public.lesson_completions to authenticated;
+          alter table public.profiles enable row level security;
+          alter table public.lesson_completions enable row level security;
+          create policy own_profile on public.profiles for select using (auth.uid() = id);
+          create policy own_progress on public.lesson_completions for select using (auth.uid() = user_id);
+          create function public.fixture_profile() returns trigger language plpgsql security definer set search_path = '' as $$ begin insert into public.profiles(id,name,username) values(new.id,'Fixture','fixture'); return new; end $$;
+          create trigger fixture after insert on auth.users for each row execute function public.fixture_profile();
+          notify pgrst, 'reload schema';
+          SQL
+      - name: Exercise the application with a fresh browser
+        run: |
+          # Allow the local auth origin only in this disposable checkout.
+          sed -i "s|connect-src 'self'|connect-src 'self' http://127.0.0.1:54321|" next.config.js
+          npm run build > "$RUNNER_TEMP/build.log"
+          npx next start -H 127.0.0.1 > "$RUNNER_TEMP/next.log" 2>&1 &
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 2 http://localhost:3000/auth > /dev/null
+          NODE_PATH="$RUNNER_TEMP/auth-test/node_modules" node scripts/account-e2e.cjs
