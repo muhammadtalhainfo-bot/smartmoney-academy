@@ -251,6 +251,7 @@ export default async function SEOGuide({ params }) {
         <section style={{borderTop:'1px solid rgba(255,255,255,.12)',paddingTop:30,marginTop:48}}>
           <h2 style={{fontSize:26}}>Continue learning</h2>
           <ul className="my-5 space-y-3 text-sm text-gray-200">
+            {slug === 'fair-value-gap-trading' && <li><Link href="/blog/ict-implied-fair-value-gap-ifvg" className="underline underline-offset-4">Compare a gap fill with an inversion →</Link></li>}
             {article && <li><Link href={'/blog/' + article[0]} className="underline underline-offset-4">{article[1]} →</Link></li>}
             {followUps.map(entry => <li key={entry.id}><Link href={'/lesson/' + entry.id} className="underline underline-offset-4">{entry.title} · Lesson and quiz →</Link></li>)}
           </ul>
