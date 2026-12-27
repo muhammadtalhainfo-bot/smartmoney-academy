@@ -32,6 +32,7 @@ jobs:
           npm install --no-save supabase@2 playwright-core@1
           npx supabase init
           sed -i '/^\[auth.email\]$/,/^\[/s/^enable_confirmations = false/enable_confirmations = true/;s|^site_url = .*|site_url = "http://127.0.0.1:3000"|;s|^additional_redirect_urls = .*|additional_redirect_urls = ["http://127.0.0.1:3000/**"]|' supabase/config.toml
+          grep -q '^enable_confirmations = true' supabase/config.toml
           npx supabase start -x studio,storage-api,imgproxy,realtime,edge-runtime,logflare,vector,supavisor > /dev/null
           key=$(npx supabase status -o json | jq -er '.ANON_KEY // .PUBLISHABLE_KEY')
           echo "::add-mask::$key"
@@ -53,6 +54,7 @@ jobs:
         run: |
           # Allow the local auth origin only in this disposable checkout.
           sed -i "s|connect-src 'self'|connect-src 'self' http://127.0.0.1:54321|" next.config.js
-          npx next dev --webpack -H 127.0.0.1 > "$RUNNER_TEMP/next.log" 2>&1 &
+          npm run build > "$RUNNER_TEMP/build.log"
+          npx next start -H 127.0.0.1 > "$RUNNER_TEMP/next.log" 2>&1 &
           curl -fsS --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/auth > /dev/null
           NODE_PATH="$RUNNER_TEMP/auth-test/node_modules" node scripts/account-e2e.cjs

@@ -32,6 +32,17 @@ async function run() {
   try {
     const fresh = async () => {
       const page = await browser.newPage()
+      page.on('pageerror', err => console.log('Browser error class', err.name))
+      page.on('response', async r => {
+        const path = new URL(r.url()).pathname
+        if (['/auth/v1/signup','/auth/v1/token','/auth/v1/recover','/auth/v1/user','/auth/v1/verify','/auth/callback','/dashboard','/auth/reset'].includes(path)) {
+          console.log('HTTP', path, r.status())
+          if (r.status() >= 400) {
+            const body = await r.json().catch(() => ({}))
+            if (/^[a-z_]{1,50}$/.test(body.error_code || '')) console.log('Provider error', body.error_code)
+          }
+        }
+      })
       page.setDefaultTimeout(35000)
       return page
     }
@@ -47,10 +58,13 @@ async function run() {
     }
     phase = 'signup'
     await goto('/auth?mode=signup&next=/dashboard')
+    phase = 'signup form'
     await page.fill('#username', 'fixture')
     await page.fill('#email', email)
     await page.fill('#password', original)
+    phase = 'signup submit'
     await submit()
+    phase = 'signup inbox message'
     await page.getByText(/Check your inbox for a confirmation/).waitFor()
     phase = 'confirmation email'
     const confirm = await mailLink('signup')
@@ -95,7 +109,8 @@ async function run() {
   }
 }
 
-run().catch(() => {
+run().catch(err => {
+  console.error(err.name, err.message.split(':')[0].replace(/[^a-zA-Z. ]/g,'').slice(0,28))
   // Never log browser traces, email links or generated passwords.
   console.error('Account lifecycle failed at ' + phase)
   process.exitCode = 1
