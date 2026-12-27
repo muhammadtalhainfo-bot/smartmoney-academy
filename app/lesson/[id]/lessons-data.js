@@ -494,63 +494,63 @@ export const LESSONS_EXTRA = {
     intro: `A Judas swing is an ICT label for a move beyond a reference range that fails to hold and is followed by a move the other way. You can test the sequence on a chart. You cannot tell from a wick who traded or why. This exercise distinguishes the first sign of failure from the later evidence of expansion.`,
     sections: [
       {
-        "title": "What counts as a Judas swing?",
-        "content": "Start with a completed range. Mark its high and low and freeze both lines. In this exercise the next candle must trade beyond one boundary and close strictly inside. The following two candles must include a close beyond the opposite boundary.\n\nA wick alone passes only the first part of the test. The two-candle limit is a classroom convention. Changing it changes which examples qualify.",
-        "highlight": "Record three separate observations — excursion, return and opposite close."
+        title: "What counts as a Judas swing?",
+        content: "Start with a completed range. Mark its high and low and freeze both lines. In this exercise the next candle must trade beyond one boundary and close strictly inside. The following two candles must include a close beyond the opposite boundary.\n\nA wick alone passes only the first part of the test. The two-candle limit is a classroom convention. Changing it changes which examples qualify.",
+        highlight: "Record three separate observations — excursion, return and opposite close."
       },
       {
-        "title": "London replay with a false break",
-        "content": "Suppose the range before your chosen London window runs from 98 to 102. The first candle reaches 103, then closes at 101. The second closes at 99. The third closes at 97.\n\nAt 101 you know only that the move returned inside. At 99 the close is still inside. Only the close at 97 completes this example. Cover the last two candles and describe the evidence again.",
-        "highlight": "Do not label a completed reversal on the first candle."
+        title: "London replay with a false break",
+        content: "Suppose the range before your chosen London window runs from 98 to 102. The first candle reaches 103, then closes at 101. The second closes at 99. The third closes at 97.\n\nAt 101 you know only that the move returned inside. At 99 the close is still inside. Only the close at 97 completes this example. Cover the last two candles and describe the evidence again.",
+        highlight: "Do not label a completed reversal on the first candle."
       },
       {
-        "title": "New York replay with a different result",
-        "content": "Use the same 98–102 range for a separate morning. A candle reaches 97 and closes at 99. The next closes are 101 and 102. Our rule requires a close above 102, so the pattern is incomplete.\n\nIf the next candle closes at 103, record a late break separately. Extending the cutoff only when it helps makes the original test impossible to reproduce."
+        title: "New York replay with a different result",
+        content: "Use the same 98–102 range for a separate morning. A candle reaches 97 and closes at 99. The next closes are 101 and 102. Our rule requires a close above 102, so the pattern is incomplete.\n\nIf the next candle closes at 103, record a late break separately. Extending the cutoff only when it helps makes the original test impossible to reproduce."
       },
       {
-        "title": "Measure the excursion",
-        "content": "In the London example the range is four points wide. The move from 102 to 103 extends one point beyond it, or 25% of the range. A one-point extension against a ten-point range is only 10%.\n\nRecord the raw distance and the fraction. Skip the fraction for a zero-width range. These measurements describe the sample without setting a universal threshold."
+        title: "Measure the excursion",
+        content: "In the London example the range is four points wide. The move from 102 to 103 extends one point beyond it, or 25% of the range. A one-point extension against a ten-point range is only 10%.\n\nRecord the raw distance and the fraction. Skip the fraction for a zero-width range. These measurements describe the sample without setting a universal threshold."
       },
       {
-        "title": "Connect the sequence to AMD",
-        "content": "The Power of Three framework uses the labels accumulation, manipulation and distribution. In the first replay, the initial range, the failed move above it and the subsequent close below it are the observations behind those labels.\n\nA session that never leaves its range lacks that sequence. Keep a separate category for cases that break both sides within one candle, because the high and low do not tell you which happened first."
+        title: "Connect the sequence to AMD",
+        content: "The Power of Three framework uses the labels accumulation, manipulation and distribution. In the first replay, the initial range, the failed move above it and the subsequent close below it are the observations behind those labels.\n\nA session that never leaves its range lacks that sequence. Keep a separate category for cases that break both sides within one candle, because the high and low do not tell you which happened first."
       },
       {
-        "title": "Build a fair comparison",
-        "content": "Choose consecutive dates, one time zone and a fixed candle interval. Record the full number of windows, how many returned inside and how many then crossed the opposite side in time.\n\nIf 8 of 20 windows returned inside and 3 completed the sequence, that is 3 of 8 returns but only 3 of 20 windows. Report both denominators. Neither count describes the profitability of a trading strategy.",
-        "highlight": "Repeat with the same definitions on unseen dates."
+        title: "Build a fair comparison",
+        content: "Choose consecutive dates, one time zone and a fixed candle interval. Record the full number of windows, how many returned inside and how many then crossed the opposite side in time.\n\nIf 8 of 20 windows returned inside and 3 completed the sequence, that is 3 of 8 returns but only 3 of 20 windows. Report both denominators. Neither count describes the profitability of a trading strategy.",
+        highlight: "Repeat with the same definitions on unseen dates."
       }
     ],
     quiz: [
       {
-        "q": "What can the chart establish?",
-        "options": [
+        q: "What can the chart establish?",
+        options: [
           "Who placed the orders",
           "Whether a candle crossed a level and closed back inside",
           "Which institution caused the move",
           "The next closing price"
         ],
-        "answer": 1
+        answer: 1
       },
       {
-        "q": "The range is 98–102. After a failed break above 102, which close completes the opposite break?",
-        "options": [
+        q: "The range is 98–102. After a failed break above 102, which close completes the opposite break?",
+        options: [
           "100",
           "97",
           "98",
           "103"
         ],
-        "answer": 1
+        answer: 1
       },
       {
-        "q": "The opposite break arrives after your chosen cutoff. How do you score it?",
-        "options": [
+        q: "The opposite break arrives after your chosen cutoff. How do you score it?",
+        options: [
           "Extend the cutoff for this case",
           "Delete the session",
           "Record a late break separately",
           "Count it as on time"
         ],
-        "answer": 2
+        answer: 2
       }
     ],
     nextLesson: { id: 26, title: `Balanced Price Range (BPR)` },
@@ -668,62 +668,62 @@ export const LESSONS_EXTRA = {
     intro: `Backtesting applies a written rule to historical data using only information available at each decision. Start with an observable question. For example, after a failed break of a range, how often does price close beyond the opposite boundary within two candles? Counting this event is different from simulating a trade.`,
     sections: [
       {
-        "title": "Write the rule before opening replay",
-        "content": "Define the instrument, time zone, interval, reference range and cutoff. Decide how to treat missing candles and ties. Save the definition as version one.\n\nExample rule: record a return only when price exceeds the prior high and closes strictly below it. A close exactly on the line fails this test. Keep the rule unchanged throughout the evaluation period."
+        title: "Write the rule before opening replay",
+        content: "Define the instrument, time zone, interval, reference range and cutoff. Decide how to treat missing candles and ties. Save the definition as version one.\n\nExample rule: record a return only when price exceeds the prior high and closes strictly below it. A close exactly on the line fails this test. Keep the rule unchanged throughout the evaluation period."
       },
       {
-        "title": "Separate development and evaluation",
-        "content": "Use an earlier period to design the rule and a later period to evaluate it. Hide future candles as you step through the data. A daily high is unknown at midday, so using the finished daily high to choose an earlier signal would leak future information.\n\nIf the evaluation results inspire a change, label it version two. The dates you already inspected now belong to development. Reserve new dates for another test."
+        title: "Separate development and evaluation",
+        content: "Use an earlier period to design the rule and a later period to evaluate it. Hide future candles as you step through the data. A daily high is unknown at midday, so using the finished daily high to choose an earlier signal would leak future information.\n\nIf the evaluation results inspire a change, label it version two. The dates you already inspected now belong to development. Reserve new dates for another test."
       },
       {
-        "title": "Keep a reproducible log",
-        "content": "For each date, record the rule version, signal time, reference levels, result and reason for any exclusion. Include missing fills, ties, skipped sessions and losses. If both a target and a stop fall within one candle, mark the order of events unknown unless finer data resolves it.\n\nFor simulated trades, choose one unit of initial risk called R. Use the same unit for gains, losses and estimated round-trip costs. Avoid subtracting a cost twice when it is already in the simulated fills.",
-        "highlight": "Keep the original rows and review loss types as hypotheses for process improvements."
+        title: "Keep a reproducible log",
+        content: "For each date, record the rule version, signal time, reference levels, result and reason for any exclusion. Include missing fills, ties, skipped sessions and losses. If both a target and a stop fall within one candle, mark the order of events unknown unless finer data resolves it.\n\nFor simulated trades, choose one unit of initial risk called R. Use the same unit for gains, losses and estimated round-trip costs. Avoid subtracting a cost twice when it is already in the simulated fills.",
+        highlight: "Keep the original rows and review loss types as hypotheses for process improvements."
       },
       {
-        "title": "Interpret sample size",
-        "content": "There is no universal number of trades that guarantees statistical significance. The size of the effect, variability and dependence between observations all matter. Several signals from a single market move can reflect the same event.\n\nFor example, changing one loss into a win moves the win rate by ten percentage points in a ten-trade sample and by one point in a hundred-trade sample. That arithmetic does not certify either sample.",
-        "highlight": "Report the number of observations alongside every percentage."
+        title: "Interpret sample size",
+        content: "There is no universal number of trades that guarantees statistical significance. The size of the effect, variability and dependence between observations all matter. Several signals from a single market move can reflect the same event.\n\nFor example, changing one loss into a win moves the win rate by ten percentage points in a ten-trade sample and by one point in a hundred-trade sample. That arithmetic does not certify either sample.",
+        highlight: "Report the number of observations alongside every percentage."
       },
       {
-        "title": "Calculate net expectancy",
-        "content": "In a simulated sample of ten trades, four gain 2R each and six lose 1R each. The gross total is 8R minus 6R, or 2R. Divide by ten to get 0.20R per trade. At a cost of 0.10R per trade the average falls to 0.10R. At 0.25R it becomes −0.05R.\n\nTwo sequences with the same average can have different losing streaks. Keep the chronological log so you can inspect the path as well as the average."
+        title: "Calculate net expectancy",
+        content: "In a simulated sample of ten trades, four gain 2R each and six lose 1R each. The gross total is 8R minus 6R, or 2R. Divide by ten to get 0.20R per trade. At a cost of 0.10R per trade the average falls to 0.10R. At 0.25R it becomes −0.05R.\n\nTwo sequences with the same average can have different losing streaks. Keep the chronological log so you can inspect the path as well as the average."
       },
       {
-        "title": "Compare the forward sample",
-        "content": "Apply the unchanged rule to newly arriving data in a simulation. Compare how often signals occur, which fills were possible, and how costs and drawdowns differ. Check timestamps and missing data before attributing a change to the market.\n\nA 50-trade minimum or a 10-percentage-point win-rate difference cannot certify robustness on its own. If the effect vanishes after costs, record that finding alongside the original result."
+        title: "Compare the forward sample",
+        content: "Apply the unchanged rule to newly arriving data in a simulation. Compare how often signals occur, which fills were possible, and how costs and drawdowns differ. Check timestamps and missing data before attributing a change to the market.\n\nA 50-trade minimum or a 10-percentage-point win-rate difference cannot certify robustness on its own. If the effect vanishes after costs, record that finding alongside the original result."
       }
     ],
     quiz: [
       {
-        "q": "What sample size guarantees statistical significance?",
-        "options": [
+        q: "What sample size guarantees statistical significance?",
+        options: [
           "50 trades",
           "100 trades",
           "No universal count guarantees it",
           "500 trades"
         ],
-        "answer": 2
+        answer: 2
       },
       {
-        "q": "Gross expectancy is 0.20R and round-trip costs average 0.25R per trade. What is net expectancy?",
-        "options": [
+        q: "Gross expectancy is 0.20R and round-trip costs average 0.25R per trade. What is net expectancy?",
+        options: [
           "0.45R",
           "−0.05R",
           "0.05R",
           "0.20R"
         ],
-        "answer": 1
+        answer: 1
       },
       {
-        "q": "You revised a rule after seeing the evaluation results. How should you test the revision?",
-        "options": [
+        q: "You revised a rule after seeing the evaluation results. How should you test the revision?",
+        options: [
           "Reuse the most profitable dates",
           "Freeze the revision and test unseen dates",
           "Exclude losing sessions",
           "Report the original result as the revised result"
         ],
-        "answer": 1
+        answer: 1
       }
     ],
     nextLesson: null,
