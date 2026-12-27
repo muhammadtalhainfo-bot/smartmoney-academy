@@ -224,6 +224,11 @@ export default async function SEOGuide({ params }) {
 
         {slug === 'ict-liquidity' ? <LiquidityReplay /> : <ChartStudy slug={slug} />}
         <GuideExercise slug={slug} />
+        <aside style={{borderLeft:'3px solid #E8C547',padding:'8px 18px',margin:'24px 0 36px'}}>
+          <strong>Can you explain it without the chart?</strong>
+          <p style={{lineHeight:1.65,margin:'8px 0'}}>Close the example and write down one observation that would change your answer. Then test your recall across five mixed topics.</p>
+          <Link href="/practice" style={{color:'#E8C547',textDecoration:'underline'}}>Take the free daily ICT trading quiz →</Link>
+        </aside>
         {page.sections.map(([heading,body]) => (
           <section key={heading} style={{marginBottom:38}}>
             <h2 style={{fontSize:30,lineHeight:1.2,marginBottom:12}}>{heading}</h2>

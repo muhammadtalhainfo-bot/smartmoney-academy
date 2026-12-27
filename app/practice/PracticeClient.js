@@ -4,12 +4,53 @@ import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
 
+import { trackEvent } from '@/lib/analytics';
+
+const drills = {
+  'Market Structure': ['ict-market-structure', 'Circle the last confirmed swing. Would a wick alone count under your rule, or do you require a close?'],
+  'Liquidity': ['ict-liquidity', 'Mark two equal highs. Compare a move that closes back below them with one that holds above. What evidence separates the two?'],
+  'Fair Value Gaps': ['fair-value-gap-trading', 'Hide the middle candle. Compare the first high with the third low, then check the opposite pair for a bearish gap.'],
+  'Order Blocks': ['ict-order-block', 'Mark the candidate candle and the swing the next move broke. Without a break, what evidence is missing?'],
+  'Killzones & Sessions': ['ict-killzones', 'Convert one session from New York time to your local clock for January and July. Check the dates for daylight saving changes.'],
+  'Power of Three / AMD': ['ict-power-of-three', 'Box the opening range and mark the first move outside it. Stop the replay there. Which phase can you only label in hindsight?'],
+  'Premium & Discount': ['ict-premium-discount', 'A range runs from 80 to 120. Its midpoint is 100. Move the low to 90 and check how the label for 103 changes.'],
+  'ICT Entry Models': ['ict-2022-model', 'List the model conditions in order. Pause after the first condition and name the evidence still missing.'],
+  'SMT Divergence': ['ict-smt-divergence', 'Align two charts to the same minute and compare corresponding swing highs. Repeat with mismatched timestamps to see why timing matters.'],
+  'IPDA & CRT': ['how-to-backtest-ict', 'Write down the reference period and the candle boundaries before revealing the next bar. Keep the same definition across samples.'],
+  'Risk Management': ['ict-risk-management', 'Compare a 10% drop from 100 with a 10% rise from 90. The different starting values explain why the result is 99.'],
+  'Silver Bullet': ['ict-silver-bullet', 'Mark the time window before looking for a pattern. Include one session where the setup never formed.'],
+  'General ICT': ['what-is-ict-trading', 'Explain the term in your own words and give a counterexample. Separate what you can see on the chart from what you infer.'],
+};
+
+function ReviewLink({ topic }) {
+  const [slug] = drills[topic] || drills['General ICT'];
+  return <Link className="inline-block mt-2 text-sm text-[#E8C547] underline" href={'/learn/' + slug}
+    onClick={() => trackEvent('practice_review_open', { topic })}>Study {topic} →</Link>;
+}
+
 export default function PracticeClient({ initialQuestions, dateStr }) {
   const questions = Array.isArray(initialQuestions) ? initialQuestions : [];
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState(null);
   const [revealed, setRevealed] = useState(false);
-  const [score, setScore] = useState(0);
+  const [history, setHistory] = useState('');
+  const [retry, setRetry] = useState({});
+  const day = Math.floor(Date.parse(dateStr + ' 00:00 UTC') / 86400000);
+  function saveScore() {
+    try {
+      const key = 'ictflow.practice.v1';
+      const days = JSON.parse(localStorage.getItem(key) || '{}');
+      days[day] = Math.max(Number(days[day]) || 0, finalScore);
+      const recent = Object.fromEntries(Object.entries(days).filter(([d]) => Number(d) >= day - 89));
+      localStorage.setItem(key, JSON.stringify(recent));
+      let streak = 1;
+      while (recent[day - streak] !== undefined) streak++;
+      setHistory('Best today: ' + recent[day] + '/5 · ' + streak + (streak === 1 ? ' day' : ' consecutive days') + ' saved on this browser');
+      trackEvent('practice_score_saved', { streak });
+    } catch {
+      setHistory('Storage unavailable. Your score is still visible below.');
+    }
+  }
   const [answers, setAnswers] = useState([]);
   const [done, setDone] = useState(false);
 
@@ -27,13 +68,14 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
     if (selected === null) return;
     setRevealed(true);
     const correct = selected === q.answer;
-    if (correct) setScore(s => s + 1);
+    if (current === 0) trackEvent('practice_start', { topic: q.topic });
     setAnswers(prev => [...prev, { correct, selected, answer: q.answer }]);
   }
 
   function handleNext() {
     if (current + 1 >= questions.length) {
       setDone(true);
+      trackEvent('practice_complete', { score: finalScore });
     } else {
       setCurrent(c => c + 1);
       setSelected(null);
@@ -58,7 +100,7 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
 
   return (
     <div className="min-h-screen bg-[#080808] text-white" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-      <h1 className="font-display text-4xl md:text-6xl text-white mb-8 text-center">Practice</h1>
+
       <style>{`
 
         .font-display { font-family: 'Bebas Neue', sans-serif; }
@@ -74,6 +116,8 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
 
       <div className="max-w-2xl mx-auto px-4 py-8">
 
+        <h1 className="font-display text-4xl text-white mb-3">Daily ICT &amp; SMC trading quiz</h1>
+        <p className="text-gray-300 text-sm mb-5">Five free questions a day. Check each answer, revisit missed concepts and compare scores on this browser. New set at 00:00 UTC.</p>
         {!done ? (
           <>
             {/* ── Header ── */}
@@ -181,11 +225,10 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
               {/* Explanation (revealed) */}
               {revealed && (
                 <div className="fade-up p-5 rounded-xl border border-[#E8C547] bg-[rgba(212,168,67,0.04)] mb-5">
-                  <div className="font-mono-custom text-xs text-[#E8C547] mb-2">{'// Explanation'}</div>
-                  <p className="text-gray-200 text-sm leading-relaxed">{q.explanation}</p>
-                  <Link href={`/lesson/${q.lesson}`} className="inline-flex items-center gap-1 mt-3 font-mono-custom text-xs text-[#E8C547] hover:text-[#F0C96A] transition-colors">
-                    📖 Review Lesson {q.lesson} →
-                  </Link>
+                  <div className="font-mono-custom text-xs text-[#E8C547] mb-2">{'// Answer & study drill'}</div>
+                  <p className="text-gray-200 text-sm leading-relaxed"><strong>{q.options[q.answer]}</strong></p>
+                  <p className="mt-2 text-sm text-gray-200">{(drills[q.topic] || drills['General ICT'])[1]}</p>
+                  <ReviewLink topic={q.topic} />
                 </div>
               )}
 
@@ -269,13 +312,27 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
                     <span className={`text-base shrink-0 mt-0.5 ${ans.correct ? 'text-emerald-400' : 'text-red-400'}`}>{ans.correct ? '✓' : '✗'}</span>
                     <div>
                       <p className={`text-sm font-medium ${ans.correct ? 'text-emerald-300' : 'text-red-300'}`}>{question.topic}</p>
-                      <p className="text-gray-200 text-xs mt-0.5 leading-relaxed">{question.q.substring(0, 80)}...</p>
+                      <p className="text-gray-200 text-xs mt-0.5 leading-relaxed">{question.q}</p>
+                      {!ans.correct && <div className="mt-2">
+                        <p className="text-sm">You chose {question.options[ans.selected]}</p>
+                        {retry[i] === undefined ? <button type="button" className="text-sm underline py-2" onClick={() => setRetry(prev => ({...prev, [i]: -1}))}>Try this question again</button>
+                          : retry[i] === -1 ? question.options.map((option, index) => <button key={index} type="button" className="block text-left text-sm p-2 rounded border border-gray-600 my-2" onClick={() => {
+                            setRetry(prev => ({...prev, [i]: index}));
+                            trackEvent('practice_retry', { correct: index === question.answer });
+                          }}>{option}</button>) : <p role="status" className="text-sm mt-2">{retry[i] === question.answer ? 'Correct! ' : 'Review this answer: '}{question.options[question.answer]}</p>}
+                        <ReviewLink topic={question.topic} />
+                      </div>}
                     </div>
                   </div>
                 );
               })}
             </div>
 
+            <section className="my-6 p-5 text-left rounded-xl border border-gray-700">
+              <h2 className="font-bold text-lg">Keep your daily streak</h2>
+              <p className="text-sm text-gray-300 mt-2">Save your best score here for up to 90 practice days. Return tomorrow and try to explain one answer before looking at the choices.</p>
+              {history ? <p role="status" className="text-emerald-300 mt-3">{history}</p> : <button type="button" className="mt-3 text-[#E8C547] underline" onClick={saveScore}>Save today’s score on this browser</button>}
+            </section>
             {/* Action buttons */}
             <div className="grid grid-cols-2 gap-3">
               <Link href="/courses">
@@ -292,7 +349,12 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
               </Link>
             </div>
 
-            <p className="font-mono-custom text-xs text-gray-200 mt-6">New challenge unlocks tomorrow at midnight</p>
+            <section className="text-left border-t border-gray-700 mt-6 pt-5">
+              <h2 className="font-bold text-lg">Turn a quiz answer into a rule</h2>
+              <p className="text-gray-300 text-sm mt-2">Try this free prompt for {questions[answers.findIndex(a => !a.correct)]?.topic || q.topic}: “I will mark ___ before I look at the next candle. My idea fails if ___.”</p>
+              <p className="text-gray-300 text-sm mt-2">Pro organizes your rules into a seven-part trading plan. The daily quiz stays free.</p>
+              <Link href="/pricing#preview" onClick={() => trackEvent('practice_pro_preview', { score: finalScore })} className="inline-block mt-3 text-[#E8C547] underline">Explore three example plans →</Link>
+            </section>
           </div>
         )}
       </div>
