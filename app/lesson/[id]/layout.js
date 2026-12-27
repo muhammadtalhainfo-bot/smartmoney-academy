@@ -17,7 +17,7 @@ const LESSONS_META = {
   // ── Intermediate (IDs 7–14) ─────────────────────────────────────
   7:  { title: 'Premium & Discount', description: 'Study premium and discount ranges, equilibrium, OTE, and how traders use Fibonacci-based ranges to frame potential entries.' },
   8:  { title: 'ICT Entry Models', description: 'Study commonly taught ICT entry models including the 2022 Model, Unicorn, and OTE, with emphasis on testable entry rules.' },
-  9:  { title: 'Market Maker Models', description: 'Study MMBM and MMSM frameworks, False Flag, Seek & Destroy and TGIF concepts as testable multi-day price-behavior models.' },
+  9:  { title: 'MMBM vs MMSM – ICT Market Maker Models', description: 'Compare simulated buy and sell models candle by candle, spot an incomplete pattern and check your understanding with a free quiz.' },
   10: { title: 'SMT Divergence', description: 'Study SMT divergence between correlated markets, intermarket comparisons, index SMT and rules for testing divergence as confirmation.' },
   11: { title: 'IPDA & CRT', description: 'Study IPDA, 20/40/60-day lookbacks, NWOG and NDOG gaps, weekly draws and Candle Range Theory as testable ICT frameworks.' },
   12: { title: 'ICT Mentorship — Newer Concepts', description: 'Study newer ICT concepts including the Venom Model, Propulsion Blocks, Quarterly Shifts, SCOB, QML and weekly profile templates.' },
@@ -34,11 +34,11 @@ const LESSONS_META = {
   22: { title: 'Liquidity Voids & Gaps', description: 'Study liquidity voids, inefficiencies, and opening gaps, including NWOGs, NDOGs, and common approaches to evaluating potential gap fills.' },
   23: { title: 'Time & Price Theory', description: 'Study ICT time-and-price concepts, including session timing, price levels, and ways traders test relationships between time windows and price behavior.' },
   24: { title: 'Turtle Soup & Stop Hunts', description: 'Study Turtle Soup as a false-breakout and liquidity-sweep reversal concept, including its conditions and limitations.' },
-  25: { title: 'Judas Swing & AMD Deep Dive', description: 'Study the Judas Swing within the AMD framework, including the false-move concept, session context, and conditions traders can test.' },
+  25: { title: 'ICT Judas Swing vs Breakout – Chart Examples', description: 'Compare a failed breakout with a move that holds outside the range. Test three candle sequences and see how a boundary tie changes the result.' },
   // ── Advanced (IDs 26–28) ─────────────────────────────────────────
   26: { title: 'Balanced Price Range (BPR)', description: 'Study Balanced Price Range formation and how traders evaluate overlapping FVGs as potential reaction zones.' },
   27: { title: 'Execution & Trade Management', description: 'Study execution, stop placement, target selection, partials, and break-even logic within a defined trading plan.' },
-  28: { title: 'Backtesting & Model Development', description: 'Learn how to backtest an ICT model, evaluate sample size and out-of-sample performance, and validate rules before risking capital.' },
+  28: { title: 'ICT Backtesting and Expectancy Calculator', description: 'Calculate average returns in R after simulated costs. Learn to log failed setups, avoid look-ahead bias and test an unchanged rule on unseen data.' },
   // ── Risk Management Modules (IDs 29–30, 101–103) ─────────────────
   29: { title: 'Risk Management Fundamentals', description: 'Study core ICT risk-management concepts, including position sizing, reward-to-risk ratios, stop placement, and common risk mistakes.' },
   30: { title: 'Advanced Risk Management & Position Sizing', description: 'Study Kelly Criterion, correlation risk, drawdown recovery, and capital-preservation concepts for managing risk across changing market conditions.' },

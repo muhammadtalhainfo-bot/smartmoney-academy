@@ -486,48 +486,72 @@ export const LESSONS_EXTRA = {
   25: {
     id: 25,
     title: `Judas Swing & AMD Deep Dive`,
-    subtitle: `A Possible False Breakout to Define and Test`,
+    subtitle: `Separate a failed breakout from a move that holds outside the range`,
     level: `Intermediate`,
-    duration: `20 min read`,
+    duration: `8 min study`,
     category: `Strategy`,
-    imageCaption: `The Judas Swing: a false move against the daily bias that sweeps liquidity before the real delivery begins`,
-    intro: `The Judas Swing is named deliberately  --  it is a betrayal. A false move in the wrong direction that deceives retail traders into positioning opposite to the day's real institutional delivery. Understanding the Judas Swing is understanding the Manipulation phase of AMD in its most practical and tradeable form. Once you can identify it in real time, you are no longer the one being betrayed  --  you are the one positioned to profit from those who are.`,
+    imageCaption: `A wick can cross a level while the candle closes inside. Compare the close with the boundaries you marked before the move.`,
+    intro: `A Judas swing is an ICT label for a move beyond a reference range that fails to hold and is followed by a move the other way. You can test the sequence on a chart. You cannot tell from a wick who traded or why. This exercise distinguishes the first sign of failure from the later evidence of expansion.`,
     sections: [
       {
-        title: `What Is the Judas Swing?`,
-        content: `Judas Swing is a term in ICT education for a proposed false move around a session transition that may be followed by a move in the opposite direction. It is an interpretation of a possible price sequence—not proof of institutional manipulation or a required event each day. Define the reference range, time window, penetration, close-back or structure shift, invalidation and exit before testing.`,
-        highlight: `📌 The Judas Swing reveals true direction by its failure. If the false move goes DOWN, the real move goes UP. Trade the REVERSAL of the Judas, not the initial move with it.`,
+        title: "What counts as a Judas swing?",
+        content: "Start with a completed range. Mark its high and low and freeze both lines. In this exercise the next candle must trade beyond one boundary and close strictly inside. The following two candles must include a close beyond the opposite boundary.\n\nA wick alone passes only the first part of the test. The two-candle limit is a classroom convention. Changing it changes which examples qualify.",
+        highlight: "Record three separate observations — excursion, return and opposite close."
       },
       {
-        title: `London Judas Swing Anatomy`,
-        content: `Some ICT traders watch whether price crosses an Asian-session high or low around the London open and then reverses. A cross and reversal can be described using fixed chart rules; it does not establish why the move occurred or guarantee that the rest of the session will continue the other way. Mark the range consistently and log both reversals and continuations.`,
-        highlight: `📌 Judas Swing entry: wait for Asian range sweep → initial reversal displacement → 5-minute ChoCH → retracement into first FVG of the reversal → enter with stop below sweep wick.`,
+        title: "London replay with a false break",
+        content: "Suppose the range before your chosen London window runs from 98 to 102. The first candle reaches 103, then closes at 101. The second closes at 99. The third closes at 97.\n\nAt 101 you know only that the move returned inside. At 99 the close is still inside. Only the close at 97 completes this example. Cover the last two candles and describe the evidence again.",
+        highlight: "Do not label a completed reversal on the first candle."
       },
       {
-        title: `NY AM Judas Swing Patterns`,
-        content: `The Judas Swing also occurs during the New York AM session, particularly around the NYSE open at 9:30 AM New York time:\n\nTYPE 1  --  PRE-MARKET JUDAS:\nDuring the period from 8:00-9:30 AM, price makes a false move against the daily bias. This sweeps pre-market stop orders and liquidity before the real move begins with the NYSE open.\n\nTYPE 2  --  OPEN REVERSAL:\nAt 9:30 AM, price spikes in one direction for the first few minutes  --  creating what appears to be the day's opening direction. Within 15-20 minutes, this initial move reverses into the real directional delivery of the NY AM session.\n\nTYPE 3  --  SILVER BULLET JUDAS (10 AM):\nAt the 10:00 AM macro window, price sometimes makes a brief false move immediately before the Silver Bullet entry. This is a miniature Judas Swing within the NY AM session  --  a final stop hunt before the primary 10 AM delivery begins.\n\nHOW TO DISTINGUISH JUDAS FROM REAL MOVE:\n• Judas moves are typically fast and aggressive on LOW relative volume compared to the reversal that follows\n• The reversal after a Judas has LARGER candles and more FVGs than the Judas itself\n• A real directional move does not immediately reverse when it takes out an obvious liquidity level\n• The Judas move rarely creates a clear BOS  --  it sweeps and fails`,
-        highlight: `📌 The key distinction: a Judas move takes out an obvious liquidity level and immediately reverses. A real directional move takes out the same level and CONTINUES with larger displacement candles.`,
+        title: "New York replay with a different result",
+        content: "Use the same 98–102 range for a separate morning. A candle reaches 97 and closes at 99. The next closes are 101 and 102. Our rule requires a close above 102, so the pattern is incomplete.\n\nIf the next candle closes at 103, record a late break separately. Extending the cutoff only when it helps makes the original test impossible to reproduce."
       },
       {
-        title: `How Far the Manipulation Extends`,
-        content: `One of the most common Judas Swing questions: how far will the false move go before reversing?\n\nThe Judas Swing typically extends to one of these levels:\n\nTARGET 1  --  ASIAN RANGE HIGH/LOW:\nThe most common Judas target. The Asian High or Low is the nearest significant liquidity pool and the most frequently swept level in London.\n\nTARGET 2  --  PREVIOUS DAY HIGH/LOW:\nIf price has already swept the Asian range from the opposite side, the Judas may extend to the PDH or PDL.\n\nTARGET 3  --  A SIGNIFICANT FVG OR OB:\nThe Judas frequently ends precisely when it reaches and partially fills a daily or 4-hour FVG  --  then reverses from that zone.\n\nTARGET 4  --  EQUAL HIGHS/LOWS:\nVisible EQH or EQL above/below the Asian range are powerful Judas targets.\n\nTIMING AS A GUIDE:\nThe London Judas typically completes within the first 60-90 minutes of the London open (2:00-4:00 AM New York time). If price has been falling for more than 90 minutes from the London open, the move may not be a Judas  --  it may be the real direction.\n\nIf you cannot identify the Judas completion within the first 90 minutes, the day's direction is less clear  --  reduce expectations and wait for NY AM confirmation.`,
-        highlight: `📌 If the London move hasn't reversed within 90 minutes, it may not be a Judas  --  it may be the real direction. Do not hold Judas reversal trades for more than 90 minutes after London open without seeing reversal displacement.`,
+        title: "Measure the excursion",
+        content: "In the London example the range is four points wide. The move from 102 to 103 extends one point beyond it, or 25% of the range. A one-point extension against a ten-point range is only 10%.\n\nRecord the raw distance and the fraction. Skip the fraction for a zero-width range. These measurements describe the sample without setting a universal threshold."
       },
       {
-        title: `Entries After Judas Completion`,
-        content: `Three entry approaches for the Judas Swing reversal, ranging from most aggressive to most conservative:\n\nENTRY 1  --  AGGRESSIVE (Sweep + LTF Candle):\nEnter immediately when a reversal candle forms at the Judas target  --  before a formal LTF structure break. Higher risk (may not be the real reversal) but better price if correct.\n\nENTRY 2  --  MODERATE (Sweep + 5M ChoCH + Retracement):\nWait for the Judas sweep → wait for a 5-minute ChoCH in the reversal direction → enter on the first retracement into the 5-minute FVG after the ChoCH. This is the standard ICT Judas Swing entry  --  balances risk and reward.\n\nENTRY 3  --  CONSERVATIVE (Full Confirmation + Continuation):\nWait for the full 5-minute structure to shift → wait for a pullback to the 15-minute or 1-hour FVG from the initial reversal move → enter on the second push in the reversal direction. Lowest risk, smallest R:R, best for beginners.\n\nSTOP PLACEMENT FOR ALL ENTRIES:\nStop goes below the absolute low of the Judas wick (for bullish reversal) or above the absolute high (for bearish reversal). Never inside the wick.\n\nTARGET PLACEMENT:\nFirst target: Previous day high (for bullish reversal) or previous day low (for bearish reversal). Second target: weekly draw on liquidity.`,
-        highlight: `📌 Some ICT traders describe aggressive, moderate and conservative Judas-style entry variants. These are alternative examples, not universal entries; define each trigger, stop, target and invalidation before testing instead of assuming every setup uses the same rules.`,
+        title: "Connect the sequence to AMD",
+        content: "The Power of Three framework uses the labels accumulation, manipulation and distribution. In the first replay, the initial range, the failed move above it and the subsequent close below it are the observations behind those labels.\n\nA session that never leaves its range lacks that sequence. Keep a separate category for cases that break both sides within one candle, because the high and low do not tell you which happened first."
       },
       {
-        title: `Confirming Judas vs Real Breakout`,
-        content: `A possible false breakout and a genuine breakout can look similar while they are developing. A trader may define a close back inside the range, a subsequent structure shift, or follow-through as confirmation, but none guarantees the next move. Volume data—when available and relevant to the venue—can be another feature to test, not a universal discriminator. Define the rule in advance and avoid labelling a move as a fake only after it reverses.`,
-        highlight: `📌 Genuine Judas: fast sweep → immediate reversal → large reversal candles with FVGs. Real breakout: holds above/below broken level → displacement in breakout direction → distance from the level. When uncertain, wait.`,
-      },
+        title: "Build a fair comparison",
+        content: "Choose consecutive dates, one time zone and a fixed candle interval. Record the full number of windows, how many returned inside and how many then crossed the opposite side in time.\n\nIf 8 of 20 windows returned inside and 3 completed the sequence, that is 3 of 8 returns but only 3 of 20 windows. Report both denominators. Neither count describes the profitability of a trading strategy.",
+        highlight: "Repeat with the same definitions on unseen dates."
+      }
     ],
     quiz: [
-      { q: `The Judas Swing is the ICT term for...`, options: ['A trend continuation pattern', 'The manipulation phase false move that traps retail traders before the real direction', 'A bullish candlestick pattern', 'The Asian session opening move'], answer: 1 },
-      { q: `After the London Judas Swing completes, price should...`, options: ['Continue in the Judas direction', 'Create a LTF ChoCH confirming reversal, then deliver in the opposite direction', 'Enter a consolidation phase until NY opens', 'Return exactly to the Asian range midpoint'], answer: 1 },
-      { q: `If the London move hasn't reversed after 90 minutes, you should...`, options: ['Enter in the direction of the move anyway', 'Double your stop loss to give price more room', 'Consider that the move may be the real direction and reduce expectations for a reversal', 'Wait for the NY AM session to confirm'], answer: 2 },
+      {
+        q: "What can the chart establish?",
+        options: [
+          "Who placed the orders",
+          "Whether a candle crossed a level and closed back inside",
+          "Which institution caused the move",
+          "The next closing price"
+        ],
+        answer: 1
+      },
+      {
+        q: "The range is 98–102. After a failed break above 102, which close completes the opposite break?",
+        options: [
+          "100",
+          "97",
+          "98",
+          "103"
+        ],
+        answer: 1
+      },
+      {
+        q: "The opposite break arrives after your chosen cutoff. How do you score it?",
+        options: [
+          "Extend the cutoff for this case",
+          "Delete the session",
+          "Record a late break separately",
+          "Count it as on time"
+        ],
+        answer: 2
+      }
     ],
     nextLesson: { id: 26, title: `Balanced Price Range (BPR)` },
     prevLesson: { id: 24, title: `Turtle Soup & Stop Hunts` },
@@ -636,48 +660,71 @@ export const LESSONS_EXTRA = {
   28: {
     id: 28,
     title: `Backtesting & Model Development`,
-    subtitle: `No Edge Can Be Trusted Until It Has Been Proven Across Hundreds of Historical Setups`,
+    subtitle: `Measure expectancy, account for costs and test a rule on unseen data`,
     level: `Advanced`,
-    duration: `22 min read`,
+    duration: `8 min study`,
     category: `Strategy`,
-    imageCaption: `The backtesting process: 100+ historical trades → statistical analysis → defined model → forward test → live trading`,
-    intro: `The most dangerous phrase in trading is "I think this setup works." ICT traders do not think  --  they know, because they have tested their setup across hundreds of historical occurrences and measured the results statistically. Backtesting is not busywork. It is the process that transforms a set of interesting concepts into a provable, statistical edge  --  the foundation of consistent profitability.`,
+    imageCaption: `Separate development, historical evaluation and forward observation. None of these stages guarantees future returns.`,
+    intro: `Backtesting applies a written rule to historical data using only information available at each decision. Start with an observable question. For example, after a failed break of a range, how often does price close beyond the opposite boundary within two candles? Counting this event is different from simulating a trade.`,
     sections: [
       {
-        title: `Why Most Traders Skip This and Fail`,
-        content: `Here is an uncomfortable truth: the majority of traders who learn ICT concepts never systematically backtest them. And the majority of those traders never achieve consistent profitability. This is not a coincidence.\n\nREASONS TRADERS SKIP BACKTNew York timeING:\n1. Impatience  --  they want to trade now, not study historical data\n2. Overconfidence  --  "I understand the concept, that's enough"\n3. Avoidance  --  backtesting reveals that their current approach doesn't actually work\n4. False belief that demo trading IS backtesting (it is not)\n\nWHY SKIPPING BACKTNew York timeING FAILS:\n• Without backtesting, you do not know your actual win rate\n• Without knowing your win rate, you cannot size positions correctly\n• Without correct sizing, even a positive expectancy system destroys accounts through luck-based drawdowns\n• Without statistical evidence, you abandon valid setups after 3 losses and keep invalid setups because they feel right\n\nBACKTNew York timeING IS NOT OPTIONAL:\nFor serious ICT practitioners, backtesting is the equivalent of a pilot's flight simulator hours  --  you prove you can navigate the conditions before risking lives. Backtesting proves you can execute the strategy before risking capital.`,
-        highlight: `📌 Backtesting is not optional if you are serious about profitability. Without statistical evidence of your edge, you are trading on hope  --  and hope is not a trading strategy.`,
+        title: "Write the rule before opening replay",
+        content: "Define the instrument, time zone, interval, reference range and cutoff. Decide how to treat missing candles and ties. Save the definition as version one.\n\nExample rule: record a return only when price exceeds the prior high and closes strictly below it. A close exactly on the line fails this test. Keep the rule unchanged throughout the evaluation period."
       },
       {
-        title: `Setting Up a Proper Backtesting Environment`,
-        content: `TOOLS FOR ICT BACKTNew York timeING:\n\nOPTION 1  --  TRADINGVIEW REPLAY (FREE, RECOMMENDED):\nTradingView's Bar Replay feature allows you to go back in time on any instrument and move forward candle by candle, making trading decisions as if you are in real time. This is the gold standard for manual ICT backtesting.\n\nSetup: Open TradingView → select your instrument → click the Bar Replay button → go back 6-12 months → replay day by day, marking your analysis before you advance.\n\nOPTION 2  --  FOREX TNew York timeER:\nA dedicated backtesting software that allows tick-by-tick replay with order simulation. More realistic but requires a paid subscription. Excellent for traders who want simulated execution with real spread and slippage data.\n\nOPTION 3  --  CHART SCROLLING METHOD:\nScroll your chart back in time → cover future price with a box → advance forward candle by candle manually. Cruder than replay tools but accessible on any platform.\n\nWHAT YOU NEED TO RECORD:\n• Date and instrument\n• Entry price and entry reason (which PD Array, which session, which AMD phase)\n• Stop loss level and reason\n• Take profit level and reason (which DOL)\n• Exit price and exit reason\n• R:R planned vs R:R achieved\n• All criteria from your entry checklist (which were present, which were missing)\n• Outcome: win / loss / breakeven\n• Notes on execution quality`,
-        highlight: `📌 Use TradingView Bar Replay for free backtesting. Record every triggered trade with full criteria notes. The quality of your data determines the quality of your analysis.`,
+        title: "Separate development and evaluation",
+        content: "Use an earlier period to design the rule and a later period to evaluate it. Hide future candles as you step through the data. A daily high is unknown at midday, so using the finished daily high to choose an earlier signal would leak future information.\n\nIf the evaluation results inspire a change, label it version two. The dates you already inspected now belong to development. Reserve new dates for another test."
       },
       {
-        title: `What to Record in Every Backtest`,
-        content: `A backtest record that does not capture sufficient detail is nearly useless for analysis. Here is the minimum required data for each backtested trade:\n\nTRADE IDENTIFICATION:\n• Trade number (sequential)\n• Date and time of entry\n• Instrument traded (EURUSD, NAS100, XAUUSD)\n• Session (London, NY AM)\n• Direction (Long / Short)\n\nSETUP QUALITY:\n• Setup type (FVG entry, OB entry, BPR entry, Turtle Soup, etc.)\n• HTF alignment: Monthly direction, Weekly direction, Daily bias\n• Was price in discount (for longs) or premium (for shorts)?\n• Killzone: Yes / No\n• Liquidity sweep present: Yes / No\n• Entry criteria checklist: which items were confirmed?\n\nTRADE MECHANICS:\n• Entry price\n• Stop loss price and distance in pips\n• Planned TP1, TP2\n• Initial planned R:R\n\nOUTCOME:\n• Exit price\n• Actual R:R achieved\n• Result: Win / Loss / Breakeven\n• Did price reach TP1 before TP2? Before stop?\n• Were there any execution errors (entered late, moved stop, exited early)?\n\nPOST-TRADE NOTES:\n• What worked about this trade?\n• What would you do differently?\n• Confidence level in setup (1-10)`,
-        highlight: `📌 Record every triggered setup, wins and losses, using the same criteria. Excluding losses biases the sample; review loss types as hypotheses for process improvements, then test any proposed filter separately before relying on it.`,
+        title: "Keep a reproducible log",
+        content: "For each date, record the rule version, signal time, reference levels, result and reason for any exclusion. Include missing fills, ties, skipped sessions and losses. If both a target and a stop fall within one candle, mark the order of events unknown unless finer data resolves it.\n\nFor simulated trades, choose one unit of initial risk called R. Use the same unit for gains, losses and estimated round-trip costs. Avoid subtracting a cost twice when it is already in the simulated fills.",
+        highlight: "Keep the original rows and review loss types as hypotheses for process improvements."
       },
       {
-        title: `Sample Size  --  Minimum for Statistical Significance`,
-        content: `There is no universal number of trades that guarantees statistical significance or proves a trading model is ready for live use. The amount of data required depends on the effect size being tested, variability, the number of filters, and how independent the observations are. Use a documented sample plan, avoid changing rules after reviewing outcomes, and separate rule development from out-of-sample validation. Report trade count, expectancy, uncertainty, drawdown, market coverage and costs; then forward-test before risking material capital.`,
-        highlight: `📌 There is no universal minimum sample size that guarantees statistical significance or production confidence. Choose a sample strategy based on setup variability, and include out-of-sample and forward testing. Test EXACTLY the rules you will trade live  --  no mid-backtest modifications. Record every triggered setup, wins and losses equally.`,
+        title: "Interpret sample size",
+        content: "There is no universal number of trades that guarantees statistical significance. The size of the effect, variability and dependence between observations all matter. Several signals from a single market move can reflect the same event.\n\nFor example, changing one loss into a win moves the win rate by ten percentage points in a ten-trade sample and by one point in a hundred-trade sample. That arithmetic does not certify either sample.",
+        highlight: "Report the number of observations alongside every percentage."
       },
       {
-        title: `Turning Results Into a Defined Model`,
-        content: `After completing 100+ backtested trades, analyze the data systematically to build your defined trading model:\n\nKEY METRICS TO CALCULATE:\n\nWIN RATE:\n(Winning trades / Total trades) × 100\nNo universal win-rate target applies across instruments, rules, and costs.\n\nAVERAGE R ON WINNERS:\nSum of all winner R multiples / Number of winners\nNo universal average-R target applies across strategies.\n\nAVERAGE R ON LOSERS:\nSum of all loser R multiples / Number of losers\nTarget: should be -1R (full stop hit)\n\nEXPECTANCY:\n(Win rate × Average R winner) - (Loss rate × Average R loser)\nEstimate expectancy on a representative sample and account for uncertainty and costs; do not assume a universal 0.5R threshold.\n\nMAXIMUM CONSECUTIVE LOSSES:\nThe longest losing streak in your 100-trade sample\nThis determines how much drawdown to expect during the inevitable bad runs\n\nBNew York time PERFORMING FILTERS:\nAnalyze which criteria, when present, correlated with the highest win rates:\n• Setup type: which PD Array performed best?\n• Session: London or NY AM?\n• HTF alignment: did 3-timeframe alignment outperform 2-timeframe?\n• AMD phase: did distribution phase entries outperform manipulation entries?\n\nMODIFICATIONS BASED ON DATA:\nIf certain criteria consistently appear in losers but rarely in winners  --  add them as EXCLUSION filters. If certain criteria consistently appear in winners  --  make them REQUIRED. Build the final model from what the data tells you, not what feels right.`,
-        highlight: `📌 Calculate: win rate, average R, expectancy, max consecutive losses. Add criteria that consistently appear in winners as requirements. Remove criteria that consistently appear in losers as exclusions.`,
+        title: "Calculate net expectancy",
+        content: "In a simulated sample of ten trades, four gain 2R each and six lose 1R each. The gross total is 8R minus 6R, or 2R. Divide by ten to get 0.20R per trade. At a cost of 0.10R per trade the average falls to 0.10R. At 0.25R it becomes −0.05R.\n\nTwo sequences with the same average can have different losing streaks. Keep the chronological log so you can inspect the path as well as the average."
       },
       {
-        title: `Forward Testing Your Model on Demo`,
-        content: `After defining your model from backtesting, the next step is forward testing on a demo account  --  trading the model in real time on paper money to validate that it performs similarly in live market conditions:\n\nWHY FORWARD TNew York timeING MATTERS:\nBacktesting, even done perfectly, has limitations:\n• You know roughly what price does in the data you are reviewing\n• Emotional pressure is absent\n• Execution is hypothetical\n\nForward testing on demo introduces:\n• Real-time uncertainty  --  you do not know what price will do\n• Real-time emotional pressure  --  even on paper money, decisions feel more real\n• Real execution practice  --  actually placing orders, managing positions\n\nFORWARD TNew York time REQUIREMENTS:\n• Trade the EXACT same rules from your backtest model  --  no modifications\n• Record every triggered trade with the same detail as backtesting\n• Minimum 50 forward-tested trades before considering live trading\n• Target: 50 consecutive trades following ALL rules of your model (including staying out when conditions are not met)\n\nWHEN FORWARD TNew York time RESULTS MATCH BACKTNew York time:\nSimilar backtest and forward-test win rates alone do not prove robustness or readiness for live trading. Compare expectancy, drawdown, trade frequency, costs, and rule adherence on an independent sample.\n\nWHEN THEY DON\'T MATCH:\nIf forward test results are significantly worse than backtest  --  either your backtest had replay bias, or there are real-time conditions that affect the model that were not present in historical data. Identify the discrepancies and fix them before going live.`,
-        highlight: `📌 Forward-test on demo with a sample large and representative enough for the setup’s frequency and variability. A 50-trade minimum or a 10-percentage-point win-rate difference cannot certify robustness on its own; compare costs, expectancy, drawdown, execution quality and out-of-sample performance before risking capital.`,
-      },
+        title: "Compare the forward sample",
+        content: "Apply the unchanged rule to newly arriving data in a simulation. Compare how often signals occur, which fills were possible, and how costs and drawdowns differ. Check timestamps and missing data before attributing a change to the market.\n\nA 50-trade minimum or a 10-percentage-point win-rate difference cannot certify robustness on its own. If the effect vanishes after costs, record that finding alongside the original result."
+      }
     ],
     quiz: [
-      { q: `The minimum number of trades required for statistically significant backtesting is...`, options: ['10 trades', '50 trades', '100 trades', '500 trades'], answer: 2 },
-      { q: `Expectancy in backtesting is calculated as...`, options: ['Win rate × Average R', '(Win rate × Avg R winner) - (Loss rate × Avg R loser)', 'Total wins / Total losses', 'Average R × position size'], answer: 1 },
-      { q: `If forward test win rate is significantly lower than backtest win rate, you should...`, options: ['Trade live anyway  --  demo is always different', 'Identify and fix the discrepancies before risking real capital', 'Increase position size to compensate', 'Accept the lower win rate and adjust expectations'], answer: 1 },
+      {
+        q: "What sample size guarantees statistical significance?",
+        options: [
+          "50 trades",
+          "100 trades",
+          "No universal count guarantees it",
+          "500 trades"
+        ],
+        answer: 2
+      },
+      {
+        q: "Gross expectancy is 0.20R and round-trip costs average 0.25R per trade. What is net expectancy?",
+        options: [
+          "0.45R",
+          "−0.05R",
+          "0.05R",
+          "0.20R"
+        ],
+        answer: 1
+      },
+      {
+        q: "You revised a rule after seeing the evaluation results. How should you test the revision?",
+        options: [
+          "Reuse the most profitable dates",
+          "Freeze the revision and test unseen dates",
+          "Exclude losing sessions",
+          "Report the original result as the revised result"
+        ],
+        answer: 1
+      }
     ],
     nextLesson: null,
     prevLesson: { id: 27, title: `Execution & Trade Management` },

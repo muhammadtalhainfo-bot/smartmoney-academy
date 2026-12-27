@@ -305,10 +305,16 @@ export default function CoursesPage() {
             <span className="gold-gradient-text">ICT CURRICULUM</span>
           </h1>
           <p className="text-gray-200 text-lg max-w-xl mx-auto" style={{ fontWeight: 300 }}>
-            Every concept. Every model. From basic market structure to the newer Mentorship models. Built from ICT&apos;s YouTube channel — recent Mentorship updates.
+            Explore {stats.total} free modules with charts and quizzes. Start with market structure or try an interactive exercise below.
           </p>
         </div>
       </section>
+
+      <nav aria-label="Interactive exercises" className="relative z-10 mx-auto flex max-w-5xl flex-wrap justify-center gap-4 px-5 pb-8 text-sm text-[#e8c547]">
+        <Link className="underline" href="/lesson/9#study-lab">Compare MMBM and MMSM</Link>
+        <Link className="underline" href="/lesson/25#study-lab">Test a Judas swing</Link>
+        <Link className="underline" href="/lesson/28#study-lab">Calculate backtest expectancy</Link>
+      </nav>
 
       {/* ── TRACK STATS ── */}
       <section className="relative z-10 border-b" style={{ borderColor: 'var(--border)', background: '#0A0A0A' }}>
