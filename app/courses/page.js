@@ -1,4 +1,5 @@
 'use client';
+import { trackEvent } from '@/lib/analytics';
 import dynamic from 'next/dynamic';
 import { MODULES } from '@/lib/curriculum';
 import React, { useMemo, useState } from 'react';
@@ -316,6 +317,12 @@ export default function CoursesPage() {
         <Link className="underline" href="/lesson/28#study-lab">Calculate backtest expectancy</Link>
       </nav>
 
+      <aside className="relative z-10 mx-auto max-w-5xl px-6 pb-7 text-center text-sm text-gray-200">
+        Finished a module? <Link className="underline text-[#E8C547]" href="/practice">Test your recall for free</Link>
+        {' '}or <Link className="underline text-[#E8C547]" href="/pricing?from=courses#preview"
+          onClick={() => trackEvent('curriculum_plan_preview', { filter_name: activeFilter })}>see how Pro turns a lesson into a written trading plan</Link>.
+      </aside>
+
       {/* ── TRACK STATS ── */}
       <section className="relative z-10 border-b" style={{ borderColor: 'var(--border)', background: '#0A0A0A' }}>
         <div className="max-w-5xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -493,9 +500,9 @@ export default function CoursesPage() {
           <div className="font-mono-c text-xs tracking-widest uppercase mb-4" style={{ color: 'rgba(232,197,71,0.95)' }}>{'// Start From Zero'}</div>
           <h2 className="font-display text-5xl text-white mb-4">DON&apos;T KNOW WHERE<br/>TO BEGIN?</h2>
           <p className="text-gray-200 text-sm mb-8" style={{ fontWeight: 300 }}>New to trading? Start with Trading Foundations first, then come back here.</p>
-          <Link href="/lesson/1">
+          <Link href="/foundations">
             <span className="inline-block px-8 py-4 rounded-xl font-mono-c text-sm tracking-widest uppercase font-bold transition-all hover:shadow-lg" style={{ background: 'linear-gradient(135deg, #E8C547, #F0C96A)', color: '#080808' }}>
-              Start Module 1 →
+              Start Trading Foundations →
             </span>
           </Link>
         </div>
