@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
+import { openRecovery } from '@/lib/auth-flow.mjs';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase';
 
@@ -11,6 +12,18 @@ export default function ResetPasswordPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
+  const [recoveryUser, setRecoveryUser] = useState(undefined);
+  const exchange = useRef(null);
+  useEffect(() => {
+    let active = true;
+    exchange.current ??= openRecovery(window.location.href,
+      path => window.history.replaceState(window.history.state, '', path), createClient);
+    exchange.current.then(id => {
+      if (active) setRecoveryUser(id);
+    }).catch(() => { if (active) setRecoveryUser(null); });
+    return () => { active = false; };
+  }, []);
+
   const redirectTimerRef = useRef(null);
 
   useEffect(() => () => {
@@ -19,7 +32,7 @@ export default function ResetPasswordPage() {
 
   const handleReset = async (event) => {
     event?.preventDefault();
-    if (loading) return;
+    if (loading || !recoveryUser) return;
     if (password !== confirm) { setError('Passwords do not match'); return; }
     if (password.length < 8) { setError('Password must be at least 8 characters'); return; }
     setLoading(true);
@@ -27,7 +40,7 @@ export default function ResetPasswordPage() {
     try {
       const supabase = createClient();
       const { data, error: sessionError } = await supabase.auth.getUser();
-      if (sessionError || !data?.user || new URLSearchParams(window.location.search).has('error')) {
+      if (sessionError || data?.user?.id !== recoveryUser) {
         setError('This link is invalid or expired. Request a new reset email in this browser.');
         setLoading(false);
         return;
@@ -55,7 +68,14 @@ export default function ResetPasswordPage() {
         <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '32px', color: 'white', textAlign: 'center', marginBottom: '8px' }}>SET NEW PASSWORD</div>
         <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: 'rgba(232,197,71,0.95)', textAlign: 'center', marginBottom: '28px', letterSpacing: '0.1em' }}>ICT FLOW — ACCOUNT RECOVERY</div>
 
-        {success ? (
+        {recoveryUser === undefined ? (
+          <p role="status" className="text-gray-200">Checking your reset link…</p>
+        ) : !recoveryUser ? (
+          <div className="text-sm leading-6 text-gray-200">
+            <p role="alert">This reset link is missing, expired or already used. Open the newest email in the browser where you requested it.</p>
+            <Link href="/auth?mode=forgot" className="mt-4 block text-[#E8C547] underline">Request a new reset link</Link>
+          </div>
+        ) : success ? (
           <div role="status" aria-live="polite" style={{ textAlign: 'center', color: '#34D399', fontFamily: 'DM Mono, monospace', fontSize: '13px' }}>✓ Password updated! Redirecting...</div>
         ) : (
           <form onSubmit={handleReset}>

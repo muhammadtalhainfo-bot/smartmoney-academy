@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { safeRedirect, finishSession } from '../lib/auth-flow.mjs'
+import { safeRedirect, finishSession, openRecovery } from '../lib/auth-flow.mjs'
 
 test('default and requested destinations', () => {
   for (const value of ['', '//other.test', '/auth', '/auth/callback', '/a/..//other.test', '/\\other.test']) {
@@ -24,4 +24,23 @@ test('missing or stale cookie never opens a different account', async () => {
     const auth = { getSession: async () => ({ data: { session } }) }
     await assert.rejects(finishSession(auth, { user: { id: 'new' } }, '/dashboard', assert.fail, assert.fail), /session_storage/)
   }
+})
+
+test('missing or rejected reset links never reuse the current login', async () => {
+  const client = () => ({ auth: { exchangeCodeForSession: async () => ({ error: Error('expired') }) } })
+  for (const query of ['', '?error=expired', '?code=used', '#error=expired']) {
+    assert.equal(await openRecovery('https://ictflow.com/auth/reset' + query, () => {}, client), null)
+  }
+})
+
+test('clear the URL before exchanging the code and bind the recovery account', async () => {
+  let path
+  const client = () => {
+    assert.equal(path, '/auth/reset')
+    return { auth: { exchangeCodeForSession: async code => {
+      assert.equal(code, 'fixture')
+      return { data: { session: { user: { id: 'recipient' } } } }
+    } } }
+  }
+  assert.equal(await openRecovery('https://ictflow.com/auth/reset?code=fixture', p => { path = p }, client), 'recipient')
 })
