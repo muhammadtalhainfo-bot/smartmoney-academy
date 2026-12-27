@@ -1,3 +1,5 @@
+import { gapArticle } from '../gapArticle';
+import GapReplay from '../GapReplay';
 import PsychologyReview from '../PsychologyReview';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -19,6 +21,7 @@ import SessionClock from '../SessionClock';
 function articleForSearch(posts, slug) {
   const post = posts.find(item => item?.slug === slug);
   if (!post) return null;
+  if (slug === 'ict-implied-fair-value-gap-ifvg') return { ...post, ...gapArticle };
   if (slug === 'trading-psychology-complete-guide') {
     const title = '5 Trading Psychology Tips for FOMO and Revenge Trading';
     const description = 'Review one simulated trade with five questions. Spot a late entry, a skipped pause or a change in risk, then write one rule to test in your next replay.';
@@ -258,6 +261,7 @@ export default async function BlogPost({ params }) {
           <p style={{ fontSize: '17px', color: 'rgba(255,255,255,0.75)', lineHeight: 1.8, fontWeight: 300, marginBottom: '32px', borderLeft: '3px solid #E8C547', paddingLeft: '20px' }}>{post.description}</p>
         )}
 
+        {slug === 'ict-implied-fair-value-gap-ifvg' && <GapReplay />}
         {slug === 'trading-psychology-complete-guide' && <PsychologyReview />}
         {slug === 'ict-killzones-guide' && (
           <>
