@@ -18,22 +18,13 @@ function AuthPageInner() {
   const [error, setError] = useState(searchParams?.get('error')
     ? 'Sign-in could not be completed. Open the latest link in the same browser or sign in again.' : '');
   const [success, setSuccess] = useState('');
-  const [showForgot, setShowForgot] = useState(false);
+  const [confirmation, setConfirmation] = useState('');
+  const [showForgot, setShowForgot] = useState(searchParams?.get('mode') === 'forgot');
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotSent, setForgotSent] = useState(false);
 
   const [isLogin, setIsLogin] = useState(searchParams?.get('mode') !== 'signup');
   const requestedRedirect = searchParams?.get('redirect') || searchParams?.get('next') || '';
-  function safeRedirect(value, fallback = '/dashboard') {
-    if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return fallback;
-    try {
-      const target = new URL(value, window.location.origin);
-      if (target.origin !== window.location.origin) return fallback;
-      return `${target.pathname}${target.search}${target.hash}`;
-    } catch {
-      return fallback;
-    }
-  }
   const redirectTo = safeRedirect(requestedRedirect);
   const signupRedirectTo = safeRedirect(requestedRedirect, '/foundations?welcome=1');
 
@@ -50,6 +41,25 @@ function AuthPageInner() {
       }
     };
   }
+
+  const resendConfirmation = async () => {
+    if (!confirmation) return;
+    setLoading(true);
+    setError('');
+    setSuccess('');
+    const { error } = await createClient().auth.resend({
+      type: 'signup',
+      email: confirmation,
+      options: { emailRedirectTo: window.location.origin + '/auth/callback?next=' + encodeURIComponent(signupRedirectTo) },
+    });
+    setLoading(false);
+    if (error) {
+      setError(error.status === 429 ? 'Please wait before requesting another link.' : 'Could not resend the link. Try again later.');
+    } else {
+      setConfirmation('');
+      setSuccess('Check your inbox and spam folder. Open the latest confirmation link in this browser.');
+    }
+  };
 
   const handleGoogle = async () => {
     if (loading) return;
@@ -77,6 +87,7 @@ function AuthPageInner() {
     setError('');
     setSuccess('');
 
+    setConfirmation('');
     const fields = new FormData(event.currentTarget);
     const normalizedEmail = String(fields.get('email') || '').trim().toLowerCase();
     const password = String(fields.get('password') || '');
@@ -89,6 +100,7 @@ function AuthPageInner() {
     if (isLogin) {
       const { data: loginData, error } = await supabase.auth.signInWithPassword({ email: normalizedEmail, password });
       if (error) {
+        if (error.code === 'email_not_confirmed') setConfirmation(normalizedEmail);
         setError(error.status === 429 ? 'Too many attempts. Please wait and try again.'
           : error.status >= 500 || error.status === 0 ? 'Sign-in is temporarily unavailable. Please try again later.'
           : error.code === 'email_not_confirmed'
@@ -126,6 +138,7 @@ function AuthPageInner() {
         await finishSession(supabase.auth, signUpData.session, signupRedirectTo, trackSignUp, url => window.location.replace(url));
         return;
       } else {
+        setConfirmation(normalizedEmail);
         setSuccess('Check your inbox for a confirmation link. If already confirmed, log in or reset your password.');
       }
     }
@@ -178,7 +191,7 @@ function AuthPageInner() {
           {/* Tabs */}
           <div style={{ display: 'flex', background: '#141414', borderRadius: '12px', padding: '4px', marginBottom: '28px' }}>
             {['Login', 'Sign Up'].map((tab, i) => (
-              <button type="button" key={tab} disabled={loading} aria-pressed={isLogin === (i === 0)} onClick={() => { setIsLogin(i === 0); setShowForgot(false); setForgotSent(false); setShowPassword(false); setError(''); setSuccess(''); }}
+              <button type="button" key={tab} disabled={loading} aria-pressed={isLogin === (i === 0)} onClick={() => { setConfirmation(''); setIsLogin(i === 0); setShowForgot(false); setForgotSent(false); setShowPassword(false); setError(''); setSuccess(''); }}
                 style={{ flex: 1, padding: '10px', borderRadius: '9px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', transition: 'all 0.2s',
                   background: isLogin === (i === 0) ? 'linear-gradient(135deg, #E8C547, #F0C96A)' : 'transparent',
                   color: isLogin === (i === 0) ? '#080808' : 'rgba(255,255,255,0.7)',
@@ -210,7 +223,7 @@ function AuthPageInner() {
                 <input id="username" required name="username" aria-label="Username" className="auth-input" type="text" placeholder="your_trader_name" value={username} maxLength={30} onChange={e => setUsername(e.target.value)} />
               </div>
             )}
-              <input id="email" required name="email" aria-label="Email address" autoComplete="email" className="auth-input" type="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} />
+              <input id="email" required name="email" aria-label="Email address" autoComplete="email" className="auth-input" type="email" placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setConfirmation(''); setSuccess(''); }} />
             </div>
 
             {/* Password */}
@@ -228,7 +241,7 @@ function AuthPageInner() {
             {/* Forgot Password Link */}
             {isLogin && !showForgot && (
               <div style={{ textAlign: 'right', marginTop: '-4px' }}>
-                <button type="button" disabled={loading} onClick={() => { setForgotEmail(email); setShowForgot(true); setSuccess(''); setError(''); }}
+                <button type="button" disabled={loading} onClick={() => { setConfirmation(''); setForgotEmail(email); setShowForgot(true); setSuccess(''); setError(''); }}
                   style={{ background: 'none', border: 'none', color: '#E8C547', fontFamily: 'DM Mono', fontSize: '11px', cursor: 'pointer', letterSpacing: '0.05em', padding: 0 }}>
                   Forgot password?
                 </button>
@@ -241,7 +254,7 @@ function AuthPageInner() {
               <div style={{ background: 'rgba(212,168,67,0.05)', border: '1px solid rgba(232,197,71,0.95)', borderRadius: '12px', padding: '18px' }}>
                 <div style={{ fontFamily: 'DM Mono', fontSize: '10px', color: '#E8C547', marginBottom: '12px', letterSpacing: '0.12em' }}>{'// RESET PASSWORD'}</div>
                 {forgotSent ? (
-                  <div style={{ color: '#34D399', fontFamily: 'DM Sans', fontSize: '13px' }}>✓ Reset link sent! Check your email.</div>
+                  <div style={{ color: '#34D399', fontFamily: 'DM Sans', fontSize: '13px' }}>If your account exists, check your inbox and spam folder. Open the latest reset link in this browser.</div>
                 ) : (
                   <>
                     <input name="email" required autoComplete="email" aria-label="Password reset email address" value={forgotEmail} onChange={e => setForgotEmail(e.target.value)}
@@ -266,6 +279,9 @@ function AuthPageInner() {
             {error && <div role="alert" aria-live="assertive" style={{ background: 'rgba(248,113,113,0.1)', border: '1px solid rgba(248,113,113,0.3)', borderRadius: '8px', padding: '12px', color: '#FCA5A5', fontSize: '13px' }}>{error}</div>}
             {success && <div role="status" aria-live="polite" style={{ background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.3)', borderRadius: '8px', padding: '12px', color: '#4ADE80', fontSize: '13px' }}>{success}</div>}
 
+            {confirmation && !showForgot && (
+              <button type="button" disabled={loading} className="text-sm text-[#E8C547] underline" onClick={guard(resendConfirmation)}>Resend confirmation email</button>
+            )}
             {!showForgot && (
             <button type="submit" disabled={loading}
               style={{ background: 'linear-gradient(135deg, #E8C547, #F0C96A)', color: '#080808', border: 'none', borderRadius: '12px', padding: '14px', fontFamily: 'DM Mono', fontSize: '13px', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, marginTop: '4px' }}>
