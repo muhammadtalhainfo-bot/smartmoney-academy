@@ -40,12 +40,13 @@ export const SEO_PAGES = [
   {
     slug:'ict-liquidity',
     lessonId: 2,
-    title:'ICT Liquidity: Buy-Side, Sell-Side and Liquidity Sweeps',
+    title:'Buy-Side vs Sell-Side Liquidity in ICT Trading',
     meta:'Learn how ICT traders define liquidity, including buy-side liquidity, sell-side liquidity, equal highs, equal lows and liquidity sweeps.',
     category:'Core Concepts',
     description:'A practical explanation of liquidity terminology used in ICT and SMC trading.',
-    intro:'Liquidity is one of the most-used terms in ICT and Smart Money Concepts. In the framework, traders mark areas around obvious highs and lows where orders may be concentrated and then study how price interacts with those areas.',
+    intro:'Buy-side liquidity (BSL) refers to potential buy orders above a visible high, including stops used to close short positions. Sell-side liquidity (SSL) refers to potential sell orders below a low. A price chart shows the levels, but cannot confirm the orders.',
     sections:[
+      ['A sweep versus a close above the high','Imagine two highs at 100 and a low at 94. Mark potential buy-side liquidity above 100 and sell-side liquidity below 94. A candle that reaches 101 and closes at 99 crossed the highs and returned inside. A close at 101 instead finishes outside. If your definition of a sweep requires a close back inside, only the first candle qualifies.'],
       ['Buy-side and sell-side liquidity','Buy-side liquidity (BSL) is commonly marked above prominent highs, while sell-side liquidity (SSL) is commonly marked below prominent lows. These labels describe locations on a chart; they do not prove who placed every order there.'],
       ['Equal highs and equal lows','Repeated or closely matched highs can be treated as a visible area of potential buy-side liquidity, while repeated lows can be treated as potential sell-side liquidity. The important skill is defining a consistent rule for what counts as equal.'],
       ['What is a liquidity sweep?','A liquidity sweep describes price moving through a previously marked high or low and then reacting. Traders often look for additional confirmation after the sweep rather than treating the sweep alone as an entry signal.'],
@@ -370,6 +371,7 @@ export const SEO_PAGES = [
     description:'Understand the mitigation block concept without treating it as a guaranteed support or resistance level.',
     intro:'Mitigation block is a term used in ICT and SMC education for a price area that traders believe can become relevant when an earlier directional idea is being unwound or invalidated. Definitions vary.',
     sections:[
+      ['A two-boundary chart test','Mark an earlier candle with a body from 52 to 54 and wicks spanning 51 to 56. After price moves above it, a pullback reaches 55 before rising. A full-range test records a revisit. A body-only test records none. Write down the definition before replay and keep both results when comparing methods.'],
       ['The concept','A mitigation block is generally studied around a prior price area after a directional move or structural change. It is an interpretation, not direct evidence of a specific institution closing an order.'],
       ['Define the reference','Decide which candle, range or swing qualifies. If the reference changes from chart to chart, the idea becomes difficult to test.'],
       ['Use market context','Liquidity, structure and displacement can provide context for a mitigation-block hypothesis. Avoid treating the zone as an automatic entry signal.'],

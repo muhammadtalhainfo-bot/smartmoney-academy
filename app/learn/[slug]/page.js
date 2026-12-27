@@ -7,6 +7,146 @@ import { SEO_PAGES } from '../seo-data'
 import { serializeJsonLd } from '@/lib/jsonld'
 import { MODULES, CURRICULUM_STATS } from '@/lib/curriculum'
 
+const pathways = {
+  "what-is-ict-trading": [
+    11,
+    14
+  ],
+  "ict-market-structure": [
+    18,
+    20
+  ],
+  "ict-liquidity": [
+    16,
+    24
+  ],
+  "fair-value-gap-trading": [
+    22,
+    17
+  ],
+  "ict-order-block": [
+    18
+  ],
+  "ict-silver-bullet": [
+    19,
+    23
+  ],
+  "how-to-backtest-ict": [
+    21
+  ],
+  "ict-2022-model": [
+    14,
+    15
+  ],
+  "ict-vs-smc": [
+    9,
+    4
+  ],
+  "ict-trading-plan": [
+    20,
+    103
+  ],
+  "nas100-ict-strategy": [
+    19
+  ],
+  "xauusd-ict-trading": [
+    15
+  ],
+  "ict-risk-management": [
+    101,
+    102,
+    103
+  ],
+  "ict-killzones": [
+    19,
+    23,
+    25
+  ],
+  "ict-displacement": [
+    18,
+    22
+  ],
+  "ict-ote": [
+    17,
+    14
+  ],
+  "ict-smt-divergence": [
+    201,
+    301
+  ],
+  "ict-power-of-three": [
+    25
+  ],
+  "ict-breaker-block": [
+    17
+  ],
+  "ict-mitigation-block": [
+    18
+  ],
+  "ict-premium-discount": [
+    16,
+    17
+  ]
+}
+const reading = {
+  "ict-killzones": [
+    "ict-killzones-guide",
+    "Convert session times to your time zone"
+  ],
+  "ict-power-of-three": [
+    "power-of-three-amd-model",
+    "Try the eight-candle AMD chart"
+  ],
+  "ict-order-block": [
+    "understanding-order-blocks",
+    "Study an order block example"
+  ],
+  "ict-breaker-block": [
+    "ict-bearish-order-block-complete",
+    "Compare a bearish order block"
+  ],
+  "ict-mitigation-block": [
+    "ict-bullish-order-block-complete",
+    "Compare a bullish order block"
+  ],
+  "ict-displacement": [
+    "ict-displacement-move-explained",
+    "Identify a displacement move"
+  ],
+  "ict-market-structure": [
+    "ict-institutional-order-flow-entry-drill",
+    "Practice reading order flow"
+  ],
+  "ict-vs-smc": [
+    "ict-market-order-flow-explained",
+    "Compare order flow terminology"
+  ],
+  "ict-premium-discount": [
+    "ict-rdrb-redelivered-rebalanced-price-range",
+    "Explore rebalanced ranges"
+  ],
+  "ict-2022-model": [
+    "ict-single-candle-order-block-scob",
+    "Study a single-candle order block"
+  ],
+  "ict-liquidity": [
+    "ict-market-maker-buy-model-mmbm",
+    "Explore the market maker buy model"
+  ],
+  "ict-ote": [
+    "ict-hidden-order-block",
+    "Compare hidden order blocks"
+  ],
+  "what-is-ict-trading": [
+    "ict-ipda-interbank-price-delivery",
+    "Read about IPDA terminology"
+  ],
+  "fair-value-gap-trading": [
+    "ict-order-blocks-explained",
+    "Compare fair value gaps and order blocks"
+  ]
+}
+
 export function generateStaticParams() {
   return SEO_PAGES.map(({ slug }) => ({ slug }))
 }
@@ -43,6 +183,8 @@ export default async function SEOGuide({ params }) {
   const lesson = MODULES.find(entry => entry.id === page.lessonId)
   if (!lesson) notFound()
 
+  const article = reading[slug]
+  const followUps = (pathways[slug] || []).map(id => MODULES.find(entry => entry.id === id)).filter(Boolean)
   const schema = {
     '@context':'https://schema.org',
     '@type':'Article',
@@ -105,6 +247,10 @@ export default async function SEOGuide({ params }) {
         )}
         <section style={{borderTop:'1px solid rgba(255,255,255,.12)',paddingTop:30,marginTop:48}}>
           <h2 style={{fontSize:26}}>Continue learning</h2>
+          <ul className="my-5 space-y-3 text-sm text-gray-200">
+            {article && <li><Link href={'/blog/' + article[0]} className="underline underline-offset-4">{article[1]} →</Link></li>}
+            {followUps.map(entry => <li key={entry.id}><Link href={'/lesson/' + entry.id} className="underline underline-offset-4">{entry.title} · Lesson and quiz →</Link></li>)}
+          </ul>
           <div style={{display:'flex',flexWrap:'wrap',gap:10,marginTop:16}}>
             {page.related.map(slug => {
               const related=SEO_PAGES.find(p=>p.slug===slug)
