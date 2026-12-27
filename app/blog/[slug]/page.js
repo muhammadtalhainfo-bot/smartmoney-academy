@@ -12,6 +12,27 @@ import ArticlePractice from '../ArticlePractice';
 import { getArticlePractice } from '@/lib/article-practice';
 import AdSlot from '@/app/components/AdSlot';
 
+import ChartStudy from '@/app/components/ChartStudy';
+import SessionClock from '../SessionClock';
+
+function articleForSearch(posts, slug) {
+  const post = posts.find(item => item?.slug === slug);
+  if (!post) return null;
+  if (slug === 'ict-killzones-guide') {
+    return { ...post, title: 'ICT Killzone Times and Local Time Converter',
+      metaTitle: 'ICT Killzone Times – New York, London & Asia Converter',
+      metaDesc: 'Convert ICT session times from New York to your time zone for any study date. Check the Asian range, London and New York AM with daylight saving.',
+      description: 'The New York morning kill zone in this guide runs from 7 to 11 AM New York time. London runs from 2 to 5 AM, and the Asian reference range runs from 7 PM to midnight. Convert each window below.' };
+  }
+  if (slug === 'power-of-three-amd-model') {
+    return { ...post, title: 'ICT Power of Three (AMD) Explained with a Chart',
+      metaTitle: 'ICT Power of Three (AMD) – Chart Example and Quiz',
+      metaDesc: 'See accumulation, manipulation and distribution on an eight-candle chart. Test the ICT Power of Three pattern and learn when the labels break down.',
+      description: 'The ICT Power of Three, or AMD, describes a range, a false break and an expansion in the other direction. The names refer to accumulation, manipulation and distribution. They describe a chart interpretation and cannot establish intent.' };
+  }
+  return post;
+}
+
 function renderContent(content) {
   if (typeof content === 'string') {
     return content.split(/\n\n+/).map((para, i) => (
@@ -98,7 +119,7 @@ function isLocalImage(image) {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const posts = await getPublishedBlogPosts();
-  const post = posts.find((item) => item && item.slug === slug);
+  const post = articleForSearch(posts, slug);
 
   if (!post) {
     return {
@@ -140,7 +161,7 @@ export default async function BlogPost({ params }) {
   if (!slug) return <div style={{ minHeight: '100vh', background: '#080808' }} />;
 
   const posts = await getPublishedBlogPosts();
-  const post = posts.find(p => p && p.slug === slug) || null;
+  const post = articleForSearch(posts, slug);
 
   if (!post) notFound();
 
@@ -223,6 +244,21 @@ export default async function BlogPost({ params }) {
 
         {post.description && (
           <p style={{ fontSize: '17px', color: 'rgba(255,255,255,0.75)', lineHeight: 1.8, fontWeight: 300, marginBottom: '32px', borderLeft: '3px solid #E8C547', paddingLeft: '20px' }}>{post.description}</p>
+        )}
+
+        {slug === 'ict-killzones-guide' && (
+          <>
+            <SessionClock />
+            <p className="mb-6 leading-relaxed text-gray-300">For a replay, compare the same time window on two dates. See <Link className="text-[#E8C547] underline" href="/lesson/19">session timing and market hours</Link> and <Link className="text-[#E8C547] underline" href="/lesson/25">how to identify a Judas swing</Link>.</p>
+          </>
+        )}
+        {slug === 'power-of-three-amd-model' && (
+          <section className="my-8">
+            <h2 className="mb-3 text-2xl font-semibold">Can you identify the three phases?</h2>
+            <p className="mb-4 leading-relaxed text-gray-300">Use candles 2 through 5 to fix the range. Read candle 6 before looking at 7 and 8. Mark the first wick outside the range and the first close beyond the opposite side.</p>
+            <ChartStudy slug="ict-power-of-three" />
+            <p className="leading-relaxed text-gray-300">If candles 7 and 8 had stayed inside, the chart would show a failed break without the final expansion. Keep that case in your sample. Compare <Link className="text-[#E8C547] underline" href="/lesson/9">market maker models</Link> or <Link className="text-[#E8C547] underline" href="/lesson/28">build a backtest</Link>.</p>
+          </section>
         )}
 
         <div role="note" aria-label="ICT methodology note" style={{ background: '#101010', border: '1px solid rgba(232,197,71,0.22)', borderRadius: '10px', padding: '16px 18px', marginBottom: '24px' }}>
