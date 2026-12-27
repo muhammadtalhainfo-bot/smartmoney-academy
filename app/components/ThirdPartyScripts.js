@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Script from 'next/script';
 
-const CONSENT_KEY = 'cookies_accepted';
+import { analyticsAllowed, initAnalytics } from '@/lib/analytics';
 const CONSENT_EVENT = 'ictflow-cookie-consent';
 
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || '';
@@ -25,11 +25,9 @@ export default function ThirdPartyScripts() {
 
   useEffect(() => {
     const sync = () => {
-      try {
-        setConsent(window.localStorage.getItem(CONSENT_KEY) === 'true');
-      } catch {
-        setConsent(false);
-      }
+      const allowed = analyticsAllowed();
+      if (allowed) initAnalytics();
+      setConsent(allowed);
     };
     sync();
     window.addEventListener(CONSENT_EVENT, sync);
@@ -44,12 +42,7 @@ export default function ThirdPartyScripts() {
         strategy="lazyOnload"
         src="https://www.googletagmanager.com/gtag/js?id=G-HRGZYFXQ5W"
       />
-      <Script id="google-analytics-init" strategy="lazyOnload">{`
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-HRGZYFXQ5W');
-      `}</Script>
+
 
       <Script
         src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"
