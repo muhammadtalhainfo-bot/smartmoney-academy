@@ -1,3 +1,4 @@
+import LiquidityReplay from '../LiquidityReplay'
 import GuideExercise from '../GuideExercise'
 import ChartStudy from '@/app/components/ChartStudy'
 import Link from 'next/link'
@@ -221,7 +222,7 @@ export default async function SEOGuide({ params }) {
           <strong style={{color:'#E8C547'}}>Educational note:</strong> ICT is a trading framework. Examples on this page are educational and do not guarantee a trading outcome. Test any rules before risking capital.
         </div>
 
-        <ChartStudy slug={slug} />
+        {slug === 'ict-liquidity' ? <LiquidityReplay /> : <ChartStudy slug={slug} />}
         <GuideExercise slug={slug} />
         {page.sections.map(([heading,body]) => (
           <section key={heading} style={{marginBottom:38}}>
