@@ -78,7 +78,7 @@ export default function ResetPasswordPage() {
         ) : success ? (
           <div role="status" aria-live="polite" style={{ textAlign: 'center', color: '#34D399', fontFamily: 'DM Mono, monospace', fontSize: '13px' }}>✓ Password updated! Redirecting...</div>
         ) : (
-          <form onSubmit={handleReset}>
+          <form method="post" onSubmit={handleReset}>
           <>
             <div style={{ marginBottom: '14px' }}>
               <label htmlFor="new-password" style={{ display: 'block', fontFamily: 'DM Mono, monospace', fontSize: '10px', color: '#E8C547', marginBottom: '6px', letterSpacing: '0.1em' }}>NEW PASSWORD</label>

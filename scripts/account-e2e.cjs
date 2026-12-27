@@ -1,7 +1,7 @@
 const { chromium } = require('playwright-core')
 const { randomUUID } = require('node:crypto')
 const assert = require('node:assert/strict')
-const base = 'http://127.0.0.1:3000'
+const base = 'http://localhost:3000'
 const inbox = 'http://127.0.0.1:54324/api/v1'
 const email = 'fixture-' + randomUUID() + '@example.com'
 const original = randomUUID() + 'Aa5!'
@@ -32,6 +32,11 @@ async function run() {
   try {
     const fresh = async () => {
       const page = await browser.newPage()
+      page.on('framenavigated', frame => {
+        if (frame !== page.mainFrame()) return
+        const url = new URL(frame.url())
+        console.log('Navigation', url.origin === base ? 'same origin' : 'different origin', url.pathname.slice(0,32))
+      })
       page.on('pageerror', err => console.log('Browser error class', err.name))
       page.on('response', async r => {
         const path = new URL(r.url()).pathname
