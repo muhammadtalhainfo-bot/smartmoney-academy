@@ -70,7 +70,13 @@ export default function PricingClient({ available }) {
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const yearly = query.get('plan') === 'annual';
-    const frame = requestAnimationFrame(() => setAnnual(yearly));
+    const restorePlan = () => {
+      setAnnual(new URLSearchParams(window.location.search).get('plan') === 'annual');
+      setCheckoutLoading(false);
+    };
+    const frame = requestAnimationFrame(restorePlan);
+    window.addEventListener('popstate', restorePlan);
+    window.addEventListener('pageshow', restorePlan);
     let recorded = false;
     function recordView() {
       if (recorded || !analyticsAllowed()) return;
@@ -86,9 +92,21 @@ export default function PricingClient({ available }) {
     window.addEventListener('ictflow-cookie-consent', recordView);
     return () => {
       window.removeEventListener('ictflow-cookie-consent', recordView);
+      window.removeEventListener('popstate', restorePlan);
+      window.removeEventListener('pageshow', restorePlan);
       cancelAnimationFrame(frame);
     };
   }, [available]);
+
+  function selectPeriod(yearly) {
+    const plan = yearly ? 'annual' : 'monthly';
+    const url = new URL(window.location.href);
+    url.searchParams.set('plan', plan);
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    setAnnual(yearly);
+    setCheckoutError('');
+    trackEvent('billing_period_selected', { plan });
+  }
 
   async function handleCheckout() {
     setCheckoutLoading(true);
@@ -173,15 +191,23 @@ export default function PricingClient({ available }) {
           </p>
 
           <div id="plans" style={{scrollMarginTop:90}} />
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '14px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '100px', padding: '6px 8px' }}>
-            <button type="button" onClick={() => { setAnnual(false); trackEvent('billing_period_selected', { plan: 'monthly' }); }} aria-pressed={!annual} style={{ padding: '8px 20px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em', transition: 'all 0.2s', background: !annual ? '#E8C547' : 'transparent', color: !annual ? 'black' : 'rgba(255,255,255,0.85)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', maxWidth: '100%', flexWrap: 'wrap', justifyContent: 'center', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '100px', padding: '6px 8px' }}>
+            <button type="button" disabled={checkoutLoading} onClick={() => selectPeriod(false)} aria-pressed={!annual} style={{ padding: '8px 20px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em', transition: 'all 0.2s', background: !annual ? '#E8C547' : 'transparent', color: !annual ? 'black' : 'rgba(255,255,255,0.85)' }}>
               MONTHLY
             </button>
-            <button type="button" onClick={() => { setAnnual(true); trackEvent('billing_period_selected', { plan: 'annual' }); }} aria-pressed={annual} style={{ padding: '8px 20px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em', transition: 'all 0.2s', background: annual ? '#E8C547' : 'transparent', color: annual ? 'black' : 'rgba(255,255,255,0.85)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button type="button" disabled={checkoutLoading} onClick={() => selectPeriod(true)} aria-pressed={annual} style={{ padding: '8px 20px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', letterSpacing: '0.1em', transition: 'all 0.2s', background: annual ? '#E8C547' : 'transparent', color: annual ? 'black' : 'rgba(255,255,255,0.85)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               ANNUAL
               <span style={{ background: annual ? 'rgba(0,0,0,0.2)' : 'rgba(52,211,153,0.15)', color: annual ? 'black' : '#34D399', fontSize: '9px', padding: '2px 7px', borderRadius: '100px', fontWeight: 600 }}>SAVE {savings}%</span>
             </button>
           </div>
+          <p aria-live="polite" className="mt-4 text-sm text-gray-200">
+            {annual
+              ? <>Pro costs ${annualPrice} per year. Save ${monthlyPrice * 12 - annualPrice} compared with 12 monthly payments.</>
+              : <>Pro costs ${monthlyPrice} per month. Twelve monthly payments total ${monthlyPrice * 12}.</>}
+          </p>
+          <a href="#pro-plan" className="inline-block mt-3 text-sm text-[#E8C547] underline">
+            Review {annual ? 'annual' : 'monthly'} Pro benefits ↓
+          </a>
         </div>
       </section>
 
@@ -213,7 +239,7 @@ export default function PricingClient({ available }) {
         </div>
 
         {/* PRO */}
-        <div className="card-pro" style={{ borderRadius: '20px', padding: '36px', position: 'relative', overflow: 'hidden' }}>
+        <div id="pro-plan" className="card-pro" style={{ scrollMarginTop: 90, borderRadius: '20px', padding: '36px', position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, right: 0, width: '250px', height: '250px', background: 'radial-gradient(circle, rgba(212,168,67,0.22) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
           {/* POPULAR BADGE */}
