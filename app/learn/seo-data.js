@@ -61,12 +61,14 @@ export const SEO_PAGES = [
   {
     slug:'fair-value-gap-trading',
     lessonId: 3,
-    title:'Fair Value Gap (FVG) Trading: ICT Explanation',
-    meta:'Learn what a Fair Value Gap is in ICT trading, how the three-candle imbalance is identified, and how traders use FVGs within a broader setup.',
+    title:'Fair Value Gap Explained: FVG Calculator and Examples',
+    meta:'Identify a bullish or bearish fair value gap with three candles. Calculate its width and midpoint, then compare a touch, partial fill and full fill.',
     category:'Core Concepts',
     description:'Understand bullish and bearish FVGs and how they fit into an ICT trading plan.',
     intro:'A Fair Value Gap (FVG) is commonly described in ICT education as a three-candle imbalance where the first and third candles do not overlap across the relevant wicks. Traders use the zone as one piece of a broader price-action setup.',
     sections:[
+      ['How to calculate a fair value gap midpoint','Suppose candle 1 reaches a high of 100 and candle 3 has a low of 104. Subtract 100 from 104 for a width of 4. Add half that width to 100 to get the midpoint of 102. A later low of 103 covers one quarter of the interval. A low of 102 reaches halfway. A low of 100 completes the fill under this exercise’s rule.'],
+      ['What changes for a bearish gap?', 'Reverse the boundaries. With a first low of 104 and a third high of 100, the midpoint stays at 102. Now measure the highest later price. A rise to 101 covers one quarter of the interval, while 104 reaches the far edge. A return to 100 alone only touches the near edge.'],
       ['Bullish FVG','A commonly used bullish FVG occurs when the low of the third candle is above the high of the first candle, leaving an intervening price area. Traders may mark that area and observe how price reacts if it returns.'],
       ['Bearish FVG','A bearish FVG is the inverse: the high of the third candle is below the low of the first candle. The resulting area is marked as an imbalance zone.'],
       ['FVG is not a complete strategy','An FVG by itself does not tell you direction, risk, position size or target. ICT traders often combine it with higher-timeframe context, liquidity, displacement and a defined invalidation point.'],
