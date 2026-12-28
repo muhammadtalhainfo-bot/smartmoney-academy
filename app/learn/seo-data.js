@@ -40,12 +40,13 @@ export const SEO_PAGES = [
   {
     slug:'ict-liquidity',
     lessonId: 2,
-    title:'Buy-Side Liquidity Explained: Sweep vs Breakout Examples',
-    meta:'What is buy-side liquidity (BSL)? Compare a sweep, a breakout and an equal-high touch on an interactive chart, then see how sell-side liquidity differs.',
+    title:'Buy-Side Liquidity vs Sell-Side Liquidity: Chart Examples',
+    meta:'Compare buy-side liquidity above equal highs and sell-side liquidity below equal lows. Try eight interactive examples of sweeps, breakouts and boundary cases.',
     category:'Core Concepts',
     description:'Compare buy-side and sell-side liquidity with a chart that lets you change the final candle.',
     intro:'In ICT trading, buy-side liquidity (BSL) means potential buying above a prior high. A trader closing a short position buys to exit, so a buy stop above the high is one possible source of demand. The chart shows whether price crossed that high. It cannot tell you how many stops were there.',
     sections:[
+      ['How to mark BSL and SSL on the same chart', 'Draw one line through the highs at 100 and another through the lows at 94. Hide the next candle. Reveal it and record which line it crosses first and where it closes. If the candle reaches 102 and 92, the high and low alone cannot tell you which came first. Mark the sequence unknown unless a finer chart resolves it. This keeps an ambiguous candle from being counted as two independent setups.'],
       ['Why is buy-side liquidity above a high?', 'Imagine a stock trading at 98 after two rallies stalled at 100. Someone who sold short might have a buy stop at 100.25. Another participant could use a buy stop to open a new position on a breakout. Both orders would involve buying, even though the reasons differ. Neither order is visible in the two peaks themselves.'],
       ['Buy-side vs sell-side liquidity', 'For sell-side liquidity (SSL), reverse the example. Someone holding a long position might use a sell stop below a prior low of 94. A move to 93 followed by a close at 95 crosses the low and comes back inside. Mark the high and low before reviewing the next candle so the reference levels stay fixed.'],
       ['How close do equal highs need to be?', 'Choose a tolerance in the smallest price increment for the example. If a tick is 0.25 and the tolerance is one tick, highs of 100 and 100.25 qualify as a pair. Highs of 100 and 100.50 do not. For a pair, use the higher price as the outer edge. Reaching 100.25 exactly touches that edge without crossing it.'],

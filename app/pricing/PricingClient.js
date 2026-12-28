@@ -18,7 +18,7 @@ const EXAMPLES = [
   },
   {
     label: 'Liquidity',
-    setup: 'Mark two equal highs. Record whether the first candle that trades above them closes above or back below the level.',
+    setup: 'Mark two equal highs or lows. Record the first crossing candle’s extreme and close. Label a return inside as a sweep and a close beyond as a breakout. Keep closes on the boundary separate.',
     risk: 'Use historical data only. If the chart skips over the level, record it as unclear.',
     review: 'I will keep examples that contradict my expectation and count them separately.',
   },
@@ -74,7 +74,12 @@ export default function PricingClient({ available }) {
       setAnnual(new URLSearchParams(window.location.search).get('plan') === 'annual');
       setCheckoutLoading(false);
     };
-    const frame = requestAnimationFrame(restorePlan);
+    const frame = requestAnimationFrame(() => {
+      restorePlan();
+      if (query.get('from') === 'liquidity') {
+        setExample(Math.max(0, EXAMPLES.findIndex(item => item.label === 'Liquidity')));
+      }
+    });
     window.addEventListener('popstate', restorePlan);
     window.addEventListener('pageshow', restorePlan);
     let recorded = false;
@@ -84,7 +89,7 @@ export default function PricingClient({ available }) {
       const source = query.get('from');
       trackEvent('pricing_view', {
         page: 'pricing', plan: yearly ? 'annual' : 'monthly',
-        entry_point: ['courses', 'sessions', 'amd'].includes(source) ? source : 'other',
+        entry_point: ['courses', 'sessions', 'amd', 'liquidity'].includes(source) ? source : 'other',
         billing_available: available ? 1 : 0,
       });
     }
