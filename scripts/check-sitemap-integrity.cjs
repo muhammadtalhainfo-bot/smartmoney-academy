@@ -43,7 +43,7 @@ if (new Set(staticPaths).size !== staticPaths.length) {
 
 const expectedStaticPaths = [
   '/', '/courses', '/foundations', '/mentorship', '/blog', '/glossary',
-  '/strategies', '/practice', '/leaderboard', '/pricing', '/resources',
+  '/strategies', '/practice', '/study-plan', '/leaderboard', '/pricing', '/resources',
   '/tools', '/about', '/editorial-policy', '/privacy', '/terms', '/cookies',
 ];
 for (const path of expectedStaticPaths) {
