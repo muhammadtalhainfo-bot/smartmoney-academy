@@ -23,8 +23,8 @@ function articleForSearch(posts, slug) {
   if (!post) return null;
   if (slug === 'ict-implied-fair-value-gap-ifvg') return { ...post, ...gapArticle };
   if (slug === 'trading-psychology-complete-guide') {
-    const title = '5 Trading Psychology Tips for FOMO and Revenge Trading';
-    const description = 'Review one simulated trade with five questions. Spot a late entry, a skipped pause or a change in risk, then write one rule to test in your next replay.';
+    const title = '5 Trading Psychology Tips + Free Replay Journal';
+    const description = 'Compare FOMO and revenge trading with five practical checks. Review a simulated decision and download a free journal with one habit to test next time.';
     const content = Array.isArray(post.content) ? post.content.map(block => {
       if (block?.type !== 'heading') return block;
       if (block.text?.startsWith('Chapter 5:')) return { ...block, text: 'Chapter 5 — When discipline helps and where it falls short' };
