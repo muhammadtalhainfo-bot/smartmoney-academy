@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+import { trackEvent } from '@/lib/analytics'
 import { useState } from 'react'
 
 const field = 'mt-2 block w-full rounded-lg border border-[#786847] bg-black p-3 text-white'
@@ -63,7 +65,44 @@ function Range({ote}) {
   </section>
 }
 
+function gapResult(values, bearish) {
+  if (values.some(v => !v.trim() || !Number.isFinite(Number(v)) || Math.abs(Number(v)) > 1e12)) return 'Enter three valid prices.'
+  const [first,third,revisit] = values.map(Number)
+  const width = bearish ? first-third : third-first
+  if (width <= 0) return width === 0 ? 'No gap. The two boundaries touch.' : 'No gap in this direction. The selected boundaries overlap.'
+  const depth = bearish ? revisit-third : third-revisit
+  const label = depth < 0 ? 'No revisit' : depth === 0 ? 'Near edge touched' :
+    depth >= width ? 'Full fill' : 'Partial fill'
+  return label+' · Width '+fmt(width)+' · Midpoint '+fmt(first+(third-first)/2)
+}
+
+function GapLab() {
+  const [bearish,setBearish] = useState(false)
+  const [values,setValues] = useState(['100','104','103'])
+  const labels = bearish ? ['Candle 1 low','Candle 3 high','Later high'] : ['Candle 1 high','Candle 3 low','Later low']
+  return <section className={panel}>
+    <h2 className="text-2xl font-semibold text-white">Fair value gap calculator</h2>
+    <p className="my-3">Choose a simulated example, then change the prices to test a touch, partial fill or full fill. Use the most extreme price reached after candle 3 during your review period.</p>
+    <div className="flex flex-wrap gap-2">{['Bullish','Bearish'].map((name,i)=>
+      <button type="button" key={name} aria-pressed={bearish===Boolean(i)}
+        className={'rounded-lg border border-[#786847] px-4 py-2 '+(bearish===Boolean(i)?'bg-[#E8C547] text-black':'text-white')}
+        onClick={()=>{setBearish(Boolean(i));setValues(i?['104','100','101']:['100','104','103']);trackEvent('fvg_example_selected',{direction:name})}}>
+        {name} example
+      </button>)}</div>
+    <div className="my-4 grid gap-3 sm:grid-cols-3">{labels.map((label,i)=>
+      <label key={label} className="min-w-0 text-sm">{label}
+        <input className={field} type="number" step="any" value={values[i]}
+          onChange={e=>setValues(values.map((v,j)=>j===i?e.target.value:v))}/>
+      </label>)}</div>
+    <output aria-live="polite" className="block font-semibold text-[#E8C547]">{gapResult(values,bearish)}</output>
+    <p className="my-3 text-sm">This exercise counts a fill when price reaches or passes the far edge. It assumes continuous movement through the zone. If a candle skips the zone, check finer data before recording a fill.</p>
+    <Link href="/pricing?from=fvg#preview" className="text-[#E8C547] underline"
+      onClick={()=>trackEvent('fvg_plan_preview',{direction:bearish?'bearish':'bullish'})}>Preview the Pro trade review template →</Link>
+  </section>
+}
+
 export default function GuideExercise({slug}) {
+  if (slug==='fair-value-gap-trading') return <GapLab />
   if (slug==='ict-smt-divergence') return <Divergence />
   if (slug==='ict-ote' || slug==='ict-premium-discount') return <Range key={slug} ote={slug==='ict-ote'} />
   return null
