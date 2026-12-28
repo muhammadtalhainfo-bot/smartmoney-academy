@@ -80,7 +80,7 @@ function GapLab() {
   const [bearish,setBearish] = useState(false)
   const [values,setValues] = useState(['100','104','103'])
   const labels = bearish ? ['Candle 1 low','Candle 3 high','Later high'] : ['Candle 1 high','Candle 3 low','Later low']
-  return <section className={panel}>
+  return <section id="exercise" style={{scrollMarginTop:100}} className={panel}>
     <h2 className="text-2xl font-semibold text-white">Fair value gap calculator</h2>
     <p className="my-3">Choose a simulated example, then change the prices to test a touch, partial fill or full fill. Use the most extreme price reached after candle 3 during your review period.</p>
     <div className="flex flex-wrap gap-2">{['Bullish','Bearish'].map((name,i)=>

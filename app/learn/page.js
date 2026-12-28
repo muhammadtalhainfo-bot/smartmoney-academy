@@ -54,6 +54,9 @@ export default function LearnHub() {
             Clear explanations of ICT and Smart Money Concepts, with practical rules, examples and limitations. Learn the framework, then test ideas yourself.
           </p>
           <nav aria-label="Practice with numbers" className="mt-6 flex flex-wrap gap-4 text-[#E8C547] underline">
+            <Link href="/study-plan">7-day study plan</Link>
+            <Link href="/learn/fair-value-gap-trading#exercise">FVG calculator</Link>
+            <Link href="/blog/ict-killzones-guide">Session time converter</Link>
             <Link href="/learn/ict-ote#exercise">OTE calculator</Link>
             <Link href="/learn/ict-premium-discount#exercise">Premium and discount calculator</Link>
             <Link href="/learn/ict-smt-divergence#exercise">SMT divergence test</Link>
@@ -61,7 +64,7 @@ export default function LearnHub() {
         </header>
         <section style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,280px),1fr))',gap:18}}>
           {SEO_PAGES.map(p => (
-            <Link key={p.slug} href={`/learn/${p.slug}`} style={{textDecoration:'none',color:'inherit'}}>
+            <Link prefetch={false} key={p.slug} href={`/learn/${p.slug}`} style={{textDecoration:'none',color:'inherit'}}>
               <article style={{height:'100%',boxSizing:'border-box',background:'#111',border:'1px solid rgba(232,197,71,.2)',borderRadius:16,padding:24}}>
                 <p style={{color:'#E8C547',fontFamily:'DM Mono,monospace',fontSize:11,letterSpacing:1.5,textTransform:'uppercase'}}>{p.category}</p>
                 <h2 style={{fontSize:25,lineHeight:1.2,margin:'10px 0'}}>{p.title}</h2>

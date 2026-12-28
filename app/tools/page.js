@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { trackEvent } from '@/lib/analytics';
 import { PRO_MONTHLY_PRICE_USD } from '@/lib/pricing';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
@@ -243,7 +244,7 @@ export default function ToolsPage() {
                 type="button"
                 key={t.id}
                 aria-pressed={activeTool === t.id}
-                onClick={() => { setActiveTool(t.id); setChecked({}); }}
+                onClick={() => { setActiveTool(t.id); }}
                 style={{
                   padding: '10px 20px',
                   borderRadius: '10px',
@@ -277,8 +278,8 @@ export default function ToolsPage() {
               <p style={{ color: '#B9C1CC', maxWidth: '520px', margin: '0 auto 24px', lineHeight: 1.7, fontSize: '14px' }}>
                 The checklist stays free. The full professional trading-plan template is included with Pro access, together with the advanced curriculum and ad-free experience.
               </p>
-              <Link href="/pricing" style={{ display: 'inline-block', padding: '13px 26px', borderRadius: '10px', background: 'linear-gradient(135deg,#E8C547,#F0C96A)', color: '#080808', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em' }}>
-                UNLOCK PRO — ${PRO_MONTHLY_PRICE_USD}/MONTH →
+              <Link href="/pricing?from=tools#preview" onClick={()=>trackEvent('tools_plan_preview',{placement:'plan_tab'})} style={{ display: 'inline-block', padding: '13px 26px', borderRadius: '10px', background: 'linear-gradient(135deg,#E8C547,#F0C96A)', color: '#080808', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em' }}>
+                PREVIEW PRO — ${PRO_MONTHLY_PRICE_USD}/MONTH →
               </Link>
             </div>
           ) : null}
@@ -361,6 +362,16 @@ export default function ToolsPage() {
             </div>
           ))}
 
+          {activeTool === 'checklist' && doneChecks > 0 && (
+            <aside className="my-6 rounded-xl border border-[#655638] p-5 text-sm leading-6 text-gray-200">
+              <p className="font-semibold text-white">{doneChecks} of {totalChecks} items checked</p>
+              <p className="my-2">Pick one item and write down the evidence you used. Switching tabs here keeps your checks until you reset or reload.</p>
+              <Link href="/study-plan" className="mr-5 inline-block py-2 text-[#E8C547] underline">Open free study plan</Link>
+              {!isPro && !proLoading && !loadError && <Link href="/pricing?from=tools#preview"
+                onClick={()=>trackEvent('tools_plan_preview',{placement:'checklist'})}
+                className="inline-block py-2 text-[#E8C547] underline">Preview the Pro review template →</Link>}
+            </aside>
+          )}
           {/* RESET / NOTE */}
           {activeTool === 'checklist' && (
             <div style={{ textAlign: 'center', paddingTop: '16px' }}>

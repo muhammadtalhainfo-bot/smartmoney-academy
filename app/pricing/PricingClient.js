@@ -76,7 +76,7 @@ export default function PricingClient({ available }) {
     };
     const frame = requestAnimationFrame(() => {
       restorePlan();
-      if (['fvg', 'psychology'].includes(query.get('from'))) {
+      if (['fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard'].includes(query.get('from'))) {
         setExample(Math.max(0, EXAMPLES.findIndex(item => item.label === 'Trade review')));
       } else if (query.get('from') === 'liquidity') {
         setExample(Math.max(0, EXAMPLES.findIndex(item => item.label === 'Liquidity')));
@@ -91,7 +91,7 @@ export default function PricingClient({ available }) {
       const source = query.get('from');
       trackEvent('pricing_view', {
         page: 'pricing', plan: yearly ? 'annual' : 'monthly',
-        entry_point: ['courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology'].includes(source) ? source : 'other',
+        entry_point: ['courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'home', 'guide'].includes(source) ? source : 'other',
         billing_available: available ? 1 : 0,
       });
     }

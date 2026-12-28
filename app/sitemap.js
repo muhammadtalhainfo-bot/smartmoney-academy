@@ -10,6 +10,7 @@ export default async function sitemap() {
   const posts = await getPublishedBlogPosts();
 
   const staticPages = [
+    [`${BASE}/study-plan`, 0.85, 'monthly'],
     [BASE,                  1.0,  'weekly'],
     [`${BASE}/courses`,     0.9,  'monthly'],
     [`${BASE}/foundations`, 0.9,  'monthly'],
