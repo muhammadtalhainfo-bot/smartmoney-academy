@@ -150,7 +150,7 @@ export default function HomeStudy({ modules }) {
           <div className="rounded-xl border border-[#403a28] bg-[#0b0b0a] p-5">
             <h3 className="text-lg font-semibold">Pro · Seven-part trading plan</h3>
             <p className="my-3 text-sm leading-relaxed text-gray-300">{pro ? 'Open Tools and select the trading plan to review your rules.' : 'Explore three filled examples for market structure, liquidity and trade review. Pro includes the full template and ad-free study.'}</p>
-            <Link href={pro ? '/tools' : '/pricing#preview'} className={gold + ' font-semibold underline underline-offset-4'}
+            <Link href={pro ? '/tools' : '/pricing?from=home#preview'} className={gold + ' font-semibold underline underline-offset-4'}
               onClick={() => { if (!pro) trackEvent('plan_preview_click', { source_page: 'home' }); }}>
               {pro ? 'Open Pro tools' : 'Try the examples free'} →
             </Link>

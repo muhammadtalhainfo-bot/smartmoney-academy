@@ -236,6 +236,7 @@ export default async function SEOGuide({ params }) {
           <strong>Can you explain it without the chart?</strong>
           <p style={{lineHeight:1.65,margin:'8px 0'}}>Close the example and write down one observation that would change your answer. Then test your recall across five mixed topics.</p>
           <Link href="/practice" style={{color:'#E8C547',textDecoration:'underline'}}>Take the free daily ICT trading quiz →</Link>
+          <Link className="mt-3 block text-[#E8C547] underline" href="/study-plan">Follow the 7-day study plan →</Link>
         </aside>
         {page.sections.map(([heading,body]) => (
           <section key={heading} style={{marginBottom:38}}>
@@ -258,7 +259,7 @@ export default async function SEOGuide({ params }) {
           <aside style={{lineHeight:1.7,marginTop:28,color:'#d5d7da'}}>
             <strong>Put one rule on paper.</strong> Write down what would make you skip a setup.
             {' '}<Link style={{color:'#E8C547'}} href="/tools">Try the free checklist</Link> or{' '}
-            <Link style={{color:'#E8C547'}} href="/pricing#preview">preview the seven-part Pro plan</Link>.
+            <Link style={{color:'#E8C547'}} href="/pricing?from=guide#preview">preview the seven-part Pro plan</Link>.
           </aside>
         )}
         <section style={{borderTop:'1px solid rgba(255,255,255,.12)',paddingTop:30,marginTop:48}}>

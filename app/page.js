@@ -65,6 +65,14 @@ export default function HomePage() {
 
       <HomeStudy modules={MODULES.map(({ id, title }) => ({ id, title }))} />
 
+      <section className="relative z-10 mx-auto max-w-5xl px-5 py-8">
+        <div className="rounded-2xl border border-[#615231] bg-[#111310] p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div><h2 className="text-2xl font-semibold text-white">What should I study first?</h2>
+          <p className="my-2 max-w-xl leading-7 text-gray-300">Work through seven short chart exercises, from marking your first swing to reviewing a decision. Save your place without an account.</p></div>
+          <Link className="inline-block rounded-lg bg-[#E8C547] px-5 py-3 font-bold text-black" href="/study-plan">Free 7-day plan →</Link>
+        </div>
+      </section>
+
       {/* ── HOW IT WORKS ── */}
       <section style={{ position:'relative', zIndex:10, padding:'96px 24px', background:'#080808' }}>
         <div style={{ maxWidth:'960px', margin:'0 auto' }}>

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
@@ -28,6 +28,13 @@ function ReviewLink({ topic }) {
     onClick={() => trackEvent('practice_review_open', { topic })}>Study {topic} →</Link>;
 }
 
+function readScores(day) {
+  const scores = JSON.parse(localStorage.getItem('ictflow.practice.v1') || '{}');
+  return Object.fromEntries(Object.entries(scores || {}).filter(([d,score]) =>
+    Number.isInteger(Number(d)) && Number(d) >= day - 89 && Number(d) <= day &&
+    Number.isInteger(score) && score >= 0 && score <= 5));
+}
+
 export default function PracticeClient({ initialQuestions, dateStr }) {
   const questions = Array.isArray(initialQuestions) ? initialQuestions : [];
   const [current, setCurrent] = useState(0);
@@ -36,13 +43,23 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
   const [history, setHistory] = useState('');
   const [retry, setRetry] = useState({});
   const day = Math.floor(Date.parse(dateStr + ' 00:00 UTC') / 86400000);
+  const [saved,setSaved] = useState({});
+  useEffect(() => {
+    function refresh() {
+      try { setSaved(readScores(day)); } catch { setSaved({}); }
+    }
+    refresh();
+    window.addEventListener('storage', refresh);
+    return () => window.removeEventListener('storage', refresh);
+  }, [day]);
+  const week = Array.from({length:7}, (_,i) => saved[day - 6 + i]);
   function saveScore() {
     try {
       const key = 'ictflow.practice.v1';
-      const days = JSON.parse(localStorage.getItem(key) || '{}');
-      days[day] = Math.max(Number(days[day]) || 0, finalScore);
-      const recent = Object.fromEntries(Object.entries(days).filter(([d]) => Number(d) >= day - 89));
+      const recent = readScores(day);
+      recent[day] = Math.max(recent[day] ?? 0, finalScore);
       localStorage.setItem(key, JSON.stringify(recent));
+      setSaved(recent);
       let streak = 1;
       while (recent[day - streak] !== undefined) streak++;
       setHistory('Best today: ' + recent[day] + '/5 · ' + streak + (streak === 1 ? ' day' : ' consecutive days') + ' saved on this browser');
@@ -118,6 +135,18 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
 
         <h1 className="font-display text-4xl text-white mb-3">Daily ICT &amp; SMC trading quiz</h1>
         <p className="text-gray-300 text-sm mb-5">Five free questions a day. Check each answer, revisit missed concepts and compare scores on this browser. New set at 00:00 UTC.</p>
+        {week.some(value=>value !== undefined) && (
+          <section aria-label="Saved quiz scores" className="mb-6 rounded-xl border border-white/15 p-3">
+            <h2 className="text-sm font-semibold text-white">Your best scores · Last 7 days (UTC)</h2>
+            <ol className="my-3 grid grid-cols-7 gap-1 text-center">
+              {week.map((value,i)=><li className="rounded bg-white/5 py-2" key={i}>
+                <div className="text-xs text-gray-300">{i===6?'Today':new Date((day-6+i)*86400000).toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})}</div>
+                <span className="text-sm text-[#E8C547]">{value===undefined?'—':value+'/5'}</span>
+              </li>)}
+            </ol>
+            <p className="text-xs text-gray-300">A dash means no score saved on this browser. <Link className="underline" href="/study-plan">Pick your next exercise</Link></p>
+          </section>
+        )}
         {!done ? (
           <>
             {/* ── Header ── */}
@@ -353,7 +382,7 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
               <h2 className="font-bold text-lg">Turn a quiz answer into a rule</h2>
               <p className="text-gray-300 text-sm mt-2">Try this free prompt for {questions[answers.findIndex(a => !a.correct)]?.topic || q.topic}: “I will mark ___ before I look at the next candle. My idea fails if ___.”</p>
               <p className="text-gray-300 text-sm mt-2">Pro organizes your rules into a seven-part trading plan. The daily quiz stays free.</p>
-              <Link href="/pricing#preview" onClick={() => trackEvent('practice_pro_preview', { score: finalScore })} className="inline-block mt-3 text-[#E8C547] underline">Explore three example plans →</Link>
+              <Link href="/pricing?from=practice#preview" onClick={() => trackEvent('practice_pro_preview', { score: finalScore })} className="inline-block mt-3 text-[#E8C547] underline">Explore three example plans →</Link>
             </section>
           </div>
         )}

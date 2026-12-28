@@ -48,6 +48,12 @@ export default function BlogIndexClient({ posts }) {
         <input type="search" value={search} onChange={e => setSearch(e.target.value)}
           aria-label="Search articles" placeholder="Search articles, e.g. liquidity"
           style={{width:'100%',background:'#121212',border:'1px solid #777',color:'white',padding:'14px 16px',borderRadius:12,marginBottom:24,fontSize:16}} />
+        {!search && active === 'All' && <nav aria-label="Popular study exercises" className="mb-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#E8C547] underline">
+          <Link href="/study-plan">Beginner study plan</Link>
+          <Link href="/blog/ict-killzones-guide">New York kill zone converter</Link>
+          <Link href="/blog/power-of-three-amd-model">Power of Three chart</Link>
+          <Link href="/blog/trading-psychology-complete-guide#replay-review">Trading psychology journal</Link>
+        </nav>}
         {featured && (
           <Link href={'/blog/' + featured.slug} style={{ textDecoration: 'none', display: 'block', marginBottom: '48px' }}>
             <div className="card" style={{ background: '#0C0C0C', border: '1px solid rgba(232,197,71,0.95)', borderRadius: '20px', overflow: 'hidden' }}>
@@ -92,7 +98,7 @@ export default function BlogIndexClient({ posts }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%,300px), 1fr))', gap: '16px' }}>
           {!count && <p>No matching articles. <button type="button" style={{color:'#E8C547',textDecoration:'underline'}} onClick={() => { setSearch(''); setActive('All'); }}>Clear filters</button></p>}
           {rest.map((post, index) => (
-            <Link key={post.slug} href={'/blog/' + post.slug} style={{ textDecoration: 'none' }}>
+            <Link prefetch={false} key={post.slug} href={'/blog/' + post.slug} style={{ textDecoration: 'none' }}>
               <div className="card" style={{ background: '#0C0C0C', border: '1px solid rgba(232,197,71,0.95)', borderRadius: '18px', overflow: 'hidden', height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ padding: '16px 20px 14px', background: 'linear-gradient(135deg, #111008 0%, #0E0E0E 100%)', borderBottom: '1px solid rgba(212,168,67,0.07)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>

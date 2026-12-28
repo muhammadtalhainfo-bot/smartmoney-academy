@@ -23,6 +23,7 @@ const MORE_NAV = [
   ['/resources', 'Resources'],
   ['/blog', 'Blog'],
   ['/learn', 'ICT Guides'],
+  ['/study-plan', '7-day study plan'],
   ['/pricing', 'Pricing'],
   ['/about', 'About'],
 ];
@@ -135,7 +136,7 @@ export default function Navbar({ active }) {
               MORE <span style={{ fontSize: '8px', display: 'inline-block', transform: moreOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>▾</span>
             </button>
             {moreOpen && (
-              <div role="menu" aria-label="More navigation links" style={{ position: 'absolute', top: 'calc(100% + 12px)', right: 0, background: '#111', border: '1px solid rgba(232,197,71,0.95)', borderRadius: '12px', padding: '8px', minWidth: '200px', zIndex: 50, boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}>
+              <div role="menu" aria-label="More navigation links" style={{ position: 'absolute', top: 'calc(100% + 12px)', right: 0, background: '#111', border: '1px solid rgba(232,197,71,0.95)', borderRadius: '12px', padding: '8px', minWidth: '200px', maxHeight: 'calc(100dvh - 100px)', overflowY: 'auto', zIndex: 50, boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}>
                 {MORE_NAV.map(([href, label]) => (
                   <Link key={href} href={href} aria-current={active === href ? 'page' : undefined} onClick={() => setMoreOpen(false)}
                     role="menuitem"
@@ -156,7 +157,7 @@ export default function Navbar({ active }) {
           {isLoggedIn ? 'My Courses' : 'Start Free'}
         </Link>
 
-        <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} className="show-mobile" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+        <button ref={mobileMenuTriggerRef} type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} className="show-mobile" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '11px', minHeight: 44, justifyContent: 'center', display: 'flex', flexDirection: 'column', gap: '5px' }}>
           <span style={{ display: 'block', width: '22px', height: '2px', background: '#E8C547', borderRadius: '2px', transition: 'all 0.3s', transform: menuOpen ? 'rotate(45deg) translate(5px, 5px)' : 'none' }} />
           <span style={{ display: 'block', width: '22px', height: '2px', background: '#E8C547', borderRadius: '2px', transition: 'all 0.3s', opacity: menuOpen ? 0 : 1 }} />
           <span style={{ display: 'block', width: '22px', height: '2px', background: '#E8C547', borderRadius: '2px', transition: 'all 0.3s', transform: menuOpen ? 'rotate(-45deg) translate(5px, -5px)' : 'none' }} />
@@ -164,15 +165,15 @@ export default function Navbar({ active }) {
       </nav>
 
       {menuOpen && (
-        <div ref={mobileMenuRef} id="mobile-navigation" role="dialog" aria-label="Mobile navigation" aria-modal="true" style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(8,8,8,0.98)', backdropFilter: 'blur(20px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '24px', overflowY: 'auto', padding: '80px 0 40px' }}>
+        <div ref={mobileMenuRef} id="mobile-navigation" role="dialog" aria-label="Mobile navigation" aria-modal="true" style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(8,8,8,0.98)', backdropFilter: 'blur(20px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', gap: '8px', overflowY: 'auto', padding: '80px 0 40px' }}>
           <button ref={mobileMenuCloseRef} type="button" onClick={() => setMenuOpen(false)} aria-label="Close menu" style={{ position: 'absolute', top: '24px', right: '24px', background: 'none', border: 'none', color: '#E8C547', fontSize: '28px', cursor: 'pointer' }}>✕</button>
           <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '9px', letterSpacing: '0.3em', color: 'rgba(232,197,71,0.95)', textTransform: 'uppercase' }}>{'// LEARN'}</div>
           {MAIN_NAV.map(([href, label]) => (
-            <Link key={href} href={href} aria-current={active === href ? 'page' : undefined} onClick={() => setMenuOpen(false)} style={{ fontFamily: "'DM Mono', monospace", fontSize: '18px', letterSpacing: '0.2em', textTransform: 'uppercase', color: active === href ? '#E8C547' : 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{label}</Link>
+            <Link prefetch={false} key={href} href={href} aria-current={active === href ? 'page' : undefined} onClick={() => setMenuOpen(false)} style={{ fontFamily: "'DM Mono', monospace", fontSize: '18px', letterSpacing: '0.2em', textTransform: 'uppercase', color: active === href ? '#E8C547' : 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{label}</Link>
           ))}
           <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '9px', letterSpacing: '0.3em', color: 'rgba(232,197,71,0.95)', textTransform: 'uppercase', marginTop: '8px' }}>{'// TOOLS & MORE'}</div>
           {MORE_NAV.map(([href, label]) => (
-            <Link key={href} href={href} aria-current={active === href ? 'page' : undefined} onClick={() => setMenuOpen(false)}
+            <Link prefetch={false} key={href} href={href} aria-current={active === href ? 'page' : undefined} onClick={() => setMenuOpen(false)}
               target={href.startsWith('http') ? '_blank' : undefined}
               rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
               style={{ fontFamily: "'DM Mono', monospace", fontSize: '15px', letterSpacing: '0.15em', textTransform: 'uppercase', color: active === href ? '#E8C547' : 'rgba(255,255,255,0.85)', textDecoration: 'none' }}>{label}</Link>
@@ -184,11 +185,13 @@ export default function Navbar({ active }) {
       )}
 
       <style>{`
-        @media (max-width: 768px) {
+        #mobile-navigation > a { min-height: 44px; display: flex; align-items: center; flex-shrink: 0; }
+        #mobile-navigation > button { min-width: 44px; min-height: 44px; }
+        @media (max-width: 1023px) {
           .hidden-mobile { display: none !important; }
           .show-mobile { display: flex !important; }
         }
-        @media (min-width: 769px) {
+        @media (min-width: 1024px) {
           .show-mobile { display: none !important; }
           .hidden-mobile { display: flex !important; }
         }

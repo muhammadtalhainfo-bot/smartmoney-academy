@@ -292,10 +292,15 @@ export default function DashboardPage() {
             <p className="mt-2 text-sm text-gray-300">Choose one rule to test and write down when you would skip a setup.</p>
             <div className="mt-4 flex flex-wrap gap-5 text-sm">
               <Link className="text-[#E8C547] underline" href="/tools">Use the free checklist</Link>
-              <Link className="text-white underline" href="/pricing#preview">See a completed Pro example →</Link>
+              <Link className="text-white underline" href="/pricing?from=dashboard#preview">See a completed Pro example →</Link>
             </div>
           </aside>
         )}
+
+        <nav aria-label="Independent practice" className="mb-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#E8C547] underline">
+          <Link href="/study-plan">Continue your 7-day study plan</Link>
+          <Link href="/practice">Daily quiz and saved scores</Link>
+        </nav>
 
         {/* STATS ROW */}
         <div className="fade-up grid grid-cols-2 md:grid-cols-3 gap-4 mb-8" style={{ animationDelay: '0.1s' }}>
