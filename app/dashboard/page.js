@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
 import { createClient } from '@/lib/supabase';
-import { MODULES as ALL_MODULES } from '@/lib/curriculum';
+import { LEARNING_ORDER as ALL_MODULES } from '@/lib/curriculum';
 
 const LEVEL_RANKS = ['Novice', 'Apprentice', 'Practitioner', 'Analyst', 'Strategist', 'Institutional'];
 const MODULE_ID_SET = new Set(ALL_MODULES.map(module => module.id));

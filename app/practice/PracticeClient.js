@@ -5,6 +5,9 @@ import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
 
 import { trackEvent } from '@/lib/analytics';
+import {
+  HISTORY_KEY, LEGACY_HISTORY_KEY, readPracticeHistory, recordPracticeScore, UTC_DAY_MS,
+} from '@/lib/practice-history.mjs';
 
 const drills = {
   'Market Structure': ['ict-market-structure', 'Circle the last confirmed swing. Would a wick alone count under your rule, or do you require a close?'],
@@ -29,20 +32,17 @@ function ReviewLink({ topic }) {
 }
 
 function readScores(day) {
-  const scores = JSON.parse(localStorage.getItem('ictflow.practice.v1') || '{}');
-  return Object.fromEntries(Object.entries(scores || {}).filter(([d,score]) =>
-    Number.isInteger(Number(d)) && Number(d) >= day - 89 && Number(d) <= day &&
-    Number.isInteger(score) && score >= 0 && score <= 5));
+  const current = localStorage.getItem(HISTORY_KEY);
+  return readPracticeHistory(day, current, current === null ? localStorage.getItem(LEGACY_HISTORY_KEY) : null);
 }
 
-export default function PracticeClient({ initialQuestions, dateStr }) {
+export default function PracticeClient({ initialQuestions, dateStr, day }) {
   const questions = Array.isArray(initialQuestions) ? initialQuestions : [];
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState(null);
   const [revealed, setRevealed] = useState(false);
   const [history, setHistory] = useState('');
   const [retry, setRetry] = useState({});
-  const day = Math.floor(Date.parse(dateStr + ' 00:00 UTC') / 86400000);
   const [saved,setSaved] = useState({});
   useEffect(() => {
     function refresh() {
@@ -55,13 +55,9 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
   const week = Array.from({length:7}, (_,i) => saved[day - 6 + i]);
   function saveScore() {
     try {
-      const key = 'ictflow.practice.v1';
-      const recent = readScores(day);
-      recent[day] = Math.max(recent[day] ?? 0, finalScore);
-      localStorage.setItem(key, JSON.stringify(recent));
+      const { recent, streak } = recordPracticeScore(readScores(day), day, finalScore);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(recent));
       setSaved(recent);
-      let streak = 1;
-      while (recent[day - streak] !== undefined) streak++;
       setHistory('Best today: ' + recent[day] + '/5 · ' + streak + (streak === 1 ? ' day' : ' consecutive days') + ' saved on this browser');
       trackEvent('practice_score_saved', { streak });
     } catch {
@@ -140,7 +136,7 @@ export default function PracticeClient({ initialQuestions, dateStr }) {
             <h2 className="text-sm font-semibold text-white">Your best scores · Last 7 days (UTC)</h2>
             <ol className="my-3 grid grid-cols-7 gap-1 text-center">
               {week.map((value,i)=><li className="rounded bg-white/5 py-2" key={i}>
-                <div className="text-xs text-gray-300">{i===6?'Today':new Date((day-6+i)*86400000).toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})}</div>
+                <div className="text-xs text-gray-300">{i===6?'Today':new Date((day-6+i)*UTC_DAY_MS).toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})}</div>
                 <span className="text-sm text-[#E8C547]">{value===undefined?'—':value+'/5'}</span>
               </li>)}
             </ol>
