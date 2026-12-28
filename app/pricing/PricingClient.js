@@ -91,7 +91,7 @@ export default function PricingClient({ available }) {
       const source = query.get('from');
       trackEvent('pricing_view', {
         page: 'pricing', plan: yearly ? 'annual' : 'monthly',
-        entry_point: ['courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'home', 'guide'].includes(source) ? source : 'other',
+        entry_point: ['courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'home', 'guide', 'lesson'].includes(source) ? source : 'other',
         billing_available: available ? 1 : 0,
       });
     }

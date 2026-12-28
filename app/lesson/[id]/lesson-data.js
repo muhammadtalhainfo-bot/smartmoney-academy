@@ -175,92 +175,47 @@ A commonly studied ICT sequence is Liquidity Sweep → Structure Shift → Entry
     duration: '16 min read',
     category: 'PD Arrays',
     imageCaption: 'A bullish FVG: gap between candle 1 high and candle 3 low — an area some traders monitor for a possible revisit',
-    intro: `Fair Value Gap (FVG) is a core ICT concept and a useful framework to study price imbalance. Traders study FVGs across timeframes and instruments as areas of price imbalance; how price reacts when it revisits an FVG should be evaluated in context.`,
+    intro: `A fair value gap (FVG) is a three-candle chart pattern based on the outer candles’ wick extremes. This lesson shows how to mark either direction, measure a revisit, and test an explicit inversion rule without assuming what caused the move.`,
     sections: [
       {
         title: 'What Is a Fair Value Gap?',
-        content: `A Fair Value Gap (FVG) is a three-candle price formation where the middle candle moves so aggressively that it leaves a price gap — a zone where no two-sided trading occurred.
+        content: `In a bullish FVG, candle 1’s high is strictly below candle 3’s low. The zone lies between those two prices. In a bearish FVG, candle 1’s low is strictly above candle 3’s high. The zone lies between candle 3’s high and candle 1’s low.
 
-Here's how to identify a Bullish FVG:
-• Candle 1: any candle
-• Candle 2: a large bullish candle (the "displacement" candle)
-• Candle 3: the next candle
-• The FVG = the gap between the HIGH of Candle 1 and the LOW of Candle 3
-
-If Candle 3's low is ABOVE Candle 1's high — there is a gap where price skipped. That gap is the FVG. Price passed through it so fast that buyers and sellers couldn't meet there. The market is "imbalanced" in that zone.
-
-Bearish FVG is the mirror: Candle 3's HIGH is below Candle 1's LOW after a large bearish displacement candle.`,
-        highlight: '📌 The FVG is the gap between Candle 1\'s high and Candle 3\'s low (bullish). Mark it on your chart — price may revisit this zone; revisit frequency and reaction should be tested.',
+Use the wick extremes, not the bodies. If the two relevant prices are equal, the zone has zero width and there is no gap. The middle candle can help describe the move but does not establish who traded, whether orders remain, or whether price will return.`,
+        highlight: 'A gap is non-overlap between the two outer candles, not proof that no trades occurred in the interval.',
       },
       {
-        title: 'Why Does Price Return to FVGs?',
-        content: `Price returns to FVGs because of the mechanics of how large institutional orders get filled. When a bank places a massive order, it creates a displacement move — price moves so fast that many orders can't get filled at those levels. The Some ICT teachings describe this as an algorithmic explanation, but it is not a directly verified mechanism.
+        title: 'Compare a Partial Revisit, a Wick-Through, and a Close-Through',
+        content: `Hypothetical bullish example: candle 1’s high is 98 and candle 3’s low is 102. The zone is 98–102, and its midpoint is 100. With price coming from above:
 
-Think of it this way: imagine you're at an auction and the bidding jumps from $100 to $150 in one instant. Someone missed their chance to bid at $120. A market may revisit prior prices, but the auction analogy does not establish why any specific FVG will be revisited. That's the FVG.
+• A later low of 100.50 is a partial revisit.
+• A low of 97.75 with a close at 100.50 crosses the entire zone but closes back inside it.
+• A close at 97.75 is below the far edge. It meets this lesson’s close-through rule for labeling a potential inversion. It does not predict a reversal.
 
-For ICT traders, FVGs can serve as potential areas of interest or confluence. Their usefulness should be evaluated with market context and personal testing rather than assumed to outperform other forms of analysis.`,
-        highlight: '📌 FVGs aren\'t just patterns — they represent unfilled institutional orders. Some ICT teachings use an algorithmic explanation for FVG behavior, but the mechanism and performance should be treated as a hypothesis to test.',
+Bearish mirror: candle 1’s low is 102 and candle 3’s high is 98, with price below the zone after formation. A later high of 99.50 is a partial revisit. A high of 102.25 with a close at 99.50 crosses the zone by wick only. A close at 102.25 meets the bearish close-through rule.`,
+        highlight: 'Under this rule, a close exactly on the far edge does not count as breaking it. A full fill and a close beyond the zone are separate observations.',
       },
       {
-        title: 'Bullish vs Bearish FVG',
-        content: `Bullish FVG (Buy from here in a bullish bias):
-• Forms during a bullish displacement (large upward candle)
-• Located BELOW current price after the move
-• Price comes back down into this zone = retracement
-• In a bullish bias, this can be a potential buy area when supported by a tested setup
-• Entry: wait for price to enter the FVG, look for a reaction candle
+        title: 'Midpoint, Inversion, and Overlap',
+        content: `Consequent Encroachment (CE) is the midpoint of the zone. In this example it is 100: add the edges and divide by two.
 
-Bearish FVG (Sell from here in a bearish bias):
-• Forms during a bearish displacement (large downward candle)
-• Located ABOVE current price after the move
-• Price comes back up into this zone = retracement
-• In a bearish bias, this can be a potential sell area when supported by a tested setup
+Some traders use “inverse FVG” for a former gap that they watch from the other side after a breach. Rules differ: a wick-through is enough under some definitions, while others require a candle close beyond the far edge. Pick and record a rule before looking at outcomes.
 
-A common filtering rule is to align FVG direction with higher-timeframe bias; test whether this improves your setup quality. Using an FVG against the HTF bias is one of the most common mistakes ICT beginners make.`,
-        highlight: '📌 Some traders use HTF alignment as an FVG filter. Treat it as contextual information to test, not a guarantee that opposing setups are traps.',
+A Balanced Price Range (BPR) is the overlap of a bullish and bearish FVG. Overlap, a gap’s position in the move, and higher-timeframe alignment can all be recorded as study filters. None is evidence of an edge by itself.`,
+        highlight: 'Use the same convention across the sample, even if another rule would explain a particular outcome better.',
       },
       {
-        title: 'Key FVG Variations to Know',
-        content: `ICT has introduced several variations of the FVG concept:
+        title: 'Practice in Chart Replay',
+        content: `Find an example of each direction on a historical chart. Pause at the close of candle 3 and write down the outer wick values, zone edges, and midpoint. Decide what you will count as a revisit and as a breach before revealing more candles.
 
-Consequent Encroachment (CE): The 50% midpoint of the FVG. Some ICT traders monitor this midpoint when studying FVG revisits. A reaction there can be treated as a testable entry condition rather than a guaranteed reversal.
-
-Inverse FVG (IFVG): When an FVG gets fully filled and price passes through it — the FVG "inverts" its polarity. A bullish FVG that gets completely filled becomes a bearish resistance zone on re-test.
-
-Balanced Price Range (BPR): When a bullish FVG and bearish FVG overlap on different timeframes, creating an exceptionally strong zone that is a higher-confluence zone in this framework; any performance difference should be tested.
-
-1st Presented FVG: In any displacement, the FIRST FVG that forms is the most important. ICT specifically targets the first one because it is closest to where the institutional order was placed.
-
-BISI (Buy-side Imbalance, Sell-side Inefficiency): A bullish FVG — price imbalanced to the buy-side.
-SIBI (Sell-side Imbalance, Buy-side Inefficiency): A bearish FVG — price imbalanced to the sell-side.`,
-        highlight: '📌 Most important variations: CE (50% of FVG), IFVG (inverted after full fill), BPR (overlapping FVGs = double strength).',
-      },
-      {
-        title: 'Trading FVGs — The Complete Process',
-        content: `Here is how to trade an FVG from start to finish:
-
-Step 1 — Establish HTF Bias. Check Daily/4H. Is structure bullish or bearish? Only use FVGs that align.
-
-Step 2 — Identify a Liquidity Sweep. Price sweeps SSL (in bullish scenario). This starts the reversal.
-
-Step 3 — Find the FVG. After the sweep, a bullish displacement move forms. Mark the FVG (gap between candle 1 high and candle 3 low).
-
-Step 4 — Wait for Price to Return. Price pulls back into the FVG zone. You're not chasing — you're waiting.
-
-Step 5 — Entry Trigger. Look for a small bullish confirmation candle inside the FVG. Or simply enter at the CE (50%) of the FVG with a limit order.
-
-Step 6 — Stop Loss. Below the low of the FVG (for bullish trades). This invalidates the FVG if hit.
-
-Step 7 — Target. The next liquidity pool above (BSL, previous high, etc.).
-
-Risk/reward outcomes vary by setup and market; use the target and stop rules defined by your tested plan.`,
-        highlight: '📌 A commonly studied ICT sequence is SSL Sweep → Bullish Displacement → FVG → potential entry near CE. Treat it as a testable setup, not a guaranteed outcome.',
+Record partial revisits, full fills, and close-throughs separately. Include gaps that never get revisited within your observation window. If comparing a trading rule, record spreads, costs, and missed fills as well as completed outcomes.`,
+        highlight: 'A pattern label describes the chart; a tested decision rule is a separate question.',
       },
     ],
     quiz: [
-      { q: 'A Fair Value Gap forms between...', options: ['Two consecutive candle bodies', 'Candle 1\'s high and Candle 3\'s low', 'The open and close of one candle', 'Two daily session opens'], answer: 1 },
-      { q: 'CE (Consequent Encroachment) refers to...', options: ['The full fill of the FVG', 'The 50% midpoint of the FVG', 'A second FVG forming inside the first', 'The candle that creates the FVG'], answer: 1 },
-      { q: 'An Inverse FVG (IFVG) forms when...', options: ['The FVG is very large', 'The original FVG gets completely filled', 'Two FVGs overlap', 'Price gaps overnight'], answer: 1 },
+      { q: 'Candle 1’s low is 102 and candle 3’s high is 98. What do these wick prices show?', options: ['A bullish FVG between 98 and 102', 'A bearish FVG between 98 and 102', 'No FVG because the wick prices differ', 'Proof of unfilled sell orders'], answer: 1 },
+      { q: 'What is Consequent Encroachment (CE) for an FVG from 98 to 102?', options: ['98, the lower edge', '100, the midpoint', '102, the upper edge', '104, an extension beyond the zone'], answer: 1 },
+      { q: 'A bullish FVG spans 98–102. Which later observation meets this lesson’s close-through rule?', options: ['A low of 100.50', 'A close at 97.75', 'A close at 98', 'A low of 97.75 with a close of 100.50'], answer: 1 },
     ],
     nextLesson: { id: 4, title: 'Order Blocks' },
     prevLesson: { id: 2, title: 'Liquidity Concepts' },

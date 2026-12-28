@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import './test-learner-journey.mjs';
 import { readFile } from 'node:fs/promises';
 
 const helperSource = await readFile(new URL('../lib/streak-date.js', import.meta.url), 'utf8');

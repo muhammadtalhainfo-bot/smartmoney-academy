@@ -475,7 +475,7 @@ export default function LessonClient({ guides = [], lesson, lessonId, moduleDiag
           <p className="mt-2 text-sm leading-relaxed text-gray-300">Pause a historical chart. Write one observation about {lesson.title} and one thing that would contradict it. Reveal the next candle and compare it with your notes.</p>
           <p className="mt-3 text-sm text-gray-300">Use the free checklist or see how the seven-part Pro template organizes a practice session.</p>
           <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
-            <Link href="/pricing#preview" onClick={() => trackEvent('plan_preview_click', { source_page: 'lesson', lesson_id: lessonId })}
+            <Link href="/pricing?from=lesson#preview" onClick={() => trackEvent('plan_preview_click', { source_page: 'lesson', lesson_id: lessonId })}
               className="rounded-lg bg-[#E8C547] px-4 py-3 font-semibold text-black">Try a Pro plan example →</Link>
             <Link className="text-white underline" href="/tools">Free checklist</Link>
           </div>
