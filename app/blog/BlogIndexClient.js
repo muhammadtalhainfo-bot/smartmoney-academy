@@ -1,4 +1,5 @@
 'use client';
+import ReplayPaths from '@/app/components/ReplayPaths';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
@@ -123,7 +124,8 @@ export default function BlogIndexClient({ posts }) {
         </div>
       </div>
 
-      <Footer />
+      <ReplayPaths />
+        <Footer />
     </div>
   );
 }

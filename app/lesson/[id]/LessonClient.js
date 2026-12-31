@@ -1,4 +1,5 @@
 'use client';
+import ReplayPaths from '@/app/components/ReplayPaths';
 import { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase';
 import { trackEvent, trackLessonStart, trackLessonComplete, trackShare } from '@/lib/analytics';
@@ -481,6 +482,7 @@ export default function LessonClient({ guides = [], lesson, lessonId, moduleDiag
           </div>
         </aside>
 
+        <ReplayPaths path={'lesson/'+lessonId}/>
         {guides.length > 0 && (
           <nav aria-label="Related guides" className="mb-10">
             <h2 className="mb-3 text-lg font-semibold text-white">Related guides</h2>
