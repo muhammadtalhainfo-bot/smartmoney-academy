@@ -1,3 +1,4 @@
+import { displacementArticle } from '../displacementArticle';
 import StudyConnections from '@/app/components/StudyConnections'
 import { gapArticle } from '../gapArticle';
 import GapReplay from '../GapReplay';
@@ -22,6 +23,7 @@ import SessionClock from '../SessionClock';
 function articleForSearch(posts, slug) {
   const post = posts.find(item => item?.slug === slug);
   if (!post) return null;
+  if (slug === 'ict-displacement-move-explained') return { ...post, ...displacementArticle };
   if (slug === 'ict-implied-fair-value-gap-ifvg') return { ...post, ...gapArticle };
   if (slug === 'trading-psychology-complete-guide') {
     const title = '5 Trading Psychology Tips + Free Replay Journal';
