@@ -2,6 +2,7 @@
 // Production build checkpoint
 // Production build checkpoint
 import { useMemo, useState, useEffect } from 'react';
+import { trackEvent } from '@/lib/analytics';
 import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
@@ -429,6 +430,14 @@ const PHASES = [
 
 const ALL_TAGS = ["Must Watch", "Foundation", "Entry Models", "FVG", "Market Structure", "Psychology", "Macros", "Forex", "NQ/ES", "SMT", "Advanced", "Review", "Practical", "Algorithm"];
 
+const exercises = [
+  ['/learn/ict-market-structure','Label a swing before revealing the next close'],
+  ['/blog/ict-killzones-guide','Convert the reference session to local time'],
+  ['/learn/fair-value-gap-trading#exercise','Measure the gap between two wicks'],
+  ['/learn/ict-smt-divergence#exercise','Compare two synchronized markets'],
+  ['/blog/trading-psychology-complete-guide#replay-review','Review the decision before the result'],
+];
+
 export default function MentorshipPage() {
   const [search, setSearch] = useState('');
   const [activePhase, setActivePhase] = useState('All');
@@ -443,7 +452,7 @@ export default function MentorshipPage() {
         try {
           const parsed = JSON.parse(saved);
           // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate client-only localStorage state
-          if (Array.isArray(parsed)) setWatched(parsed);
+          if (Array.isArray(parsed)) setWatched(EPISODES.filter(ep => parsed.includes(ep.id)).map(ep => ep.id));
         } catch {
           try { localStorage.removeItem('ict_watched_episodes'); } catch {}
         }
@@ -469,7 +478,21 @@ export default function MentorshipPage() {
     return matchSearch && matchPhase && matchTag;
   });
 
+  const next = EPISODES.find(ep => !watched.includes(ep.id));
   const watchedCount = watched.length;
+  function resume() {
+    if (!next) return;
+    setSearch('');
+    setActivePhase('All');
+    setActiveTag('All');
+    setExpandedId(next.id);
+    trackEvent('mentorship_resume', { episode_number: next.id });
+    requestAnimationFrame(() => {
+      const card = document.getElementById('episode-' + next.id);
+      card?.scrollIntoView({block:'start'});
+      card?.querySelector('button[aria-expanded]')?.focus({preventScroll:true});
+    });
+  }
   const totalCount = EPISODES.length;
   const pct = Math.round((watchedCount / totalCount) * 100);
 
@@ -502,9 +525,16 @@ export default function MentorshipPage() {
             <span style={{ background: 'linear-gradient(135deg, #8A6B28, #E8C547, #F0C96A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>MENTORSHIP</span>
           </h1>
           <p style={{ color: '#B9C1CC', fontSize: '16px', maxWidth: '640px', lineHeight: 1.7, fontWeight: 300, marginBottom: '32px' }}>
-            The complete 41-episode series deconstructed. Every concept, key lesson, and algorithmic framework — organized for systematic mastery of the IPDA.
+            Search 41 episode summaries and choose a chart exercise for each phase. Mark episodes as watched to keep your place in this browser.
           </p>
 
+          <div className="mb-6 flex flex-wrap items-center gap-4 text-sm">
+            {next ? <button type="button" className="rounded-lg bg-[#E8C547] px-4 py-3 font-semibold text-black" onClick={resume}>
+              {watchedCount ? 'Resume at' : 'Start with'} episode {next.id} →
+            </button> : <Link className="underline" href="/practice">All episodes watched · Try the quiz</Link>}
+            <Link className="text-[#E8C547] underline" href="/learn/ict-2022-model">2022 model guide</Link>
+            <Link className="text-[#E8C547] underline" href="/pricing?from=mentorship#preview">Preview the Pro review plan</Link>
+          </div>
           {/* Stats */}
           <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap', marginBottom: '32px' }}>
             {[
@@ -597,7 +627,7 @@ export default function MentorshipPage() {
                   const isMustWatch = ep.tags.includes('Must Watch');
 
                   return (
-                    <div key={ep.id} className="ep-card" style={{ background: isWatched ? 'rgba(52,211,153,0.03)' : '#111111', borderRadius: '14px', overflow: 'hidden', borderColor: isWatched ? 'rgba(52,211,153,0.15)' : isMustWatch ? '#E8C547' : 'rgba(212,168,67,0.22)' }}>
+                    <div id={'episode-'+ep.id} key={ep.id} className="ep-card" style={{ scrollMarginTop: 160, background: isWatched ? 'rgba(52,211,153,0.03)' : '#111111', borderRadius: '14px', overflow: 'hidden', borderColor: isWatched ? 'rgba(52,211,153,0.15)' : isMustWatch ? '#E8C547' : 'rgba(212,168,67,0.22)' }}>
 
                       {/* Episode header */}
                       <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -653,8 +683,7 @@ export default function MentorshipPage() {
                       </div>
 
                       {/* Expanded content */}
-                      {isExpanded && (
-                        <div id={`mentorship-episode-${ep.id}-content`} style={{ borderTop: '1px solid rgba(212,168,67,0.22)', padding: '20px', background: 'rgba(0,0,0,0.2)' }}>
+                        <div hidden={!isExpanded} id={`mentorship-episode-${ep.id}-content`} style={{ borderTop: '1px solid rgba(212,168,67,0.22)', padding: '20px', background: 'rgba(0,0,0,0.2)' }}>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '20px', marginBottom: '20px' }}>
                             {/* Summary */}
                             <div>
@@ -678,6 +707,9 @@ export default function MentorshipPage() {
                             </div>
                           </div>
 
+                          <Link prefetch={false} className="mb-4 inline-block text-sm text-[#E8C547] underline" href={exercises[ep.phase-1][0]}>
+                            Phase {ep.phase} exercise · {exercises[ep.phase-1][1]} →
+                          </Link>
                           {/* Tags */}
                           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                             {ep.tags.map(t => (
@@ -685,7 +717,6 @@ export default function MentorshipPage() {
                             ))}
                           </div>
                         </div>
-                      )}
                     </div>
                   );
                 })}

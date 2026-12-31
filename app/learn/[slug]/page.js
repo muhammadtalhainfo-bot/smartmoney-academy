@@ -1,3 +1,4 @@
+import StudyConnections from '@/app/components/StudyConnections'
 import LiquidityReplay from '../LiquidityReplay'
 import GuideExercise from '../GuideExercise'
 import ChartStudy from '@/app/components/ChartStudy'
@@ -232,6 +233,7 @@ export default async function SEOGuide({ params }) {
           </section>
         )}
         <GuideExercise slug={slug} />
+        <StudyConnections path={'learn/'+slug} />
         <aside style={{borderLeft:'3px solid #E8C547',padding:'8px 18px',margin:'24px 0 36px'}}>
           <strong>Can you explain it without the chart?</strong>
           <p style={{lineHeight:1.65,margin:'8px 0'}}>Close the example and write down one observation that would change your answer. Then test your recall across five mixed topics.</p>
