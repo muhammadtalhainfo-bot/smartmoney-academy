@@ -1,3 +1,4 @@
+import ReplayPaths from '@/app/components/ReplayPaths';
 import { Recall } from '../Recall'
 import { questions } from '../questions'
 import StudyConnections from '@/app/components/StudyConnections'
@@ -235,6 +236,7 @@ export default async function SEOGuide({ params }) {
           </section>
         )}
         <GuideExercise slug={slug} />
+        <ReplayPaths path={'learn/'+slug}/>
         <StudyConnections path={'learn/'+slug} />
         <aside style={{borderLeft:'3px solid #E8C547',padding:'8px 18px',margin:'24px 0 36px'}}>
           <strong>Can you explain it without the chart?</strong>

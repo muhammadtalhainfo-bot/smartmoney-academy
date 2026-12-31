@@ -1,4 +1,5 @@
 'use client';
+import ReplayPaths from '@/app/components/ReplayPaths';
 import { trackEvent } from '@/lib/analytics';
 import dynamic from 'next/dynamic';
 import { MODULES } from '@/lib/curriculum';
@@ -509,7 +510,8 @@ export default function CoursesPage() {
       </section>
 
       {/* ── FOOTER ── */}
-      <Footer />
+      <ReplayPaths />
+        <Footer />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import ReplayPaths from '@/app/components/ReplayPaths';
 import { displacementArticle } from '../displacementArticle';
 import StudyConnections from '@/app/components/StudyConnections'
 import { gapArticle } from '../gapArticle';
@@ -296,6 +297,7 @@ export default async function BlogPost({ params }) {
 
         <ArticleBody key={post.slug} content={post.content} />
         <ReplayExample slug={post.slug} />
+        <ReplayPaths path={'blog/'+slug}/>
         <StudyConnections path={'blog/'+slug} />
         {practice && <ArticlePractice key={post.slug} practice={practice} />}
 
