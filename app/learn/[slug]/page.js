@@ -1,3 +1,5 @@
+import { Recall } from '../Recall'
+import { questions } from '../questions'
 import StudyConnections from '@/app/components/StudyConnections'
 import LiquidityReplay from '../LiquidityReplay'
 import GuideExercise from '../GuideExercise'
@@ -247,6 +249,7 @@ export default async function SEOGuide({ params }) {
           </section>
         ))}
 
+        <Recall key={slug} slug={slug} question={questions[slug]} />
         <section style={{background:'linear-gradient(135deg,rgba(232,197,71,.10),rgba(232,197,71,.03))',border:'1px solid rgba(232,197,71,.24)',borderRadius:16,padding:'24px',marginTop:52}}>
           <p style={{fontFamily:'DM Mono,monospace',fontSize:11,letterSpacing:2,color:'#E8C547',marginBottom:8}}>FREE LEARNING PATH</p>
           <h2 style={{fontSize:28,lineHeight:1.2,margin:'0 0 10px'}}>Practice {lesson.title}</h2>

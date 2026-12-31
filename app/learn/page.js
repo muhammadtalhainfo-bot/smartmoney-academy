@@ -1,3 +1,4 @@
+import { Review } from './Recall'
 import Link from 'next/link'
 import Navbar from '@/app/components/Navbar'
 import Footer from '@/app/components/Footer'
@@ -62,6 +63,7 @@ export default function LearnHub() {
             <Link href="/learn/ict-smt-divergence#exercise">SMT divergence test</Link>
           </nav>
         </header>
+        <Review guides={SEO_PAGES.map(({slug,title}) => ({slug,title}))} />
         <section style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,280px),1fr))',gap:18}}>
           {SEO_PAGES.map(p => (
             <Link prefetch={false} key={p.slug} href={`/learn/${p.slug}`} style={{textDecoration:'none',color:'inherit'}}>
