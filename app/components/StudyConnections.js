@@ -54,6 +54,7 @@ const groups = [
     ['learn/ict-breaker-block','Breaker blocks'],
     ['blog/ict-unicorn-model-explained','Breaker and gap overlap'],
     ['blog/ict-pd-array-matrix-explained','PD array classification'],
+    ['blog/ict-displacement-move-explained','Compare two candles with the same range'],
     ['learn/ict-displacement','Displacement criteria'],
   ]],
   ['How do you measure the interval?', [

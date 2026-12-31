@@ -35,6 +35,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/manifest.json',
+        destination: '/site.webmanifest',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.ictflow.com' }],
         destination: 'https://ictflow.com/:path*',
