@@ -76,7 +76,7 @@ export default function PricingClient({ available }) {
     };
     const frame = requestAnimationFrame(() => {
       restorePlan();
-      if (['fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard'].includes(query.get('from'))) {
+      if (['fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'mentorship', 'strategies'].includes(query.get('from'))) {
         setExample(Math.max(0, EXAMPLES.findIndex(item => item.label === 'Trade review')));
       } else if (query.get('from') === 'liquidity') {
         setExample(Math.max(0, EXAMPLES.findIndex(item => item.label === 'Liquidity')));
@@ -91,7 +91,7 @@ export default function PricingClient({ available }) {
       const source = query.get('from');
       trackEvent('pricing_view', {
         page: 'pricing', plan: yearly ? 'annual' : 'monthly',
-        entry_point: ['courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'home', 'guide', 'lesson'].includes(source) ? source : 'other',
+        entry_point: ['courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'home', 'guide', 'lesson', 'mentorship', 'glossary', 'strategies'].includes(source) ? source : 'other',
         billing_available: available ? 1 : 0,
       });
     }
@@ -104,6 +104,29 @@ export default function PricingClient({ available }) {
       cancelAnimationFrame(frame);
     };
   }, [available]);
+
+  useEffect(() => {
+    const preview = document.getElementById('preview');
+    if (!preview || !window.IntersectionObserver) return;
+    let visible = false;
+    let recorded = false;
+    function recordPreview() {
+      if (recorded || !visible || !analyticsAllowed()) return;
+      recorded = true;
+      trackEvent('plan_example_view', { page: 'pricing' });
+      observer.disconnect();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      recordPreview();
+    });
+    observer.observe(preview);
+    window.addEventListener('ictflow-cookie-consent', recordPreview);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('ictflow-cookie-consent', recordPreview);
+    };
+  }, []);
 
   function selectPeriod(yearly) {
     const plan = yearly ? 'annual' : 'monthly';
@@ -330,6 +353,10 @@ export default function PricingClient({ available }) {
             </div>)}
           </dl>
           <div style={{display:'flex',gap:22,flexWrap:'wrap'}}>
+            {!paused && <a href="#pro-plan" className="rounded-lg bg-[#E8C547] px-4 py-3 font-bold text-black"
+              onClick={() => trackEvent('plan_example_review_pro', { example: sample.label, plan: annual ? 'annual' : 'monthly' })}>
+              Review Pro · {annual ? <>${annualPrice}/year</> : <>${monthlyPrice}/month</>}
+            </a>}
             <a href="#plans" onClick={() => trackEvent('plan_example_compare', { example: sample.label })}
               style={{color:'#E8C547',fontWeight:700}}>Compare Pro options · ${monthlyPrice}/month or ${annualPrice}/year →</a>
             <Link href="/tools" style={{color:'white',textDecoration:'underline'}}>Try the free checklist</Link>

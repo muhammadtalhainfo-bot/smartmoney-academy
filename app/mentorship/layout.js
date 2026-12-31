@@ -1,11 +1,11 @@
 export const metadata = {
-  title: 'ICT 2022 Mentorship — All Episodes Summarised',
-  description: 'Every ICT 2022 YouTube mentorship episode summarised with key concepts, timestamps and takeaways. The fastest way to absorb the full ICT 2022 curriculum.',
+  title: 'ICT 2022 Mentorship: 41 Episode Summaries & Study Guide',
+  description: 'Search 41 ICT 2022 mentorship summaries by topic, track watched episodes on this browser and practice with five chart exercises.',
   keywords: ['ICT 2022 mentorship', 'ICT Michael Huddleston mentorship', 'ICT 2022 episodes', 'inner circle trader 2022', 'ICT mentorship summary'],
   alternates: { canonical: 'https://ictflow.com/mentorship' },
   openGraph: {
     title: 'ICT 2022 Mentorship Summaries | ICT Flow',
-    description: 'Every ICT 2022 mentorship episode summarised — key concepts, timestamps and takeaways.',
+    description: 'Search 41 ICT 2022 mentorship summaries by topic, track watched episodes on this browser and practice with five chart exercises.',
     url: 'https://ictflow.com/mentorship',
     siteName: 'ICT Flow',
     images: [{ url: 'https://ictflow.com/og-image.png', width: 1200, height: 630, alt: 'ICT 2022 Mentorship Summaries' }],

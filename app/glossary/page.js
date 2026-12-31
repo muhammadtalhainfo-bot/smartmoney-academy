@@ -105,6 +105,20 @@ const CAT_STYLE = {
   'ICT & SMC': { color: '#C084FC', bg: 'rgba(192,132,252,0.08)', border: 'rgba(192,132,252,0.2)' },
 };
 
+const examples = {
+  BSL: '/learn/ict-liquidity', SSL: '/learn/ict-liquidity', FVG: '/learn/fair-value-gap-trading#exercise',
+  OB: '/learn/ict-order-block', BB: '/learn/ict-breaker-block', MB: '/learn/ict-mitigation-block',
+  SMT: '/learn/ict-smt-divergence#exercise', AMD: '/learn/ict-power-of-three', PO3: '/blog/power-of-three-amd-model',
+  OTE: '/learn/ict-ote#exercise', EQ: '/learn/ict-premium-discount#exercise', Killzone: '/blog/ict-killzones-guide',
+  BOS: '/learn/ict-market-structure', ChoCH: '/learn/ict-market-structure', MSS: '/learn/ict-market-structure',
+  Displacement: '/learn/ict-displacement', IFVG: '/blog/ict-implied-fair-value-gap-ifvg',
+  'Judas Swing': '/blog/ict-judas-swing-complete', 'Turtle Soup': '/blog/ict-turtle-soup-pattern-guide',
+  'Silver Bullet': '/learn/ict-silver-bullet', '2022 Model': '/learn/ict-2022-model',
+  'PD Array': '/blog/ict-pd-array-matrix-explained', QML: '/blog/ict-qml-quasimodo-pattern',
+  SIBI: '/blog/ict-sibi-bisi-explained', BISI: '/blog/ict-sibi-bisi-explained',
+  NWOG: '/blog/ict-nwog-ndog-opening-gaps', NDOG: '/blog/ict-nwog-ndog-opening-gaps',
+};
+
 export default function GlossaryPage() {
   const [search, setSearch] = useState('');
   const [activeCat, setActiveCat] = useState('All');
@@ -113,8 +127,8 @@ export default function GlossaryPage() {
   const filtered = useMemo(() => {
     return TERMS.filter(t => {
       const matchesCat = activeCat === 'All' || t.cat === activeCat || t.cat.includes(activeCat);
-      const q = search.toLowerCase();
-      const matchesSearch = !q || t.term.toLowerCase().includes(q) || t.full.toLowerCase().includes(q) || t.def.toLowerCase().includes(q);
+      const q = search.toLowerCase().trim().replace(/[-–]+/g, " ");
+      const matchesSearch = !q || t.term.toLowerCase().includes(q) || t.full.toLowerCase().replace(/[-–]+/g, " ").includes(q) || t.def.toLowerCase().includes(q);
       return matchesCat && matchesSearch;
     });
   }, [search, activeCat]);
@@ -181,8 +195,14 @@ export default function GlossaryPage() {
         </div>
       </section>
 
+      <nav aria-label="Glossary exercises" className="mx-auto flex max-w-4xl flex-wrap justify-center gap-5 px-5 py-5 text-sm text-[#E8C547] underline">
+        <Link href="/learn/ict-vs-smc">Compare ICT and SMC</Link>
+        <Link href="/practice">Test your recall</Link>
+        <Link href="/study-plan">Follow a seven-day plan</Link>
+        <Link href="/pricing?from=glossary#preview">Preview a Pro study template</Link>
+      </nav>
       {/* ── SEARCH + FILTERS ── */}
-      <div className="sticky top-[72px] z-40 border-b px-6 py-4" style={{ borderColor: 'var(--border)', background: 'rgba(8,8,8,0.97)', backdropFilter: 'blur(20px)' }}>
+      <div className="lg:sticky lg:top-[72px] z-20 border-b px-6 py-4" style={{ borderColor: 'var(--border)', background: 'rgba(8,8,8,0.97)', backdropFilter: 'blur(20px)' }}>
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row gap-3">
           {/* Search */}
           <div className="relative flex-1">
@@ -254,14 +274,16 @@ export default function GlossaryPage() {
 
             {/* Terms in this group */}
             <div className="rounded-2xl overflow-hidden border" style={{ borderColor: 'rgba(232,197,71,0.95)', background: '#0F0F0F' }}>
-              {terms.map((t, i) => {
-                const isOpen = expanded === `${letter}-${i}`;
+              {terms.map(t => {
+                const isOpen = expanded === t.term;
+                const panelId = 'term-' + t.term.toLowerCase().replace(/[^a-z0-9]+/g, '-');
                 const cs = CAT_STYLE[t.cat] || CAT_STYLE['ICT'];
                 return (
-                  <div key={i} className={`term-row ${isOpen ? 'active' : ''}`}>
+                  <div key={t.term} className={`term-row ${isOpen ? 'active' : ''}`}>
                     <button
                       type="button"
-                      onClick={() => setExpanded(isOpen ? null : `${letter}-${i}`)}
+                      aria-expanded={isOpen} aria-controls={panelId}
+                      onClick={() => setExpanded(isOpen ? null : t.term)}
                       className="w-full flex items-center justify-between px-6 py-4 text-left"
                     >
                       <div className="flex items-center gap-4 min-w-0">
@@ -278,8 +300,7 @@ export default function GlossaryPage() {
                       </div>
                     </button>
 
-                    {isOpen && (
-                      <div className="slide-down px-6 pb-5 border-t" style={{ borderColor: 'rgba(212,168,67,0.22)' }}>
+                      <div id={panelId} hidden={!isOpen} className="slide-down px-6 pb-5 border-t" style={{ borderColor: 'rgba(212,168,67,0.22)' }}>
                         <div className="pt-4">
                           <div className="font-mono-c text-xs mb-3" style={{ color: 'rgba(232,197,71,0.95)' }}>{t.full}</div>
                           <p className="text-gray-200 text-sm leading-relaxed" style={{ fontWeight: 300 }}>{t.def}</p>
@@ -287,13 +308,12 @@ export default function GlossaryPage() {
                             <span className="px-2.5 py-1 rounded-lg text-[10px] font-mono-c border" style={{ color: cs.color, background: cs.bg, borderColor: cs.border }}>
                               {t.cat}
                             </span>
-                            <Link href="/courses" className="font-mono-c text-[10px] tracking-wider" style={{ color: 'rgba(232,197,71,0.95)' }}>
-                              → View in Courses
+                            <Link prefetch={false} href={examples[t.term] || "/courses"} className="text-sm underline" style={{ color: 'rgba(232,197,71,0.95)' }}>
+                              {examples[t.term] ? 'Study ' + t.term + ' with an example →' : 'Browse the curriculum →'}
                             </Link>
                           </div>
                         </div>
                       </div>
-                    )}
                   </div>
                 );
               })}

@@ -1,3 +1,4 @@
+import StudyConnections from '@/app/components/StudyConnections'
 import { gapArticle } from '../gapArticle';
 import GapReplay from '../GapReplay';
 import PsychologyReview from '../PsychologyReview';
@@ -293,6 +294,7 @@ export default async function BlogPost({ params }) {
 
         <ArticleBody key={post.slug} content={post.content} />
         <ReplayExample slug={post.slug} />
+        <StudyConnections path={'blog/'+slug} />
         {practice && <ArticlePractice key={post.slug} practice={practice} />}
 
         {relatedPosts.length > 0 && (

@@ -168,7 +168,26 @@ export default function StrategiesPage() {
             </div>
           </section>
 
-          {/* FILTERS */}
+          <details className="mb-6 rounded-xl border border-white/15 p-4 text-white">
+          <summary className="cursor-pointer font-semibold text-[#E8C547]">Compare eight ICT models with a chart replay</summary>
+          <p className="my-4 text-sm">Hide the next candle. Write down what would rule out your idea, then reveal one candle at a time. Record skipped setups alongside completed examples.</p>
+          <ul className="grid gap-4 sm:grid-cols-2 text-sm">
+            {[
+              ['/learn/ict-silver-bullet','Silver Bullet','Did the gap form inside your chosen New York window or only after it closed?'],
+              ['/learn/ict-power-of-three','Power of Three','Mark the initial range before you label a false break. Which edge gave way first?'],
+              ['/learn/ict-ote','Optimal Trade Entry','Freeze both swing anchors. Would you need to move one to count the retracement?'],
+              ['/learn/fair-value-gap-trading','Fair value gap','Did the sweep come before the three-candle gap? Label the sequence in order.'],
+              ['/learn/ict-breaker-block','Breaker block','Where did price close through the original block before returning from the opposite side?'],
+              ['/blog/ict-turtle-soup-pattern-guide','Turtle Soup','Count the candles between the break of the prior extreme and the close back inside.'],
+              ['/learn/ict-smt-divergence','SMT divergence','Align the timestamps on both charts. Did both markets break their corresponding swing?'],
+              ['/blog/ict-killzones-guide','Midnight Open','Set the chart to New York time. Compare the session open with the price at midnight.'],
+            ].map(([href,name,question]) => <li key={href}>
+              <Link href={href} className="text-[#E8C547] underline">{name}</Link>
+              <p className="mt-1 text-white/80">{question}</p>
+            </li>)}
+          </ul>
+        </details>
+        {/* FILTERS */}
           <section style={{ maxWidth: '1100px', margin: '0 auto', padding: '32px 24px' }}>
             <div style={{ display: 'flex', gap: '8px', marginBottom: '32px', flexWrap: 'wrap' }}>
               {ALL_TAGS.map(tag => (
@@ -180,7 +199,7 @@ export default function StrategiesPage() {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%,320px), 1fr))', gap: '16px' }}>
               {filtered.map(s => (
-                <button type="button" key={s.slug} className="strat-card" onClick={() => setSelected(s.slug)} aria-label={`Open ${s.title} strategy playbook`} style={{ width: '100%', textAlign: 'left', color: 'inherit', background: '#111111', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '16px', padding: '24px' }}>
+                <button type="button" key={s.slug} className="strat-card" onClick={() => { setSelected(s.slug); window.scrollTo(0,0); }} aria-label={`Open ${s.title} strategy playbook`} style={{ width: '100%', textAlign: 'left', color: 'inherit', background: '#111111', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '16px', padding: '24px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
                     <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: `${s.color}20`, border: `1px solid ${s.color}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'DM Mono, monospace', fontSize: '10px', color: s.color, fontWeight: 600, flexShrink: 0 }}>{s.avatar}</div>
                     <div>
@@ -251,8 +270,9 @@ export default function StrategiesPage() {
           ))}
 
           <div style={{ marginTop: '40px', padding: '24px', background: 'rgba(212,168,67,0.04)', border: '1px solid rgba(212,168,67,0.22)', borderRadius: '12px', textAlign: 'center' }}>
-            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '14px', marginBottom: '16px', fontWeight: 300 }}>Practice this strategy with our daily challenges</p>
-            <Link href="/practice" style={{ display: 'inline-block', padding: '12px 28px', background: 'linear-gradient(135deg,#E8C547,#8A6B28)', borderRadius: '8px', color: 'black', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', fontWeight: 600 }}>
+            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '14px', marginBottom: '16px', fontWeight: 300 }}>Test your knowledge with mixed practice questions.</p>
+            <Link href="/pricing?from=strategies#preview" className="block mb-4 underline text-[#E8C547]">Preview a Pro plan for reviewing your replay</Link>
+              <Link href="/practice" style={{ display: 'inline-block', padding: '12px 28px', background: 'linear-gradient(135deg,#E8C547,#8A6B28)', borderRadius: '8px', color: 'black', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', fontWeight: 600 }}>
               START DAILY PRACTICE →
             </Link>
           </div>
