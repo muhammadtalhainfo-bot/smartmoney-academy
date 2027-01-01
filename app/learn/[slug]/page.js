@@ -1,3 +1,5 @@
+import SweepCheck from '../SweepCheck'
+import SessionClock from '@/app/blog/SessionClock'
 import ReplayPaths from '@/app/components/ReplayPaths';
 import { Recall } from '../Recall'
 import { questions } from '../questions'
@@ -235,6 +237,8 @@ export default async function SEOGuide({ params }) {
             <p>For another comparison, study <Link className="underline text-[#E8C547]" href="/learn/ict-mitigation-block">mitigation blocks</Link> and the <Link className="underline text-[#E8C547]" href="/blog/ict-displacement-move-explained">displacement move</Link> that follows a zone.</p>
           </section>
         )}
+        {slug === 'ict-killzones' && <SessionClock />}
+        {['ict-liquidity','ict-power-of-three','ict-2022-model'].includes(slug) && <SweepCheck />}
         <GuideExercise slug={slug} />
         <ReplayPaths path={'learn/'+slug}/>
         <StudyConnections path={'learn/'+slug} />
