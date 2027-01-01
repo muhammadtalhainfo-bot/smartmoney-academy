@@ -1,3 +1,5 @@
+import { bprArticle } from '../bprArticle'
+import RangeOverlap from '@/app/components/RangeOverlap'
 import ReplayPaths from '@/app/components/ReplayPaths';
 import { displacementArticle } from '../displacementArticle';
 import StudyConnections from '@/app/components/StudyConnections'
@@ -24,6 +26,7 @@ import SessionClock from '../SessionClock';
 function articleForSearch(posts, slug) {
   const post = posts.find(item => item?.slug === slug);
   if (!post) return null;
+  if (slug === 'ict-balanced-price-range-bpr') return { ...post, ...bprArticle }
   if (slug === 'ict-displacement-move-explained') return { ...post, ...displacementArticle };
   if (slug === 'ict-implied-fair-value-gap-ifvg') return { ...post, ...gapArticle };
   if (slug === 'trading-psychology-complete-guide') {
@@ -295,6 +298,7 @@ export default async function BlogPost({ params }) {
           </p>
         </div>
 
+        {slug === 'ict-balanced-price-range-bpr' && <RangeOverlap />}
         <ArticleBody key={post.slug} content={post.content} />
         <ReplayExample slug={post.slug} />
         <ReplayPaths path={'blog/'+slug}/>

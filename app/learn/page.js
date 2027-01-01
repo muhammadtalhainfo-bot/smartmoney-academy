@@ -57,6 +57,8 @@ export default function LearnHub() {
           <nav aria-label="Practice with numbers" className="mt-6 flex flex-wrap gap-4 text-[#E8C547] underline">
             <Link href="/study-plan">7-day study plan</Link>
             <Link href="/learn/fair-value-gap-trading#exercise">FVG calculator</Link>
+            <Link href="/blog/ict-balanced-price-range-bpr#bpr">BPR calculator</Link>
+            <Link href="/blog/trading-psychology-complete-guide#replay-review">Trading psychology journal</Link>
             <Link href="/learn/ict-liquidity#sweep-check">Liquidity sweep calculator</Link>
             <Link href="/learn/ict-killzones#session-clock">Session converter and calendar</Link>
             <Link href="/blog/ict-killzones-guide">Session replay guide</Link>

@@ -482,6 +482,12 @@ export default function LessonClient({ guides = [], lesson, lessonId, moduleDiag
           </div>
         </aside>
 
+        {lessonId === 2 && <aside className="my-6 rounded-xl border border-white/20 p-5 text-gray-200">
+          <h2 className="text-xl font-semibold text-white">Can you distinguish a sweep from a breakout?</h2>
+          <p className="my-3">Keep the prior high at 100 and candle high at 102. Compare closes of 99, 100 and 101. Write down which close returned below the level and which ended exactly on it.</p>
+          <Link className="text-[#E8C547] underline" href="/learn/ict-liquidity#sweep-check"
+            onClick={()=>trackEvent('lesson_tool_click',{lesson_id:2})}>Test the three closes in the sweep calculator</Link>
+        </aside>}
         <ReplayPaths path={'lesson/'+lessonId}/>
         {guides.length > 0 && (
           <nav aria-label="Related guides" className="mb-10">

@@ -9,7 +9,7 @@ import { analyticsAllowed, trackEvent, trackCheckoutStart } from '@/lib/analytic
 import { PRO_ANNUAL_PRICE_USD, PRO_MONTHLY_PRICE_USD } from '@/lib/pricing';
 import { CURRICULUM_STATS } from '@/lib/curriculum';
 
-const sources = ['courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'home', 'guide', 'lesson', 'mentorship', 'glossary', 'strategies', 'replay', 'recall']
+const sources = ['bpr', 'courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'home', 'guide', 'lesson', 'mentorship', 'glossary', 'strategies', 'replay', 'recall']
 function entryPoint() {
   const value = new URLSearchParams(window.location.search).get('from')
   return sources.includes(value) ? value : 'other'
@@ -63,11 +63,18 @@ const FAQS = [
   { q: 'Do I get lifetime access?', a: 'Pro is a monthly or annual subscription. As long as your subscription is active, you get the premium tools and ad-free experience included in the plan.' },
 ];
 
+function compareCost(months, monthly, annual) {
+  const difference = monthly * months - annual
+  if (!difference) return 'Both options cost the same for this period.'
+  return (difference > 0 ? 'Annual' : 'Monthly') + ' costs $' + Math.abs(difference) + ' less for this period.'
+}
+
 export default function PricingClient({ available }) {
   const [example, setExample] = useState(0);
   const sample = EXAMPLES[example];
   const [paused, setPaused] = useState(!available);
   const router = useRouter();
+  const [months, setMonths] = useState(12);
   const [annual, setAnnual] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
@@ -82,7 +89,7 @@ export default function PricingClient({ available }) {
     };
     const frame = requestAnimationFrame(() => {
       restorePlan();
-      if (['replay', 'recall', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'mentorship', 'strategies'].includes(query.get('from'))) {
+      if (['bpr', 'replay', 'recall', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'mentorship', 'strategies'].includes(query.get('from'))) {
         setExample(Math.max(0, EXAMPLES.findIndex(item => item.label === 'Trade review')));
       } else if (query.get('from') === 'liquidity') {
         setExample(Math.max(0, EXAMPLES.findIndex(item => item.label === 'Liquidity')));
@@ -240,6 +247,21 @@ export default function PricingClient({ available }) {
               ? <>Pro costs ${annualPrice} per year. Save ${monthlyPrice * 12 - annualPrice} compared with 12 monthly payments.</>
               : <>Pro costs ${monthlyPrice} per month. Twelve monthly payments total ${monthlyPrice * 12}.</>}
           </p>
+          <details className="mx-auto mt-4 max-w-lg rounded-xl border border-white/20 bg-[#111] p-4 text-left text-sm text-gray-200"
+            onToggle={e=>{if(e.currentTarget.open) trackEvent('pro_cost_open',{entry_point:entryPoint()})}}>
+            <summary className="cursor-pointer font-semibold text-[#E8C547]">Which Pro plan costs less for my study schedule?</summary>
+            <label className="mt-4 block">Months of access
+              <select className="ml-3 rounded-lg border border-white/30 bg-black p-2 text-white" value={months}
+                onChange={e=>setMonths(Number(e.target.value))}>
+                {Array.from({length:12},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}
+              </select>
+            </label>
+            <p role="status" className="my-3 leading-relaxed">Monthly × {months} = ${months*monthlyPrice}. Annual = ${annualPrice} upfront for 12 months. {compareCost(months,monthlyPrice,annualPrice)}</p>
+            <p>Both include the same Pro features. This estimate assumes you stop monthly payments after the selected period. All modules remain free.</p>
+            {!paused && <a className="mt-4 inline-block text-[#E8C547] underline" href="#pro-plan"
+              onClick={()=>{selectPeriod(months*monthlyPrice > annualPrice);trackEvent('pro_cost_review',{entry_point:entryPoint(),months})}}>
+              Review {months*monthlyPrice > annualPrice ? 'annual' : 'monthly'} pricing</a>}
+          </details>
           <a href="#pro-plan" className="inline-block mt-3 text-sm text-[#E8C547] underline">
             Review {annual ? 'annual' : 'monthly'} Pro benefits ↓
           </a>
