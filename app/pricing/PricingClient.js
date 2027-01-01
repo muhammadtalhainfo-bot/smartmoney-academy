@@ -9,6 +9,12 @@ import { analyticsAllowed, trackEvent, trackCheckoutStart } from '@/lib/analytic
 import { PRO_ANNUAL_PRICE_USD, PRO_MONTHLY_PRICE_USD } from '@/lib/pricing';
 import { CURRICULUM_STATS } from '@/lib/curriculum';
 
+const sources = ['courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'home', 'guide', 'lesson', 'mentorship', 'glossary', 'strategies', 'replay', 'recall']
+function entryPoint() {
+  const value = new URLSearchParams(window.location.search).get('from')
+  return sources.includes(value) ? value : 'other'
+}
+
 const EXAMPLES = [
   {
     label: 'Market structure',
@@ -76,7 +82,7 @@ export default function PricingClient({ available }) {
     };
     const frame = requestAnimationFrame(() => {
       restorePlan();
-      if (['fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'mentorship', 'strategies'].includes(query.get('from'))) {
+      if (['replay', 'recall', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'mentorship', 'strategies'].includes(query.get('from'))) {
         setExample(Math.max(0, EXAMPLES.findIndex(item => item.label === 'Trade review')));
       } else if (query.get('from') === 'liquidity') {
         setExample(Math.max(0, EXAMPLES.findIndex(item => item.label === 'Liquidity')));
@@ -88,10 +94,9 @@ export default function PricingClient({ available }) {
     function recordView() {
       if (recorded || !analyticsAllowed()) return;
       recorded = true;
-      const source = query.get('from');
       trackEvent('pricing_view', {
         page: 'pricing', plan: yearly ? 'annual' : 'monthly',
-        entry_point: ['courses', 'sessions', 'amd', 'liquidity', 'fvg', 'psychology', 'study-week', 'practice', 'tools', 'dashboard', 'home', 'guide', 'lesson', 'mentorship', 'glossary', 'strategies'].includes(source) ? source : 'other',
+        entry_point: entryPoint(),
         billing_available: available ? 1 : 0,
       });
     }
@@ -113,7 +118,7 @@ export default function PricingClient({ available }) {
     function recordPreview() {
       if (recorded || !visible || !analyticsAllowed()) return;
       recorded = true;
-      trackEvent('plan_example_view', { page: 'pricing' });
+      trackEvent('plan_example_view', { entry_point: entryPoint(), page: 'pricing' });
       observer.disconnect();
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -135,7 +140,7 @@ export default function PricingClient({ available }) {
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     setAnnual(yearly);
     setCheckoutError('');
-    trackEvent('billing_period_selected', { plan });
+    trackEvent('billing_period_selected', { entry_point: entryPoint(), plan });
   }
 
   async function handleCheckout() {
@@ -143,7 +148,7 @@ export default function PricingClient({ available }) {
     setCheckoutError('');
     try {
       const plan = annual ? 'annual' : 'monthly';
-      trackEvent('pro_plan_selected', { plan });
+      trackEvent('pro_plan_selected', { entry_point: entryPoint(), plan });
       const priceId = annual
         ? process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE
         : process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE;
@@ -161,7 +166,7 @@ export default function PricingClient({ available }) {
       });
 
       if (res.status === 401) {
-        trackEvent('checkout_login_required', { plan });
+        trackEvent('checkout_login_required', { entry_point: entryPoint(), plan });
         router.push('/auth?redirect=' + encodeURIComponent('/pricing?plan=' + plan));
         return;
       }
@@ -169,7 +174,7 @@ export default function PricingClient({ available }) {
       const data = await res.json();
       if (data.code === 'billing_paused') {
         setPaused(true);
-        trackEvent('checkout_unavailable', { plan });
+        trackEvent('checkout_unavailable', { entry_point: entryPoint(), plan });
       } else if (res.ok && data.url) {
         trackCheckoutStart(plan);
         window.location.href = data.url;
@@ -334,7 +339,7 @@ export default function PricingClient({ available }) {
               <button key={item.label} type="button" aria-pressed={example === index}
                 onClick={() => {
                   setExample(index);
-                  trackEvent('plan_example_selected', { example: item.label });
+                  trackEvent('plan_example_selected', { entry_point: entryPoint(), example: item.label });
                 }}
                 style={{padding:'11px 15px',borderRadius:10,border:'1px solid #796936',cursor:'pointer',
                   background:example === index ? '#E8C547' : 'transparent',color:example === index ? '#111' : '#eee'}}>
@@ -354,10 +359,10 @@ export default function PricingClient({ available }) {
           </dl>
           <div style={{display:'flex',gap:22,flexWrap:'wrap'}}>
             {!paused && <a href="#pro-plan" className="rounded-lg bg-[#E8C547] px-4 py-3 font-bold text-black"
-              onClick={() => trackEvent('plan_example_review_pro', { example: sample.label, plan: annual ? 'annual' : 'monthly' })}>
+              onClick={() => trackEvent('plan_example_review_pro', { entry_point: entryPoint(), example: sample.label, plan: annual ? 'annual' : 'monthly' })}>
               Review Pro · {annual ? <>${annualPrice}/year</> : <>${monthlyPrice}/month</>}
             </a>}
-            <a href="#plans" onClick={() => trackEvent('plan_example_compare', { example: sample.label })}
+            <a href="#plans" onClick={() => trackEvent('plan_example_compare', { entry_point: entryPoint(), example: sample.label })}
               style={{color:'#E8C547',fontWeight:700}}>Compare Pro options · ${monthlyPrice}/month or ${annualPrice}/year →</a>
             <Link href="/tools" style={{color:'white',textDecoration:'underline'}}>Try the free checklist</Link>
           </div>

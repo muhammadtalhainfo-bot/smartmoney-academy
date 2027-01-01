@@ -157,6 +157,10 @@ export default function HomeStudy({ modules }) {
             {!pro && <p className="mt-3 text-sm text-gray-300">Pro costs ${PRO_MONTHLY_PRICE_USD}/month or ${PRO_ANNUAL_PRICE_USD}/year.</p>}
           </div>
         </div>
+        <nav aria-label="Continue studying" className="mt-5 flex flex-wrap gap-5 text-sm text-[#E8C547] underline underline-offset-4">
+          <Link href="/courses#replay">Continue replay exercises</Link>
+          <Link href="/learn#review">Review missed guide questions</Link>
+        </nav>
       </section>
     </div>
   );
