@@ -1,3 +1,4 @@
+import RangeOverlap from '@/app/components/RangeOverlap'
 import SweepCheck from '../SweepCheck'
 import SessionClock from '@/app/blog/SessionClock'
 import ReplayPaths from '@/app/components/ReplayPaths';
@@ -240,6 +241,10 @@ export default async function SEOGuide({ params }) {
         {slug === 'ict-killzones' && <SessionClock />}
         {['ict-liquidity','ict-power-of-three','ict-2022-model'].includes(slug) && <SweepCheck />}
         <GuideExercise slug={slug} />
+        {slug === 'fair-value-gap-trading' && <>
+          <RangeOverlap />
+          <Link className="text-[#E8C547] underline" href="/blog/ict-balanced-price-range-bpr">Compare a BPR with a single gap and an inversion</Link>
+        </>}
         <ReplayPaths path={'learn/'+slug}/>
         <StudyConnections path={'learn/'+slug} />
         <aside style={{borderLeft:'3px solid #E8C547',padding:'8px 18px',margin:'24px 0 36px'}}>

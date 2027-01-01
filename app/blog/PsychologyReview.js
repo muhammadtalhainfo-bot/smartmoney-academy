@@ -61,6 +61,9 @@ export default function PsychologyReview() {
     <button type="button" onClick={()=>setAnswers({})} className="my-4 underline">Reset review</button>
     <h3 className="text-xl font-semibold text-white">Was it FOMO or revenge trading?</h3>
     <p className="my-3 leading-7">Ask what you were trying to avoid. “If I wait, I’ll miss the move” points to FOMO. “I need to get back to even” points to revenge trading. Both can lead to the same late click. If both thoughts appeared, record both and test one change at a time. For example, keep the pause fixed and check whether a written expiry time changes your next decision.</p>
+    <h3 className="text-xl font-semibold text-white">Which trading psychology habit should I work on first?</h3>
+    <p className="my-3">Review your last five practice decisions with the result hidden. Count late entries, skipped pauses and changes to the original rule. If three entries were late and one pause was skipped, test an expiry time first. Keep the pause rule unchanged so you can tell which habit improved.</p>
+    <p className="my-3">Repeat with five new examples. If late entries fall from three to one, record the counts and repeat the exercise before drawing a conclusion. This measures consistency, not returns.</p>
     <h3 className="text-xl font-semibold text-white">A winning result can hide a missed rule</h3>
     <p className="my-3 leading-7">At 10:04 a simulated loss starts a planned two-minute pause. At 10:05 a new setup appears. The trader takes it and finishes ahead. The journal still says “pause missed by one minute.” In the next replay, hide the outcome and ask what would have been allowed at 10:05. The answer stays the same even if the second example loses.</p>
     <Link className="text-[#E8C547] underline" href="/lesson/28#study-lab">See how costs change a simulated backtest →</Link>
