@@ -1,4 +1,5 @@
 'use client'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { trackEvent } from '@/lib/analytics'
 
@@ -180,11 +181,48 @@ const paths = [
   ]
 ]
 
+const exercises = paths.flatMap(([, items]) => items)
+const prefix = 'ictflow:replay:v1:'
+
 export default function ReplayPaths({ path }) {
+  const [done, setDone] = useState([])
+  const [unavailable, setUnavailable] = useState(false)
+  useEffect(() => {
+    function read() {
+      try {
+        setDone(exercises.filter(([url]) => localStorage.getItem(prefix + url) === '1').map(([url]) => url))
+      } catch { setUnavailable(true) }
+    }
+    read()
+    window.addEventListener('pageshow', read)
+    window.addEventListener('storage', read)
+    return () => {
+      window.removeEventListener('pageshow', read)
+      window.removeEventListener('storage', read)
+    }
+  }, [])
+  function toggle() {
+    const remove = done.includes(path)
+    try {
+      if (remove) localStorage.removeItem(prefix + path)
+      else localStorage.setItem(prefix + path, '1')
+    } catch { setUnavailable(true) }
+    setDone(previous => remove ? previous.filter(item => item !== path) : [...previous, path])
+    trackEvent('replay_progress', {content_path:path, completed:remove ? 0 : 1})
+  }
   const topics = path ? paths.filter(([,items]) => items.some(([url]) => url === path)) : paths
   if (!topics.length) return null
-  return <section className="mx-auto my-10 max-w-5xl rounded-xl border border-white/15 bg-[#101010] p-5 text-left text-white">
+  const remaining = ([url]) => url !== path && !done.includes(url)
+  const next = topics.flatMap(([,items]) => items).find(remaining) || exercises.find(remaining)
+  return <section id="replay" className="scroll-mt-28 mx-auto my-10 max-w-5xl rounded-xl border border-white/15 bg-[#101010] p-5 text-left text-white">
     <h2 className="text-xl font-semibold">{path ? 'Replay exercise' : 'Practice by topic'}</h2>
+    <p role="status" className="mt-3 text-sm text-gray-300">
+      {done.length} of {exercises.length} completed · {unavailable ? 'Progress may be lost when you leave' : 'On this browser'}
+    </p>
+    {(!path || done.includes(path)) && (next ?
+      <Link className="mt-3 inline-block text-[#E8C547] underline" href={'/'+next[0]+'#replay'}
+        onClick={() => trackEvent('replay_continue',{content_path:next[0]})}>Next exercise · {next[1]}</Link>
+      : <Link className="mt-3 inline-block text-[#E8C547] underline" href="/practice">All exercises complete · Try the mixed quiz</Link>)}
     {topics.map(([topic,items]) => {
       const current = items.find(([url]) => url === path)
       return <div key={topic} className="mt-5">
@@ -198,13 +236,15 @@ export default function ReplayPaths({ path }) {
             {!path.startsWith('lesson/') && <Link href="/pricing?from=replay#preview"
               onClick={() => trackEvent('plan_preview_click',{source_page:'replay',content_path:path})}
               className="text-[#E8C547] underline">See how a Pro plan organizes a replay session</Link>}
+            <button type="button" className="mt-4 block rounded-lg bg-[#E8C547] px-4 py-3 font-semibold text-black"
+              onClick={toggle}>{done.includes(path) ? 'Undo completion' : 'Mark exercise complete'}</button>
           </details>
         </>}
         <h3 className="mt-4 font-semibold">{topic}</h3>
         <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
           {items.filter(([url])=>url !== path).map(([url,label]) =>
             <li key={url}><Link prefetch={false} className="inline-block py-2 text-[#E8C547] underline underline-offset-4"
-              href={'/'+url} onClick={()=>trackEvent('replay_topic_click',{content_path:url,source_page:path || 'directory'})}>{label}</Link></li>)}
+              href={'/'+url} onClick={()=>trackEvent('replay_topic_click',{content_path:url,source_page:path || 'directory'})}>{label}{done.includes(url) ? ' · Done' : ''}</Link></li>)}
         </ul>
       </div>
     })}
