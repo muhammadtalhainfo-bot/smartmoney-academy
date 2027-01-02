@@ -240,6 +240,8 @@ export default async function SEOGuide({ params }) {
         )}
         {slug === 'ict-killzones' && <SessionClock />}
         {['ict-liquidity','ict-power-of-three','ict-2022-model'].includes(slug) && <SweepCheck />}
+        {['ict-risk-management','how-to-backtest-ict','ict-trading-plan'].includes(slug) &&
+          <Link className="my-4 block text-[#E8C547] underline" href="/tools#calculator">Practice sizing with and without costs →</Link>}
         <GuideExercise slug={slug} />
         {slug === 'fair-value-gap-trading' && <>
           <RangeOverlap />

@@ -488,6 +488,7 @@ export default function LessonClient({ guides = [], lesson, lessonId, moduleDiag
           <Link className="text-[#E8C547] underline" href="/learn/ict-liquidity#sweep-check"
             onClick={()=>trackEvent('lesson_tool_click',{lesson_id:2})}>Test the three closes in the sweep calculator</Link>
         </aside>}
+        {[101,102,103].includes(lessonId) && <Link className="mb-6 block text-[#E8C547] underline" href="/tools#calculator">Calculate net reward and modeled loss for a replay →</Link>}
         <ReplayPaths path={'lesson/'+lessonId}/>
         {guides.length > 0 && (
           <nav aria-label="Related guides" className="mb-10">

@@ -1,11 +1,10 @@
 export const metadata = {
-  title: 'Free ICT Trading Tools — Position Sizing, Risk Calculator & Checklists',
-  description: 'Free ICT trading tools — position size calculator, risk-to-reward calculator, pre-trade checklist, session timer and more. Built for ICT and Smart Money traders.',
-  keywords: ['ICT position size calculator', 'forex risk calculator free', 'ICT pre-trade checklist', 'trading tools free', 'risk reward calculator', 'prop firm position sizing'],
+  title: 'ICT Trading Tools: Position Size & Risk-to-Reward Calculator',
+  description: 'Calculate whole units and risk-to-reward after costs in a simulated trade. Use the free ICT checklist, session converter and chart exercises.',
   alternates: { canonical: 'https://ictflow.com/tools' },
   openGraph: {
-    title: 'Free ICT Trading Tools | ICT Flow',
-    description: 'Position size calculator, risk calculator, pre-trade checklist and more. Free for ICT traders.',
+    title: 'ICT Trading Tools: Position Size & Risk-to-Reward Calculator',
+    description: 'Calculate whole units and risk-to-reward after costs in a simulated trade. Use the free ICT checklist, session converter and chart exercises.',
     url: 'https://ictflow.com/tools',
     siteName: 'ICT Flow',
     images: [{ url: 'https://ictflow.com/og-image.png', width: 1200, height: 630, alt: 'Free ICT Trading Tools' }],
@@ -13,8 +12,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free ICT Trading Tools | ICT Flow',
-    description: 'Position size calculator, risk calculator, pre-trade checklist. Free for ICT traders.',
+    title: 'ICT Trading Tools: Position Size & Risk-to-Reward Calculator',
+    description: 'Calculate whole units and risk-to-reward after costs in a simulated trade. Use the free ICT checklist, session converter and chart exercises.',
     images: ['https://ictflow.com/og-image.png'],
     creator: '@riskfirsttrad',
   },
