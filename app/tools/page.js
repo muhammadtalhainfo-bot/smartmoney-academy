@@ -137,71 +137,56 @@ export default function ToolsPage() {
   );
 
   useEffect(() => {
-    let mounted = true;
-
-    const loadAccess = async () => {
-      setLoadError('');
-      if (mounted) setProLoading(true);
-
+    let mounted = true
+    let revision = 0
+    let timer
+    async function loadAccess() {
+      const request = ++revision
+      const current = () => mounted && request === revision
+      setLoadError('')
+      setIsPro(false)
+      setPlanSections([])
+      setProLoading(true)
       try {
-        const { data: { user }, error: authError } = await supabase.auth.getUser();
-        if (authError) throw authError;
-
-        if (!user) {
-          if (mounted) {
-            setIsPro(false);
-            setPlanSections([]);
-          }
-          return;
+        // Session presence only distinguishes guests. Verify identity before reading a profile.
+        const session = await supabase.auth.getSession()
+        if (session.error) throw session.error
+        if (!session.data.session || !current()) return
+        const { data: { user }, error } = await supabase.auth.getUser()
+        if (error) throw error
+        if (!current() || !user) return
+        const profile = await supabase.from('profiles').select('is_pro').eq('id',user.id).maybeSingle()
+        if (profile.error) throw profile.error
+        if (!current() || profile.data?.is_pro !== true) return
+        const response = await fetch('/api/pro-tools/plan', { cache:'no-store' })
+        if (!response.ok) throw new Error('Plan unavailable')
+        const data = await response.json()
+        if (!Array.isArray(data.sections)) throw new Error('Invalid plan')
+        if (current()) {
+          setPlanSections(data.sections)
+          setIsPro(true)
         }
-
-        const { data: profile, error: profileError } = await supabase
-          .from('profiles')
-          .select('is_pro')
-          .eq('id', user.id)
-          .maybeSingle();
-
-        if (profileError) throw profileError;
-
-        const pro = profile?.is_pro === true;
-        if (mounted) setIsPro(pro);
-
-        if (!pro) {
-          if (mounted) setPlanSections([]);
-          return;
-        }
-
-        const response = await fetch('/api/pro-tools/plan', { cache: 'no-store' });
-        if (!response.ok) throw new Error('Unable to load the Pro trading plan.');
-        const data = await response.json();
-
-        if (mounted) {
-          setPlanSections(Array.isArray(data.sections) ? data.sections : []);
-        }
-      } catch (error) {
-        console.error('Tools access check failed:', error);
-        if (mounted) {
-          setLoadError('Unable to verify Pro access right now. Please refresh and try again.');
-          setIsPro(false);
-          setPlanSections([]);
-        }
+      } catch {
+        if (current()) setLoadError('Unable to verify Pro access right now. Please refresh and try again.')
       } finally {
-        if (mounted) setProLoading(false);
+        if (current()) setProLoading(false)
       }
-    };
-
-    loadAccess();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
-        setTimeout(loadAccess, 0);
-      }
-    });
-
+    }
+    loadAccess()
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(event => {
+      if (!mounted || !['SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(event)) return
+      revision++
+      clearTimeout(timer)
+      setPlanSections([])
+      setIsPro(false)
+      setProLoading(true)
+      timer = setTimeout(loadAccess,0)
+    })
     return () => {
-      mounted = false;
-      subscription?.unsubscribe();
-    };
+      mounted = false
+      clearTimeout(timer)
+      subscription?.unsubscribe()
+    }
   }, [supabase]);
 
   const toggleCheck = (key) => {
@@ -282,14 +267,17 @@ export default function ToolsPage() {
               <div className="font-mono-c" style={{ fontSize: '11px', letterSpacing: '2px', color: '#E8C547', marginBottom: '10px' }}>{'// PRO TOOL'}</div>
               <h2 className="font-display" style={{ fontSize: '38px', color: 'white', marginBottom: '10px' }}>ICT TRADING PLAN TEMPLATE</h2>
               <p style={{ color: '#B9C1CC', maxWidth: '520px', margin: '0 auto 24px', lineHeight: 1.7, fontSize: '14px' }}>
-                The checklist stays free. The full professional trading-plan template is included with Pro access, together with the advanced curriculum and ad-free experience.
+                All course modules and the checklist are free. Preview three filled examples before deciding whether you want the full seven-part plan and ad-free study.
               </p>
-              <Link href="/pricing?from=tools#preview" onClick={()=>trackEvent('tools_plan_preview',{placement:'plan_tab'})} style={{ display: 'inline-block', padding: '13px 26px', borderRadius: '10px', background: 'linear-gradient(135deg,#E8C547,#F0C96A)', color: '#080808', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em' }}>
-                PREVIEW PRO — ${PRO_MONTHLY_PRICE_USD}/MONTH →
+              <Link href="/pricing?from=tools&via=plan_tab#preview" onClick={()=>trackEvent('plan_preview_click',{source_page:'tools',placement:'plan_tab'})} style={{ display: 'inline-block', padding: '13px 26px', borderRadius: '10px', background: 'linear-gradient(135deg,#E8C547,#F0C96A)', color: '#080808', textDecoration: 'none', fontFamily: 'DM Mono, monospace', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em' }}>
+                TRY A FREE PREVIEW →
               </Link>
+              <p className="mt-4 text-sm text-gray-300">Pro starts at ${PRO_MONTHLY_PRICE_USD} on the monthly plan. Opening the preview is free.</p>
             </div>
           ) : null}
 
+          {activeTool === 'plan' && proLoading && <p role="status">Checking plan access…</p>}
+          {(activeTool !== 'plan' || isPro) && <>
           {/* TOOL HEADER */}
           <div style={{ background: '#0D0D0D', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '16px', padding: '28px 32px', marginBottom: '28px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
@@ -373,8 +361,8 @@ export default function ToolsPage() {
               <p className="font-semibold text-white">{doneChecks} of {totalChecks} items checked</p>
               <p className="my-2">Pick one item and write down the evidence you used. Switching tabs here keeps your checks until you reset or reload.</p>
               <Link href="/study-plan" className="mr-5 inline-block py-2 text-[#E8C547] underline">Open free study plan</Link>
-              {!isPro && !proLoading && !loadError && <Link href="/pricing?from=tools#preview"
-                onClick={()=>trackEvent('tools_plan_preview',{placement:'checklist'})}
+              {!isPro && !proLoading && !loadError && <Link href="/pricing?from=tools&via=checklist#preview"
+                onClick={()=>trackEvent('plan_preview_click',{source_page:'tools',placement:'checklist'})}
                 className="inline-block py-2 text-[#E8C547] underline">Preview the Pro review template →</Link>}
             </aside>
           )}
@@ -400,6 +388,7 @@ export default function ToolsPage() {
               </p>
             </div>
           )}
+          </>}
         </section>
 
         <ReplayMath showPreview={!isPro && !proLoading && !loadError} />
