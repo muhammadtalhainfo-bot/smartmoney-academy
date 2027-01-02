@@ -15,6 +15,11 @@ function entryPoint() {
   return sources.includes(value) ? value : 'other'
 }
 
+function placement() {
+  const via = new URLSearchParams(window.location.search).get('via')
+  return entryPoint() === 'tools' && ['calculator','checklist','plan_tab'].includes(via) ? via : 'other'
+}
+
 const EXAMPLES = [
   {
     label: 'Market structure',
@@ -103,7 +108,7 @@ export default function PricingClient({ available }) {
       recorded = true;
       trackEvent('pricing_view', {
         page: 'pricing', plan: yearly ? 'annual' : 'monthly',
-        entry_point: entryPoint(),
+        entry_point: entryPoint(), placement: placement(),
         billing_available: available ? 1 : 0,
       });
     }
@@ -125,7 +130,7 @@ export default function PricingClient({ available }) {
     function recordPreview() {
       if (recorded || !visible || !analyticsAllowed()) return;
       recorded = true;
-      trackEvent('plan_example_view', { entry_point: entryPoint(), page: 'pricing' });
+      trackEvent('plan_example_view', { entry_point: entryPoint(), placement: placement(), page: 'pricing' });
       observer.disconnect();
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -147,7 +152,7 @@ export default function PricingClient({ available }) {
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     setAnnual(yearly);
     setCheckoutError('');
-    trackEvent('billing_period_selected', { entry_point: entryPoint(), plan });
+    trackEvent('billing_period_selected', { entry_point: entryPoint(), placement: placement(), plan });
   }
 
   async function handleCheckout() {
@@ -155,7 +160,7 @@ export default function PricingClient({ available }) {
     setCheckoutError('');
     try {
       const plan = annual ? 'annual' : 'monthly';
-      trackEvent('pro_plan_selected', { entry_point: entryPoint(), plan });
+      trackEvent('pro_plan_selected', { entry_point: entryPoint(), placement: placement(), plan });
       const priceId = annual
         ? process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE
         : process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE;
@@ -173,15 +178,15 @@ export default function PricingClient({ available }) {
       });
 
       if (res.status === 401) {
-        trackEvent('checkout_login_required', { entry_point: entryPoint(), plan });
-        router.push('/auth?redirect=' + encodeURIComponent('/pricing?plan=' + plan));
+        trackEvent('checkout_login_required', { entry_point: entryPoint(), placement: placement(), plan });
+        router.push('/auth?redirect=' + encodeURIComponent('/pricing?plan=' + plan + '&from=' + entryPoint() + '&via=' + placement() + '#pro-plan'));
         return;
       }
 
       const data = await res.json();
       if (data.code === 'billing_paused') {
         setPaused(true);
-        trackEvent('checkout_unavailable', { entry_point: entryPoint(), plan });
+        trackEvent('checkout_unavailable', { entry_point: entryPoint(), placement: placement(), plan });
       } else if (res.ok && data.url) {
         trackCheckoutStart(plan);
         window.location.href = data.url;
@@ -322,7 +327,7 @@ export default function PricingClient({ available }) {
             <div role="status" style={{padding:18,background:'#191916',borderRadius:12,marginBottom:22,lineHeight:1.6}}>
               <strong>New subscriptions are paused.</strong>
               <p style={{color:'#d2d5da',margin:'8px 0 14px'}}>You can still use the free checklist and study every module.</p>
-              <Link href="/tools" style={{color:'#E8C547',textDecoration:'underline'}}>Open the free checklist →</Link>
+              <Link href="/tools#checklist" style={{color:'#E8C547',textDecoration:'underline'}}>Open the free checklist →</Link>
               <a href="#updates" style={{display:'block',color:'white',marginTop:12,textDecoration:'underline'}}>Get ICT Flow updates</a>
             </div>
           ) : (
@@ -361,7 +366,7 @@ export default function PricingClient({ available }) {
               <button key={item.label} type="button" aria-pressed={example === index}
                 onClick={() => {
                   setExample(index);
-                  trackEvent('plan_example_selected', { entry_point: entryPoint(), example: item.label });
+                  trackEvent('plan_example_selected', { entry_point: entryPoint(), placement: placement(), example: item.label });
                 }}
                 style={{padding:'11px 15px',borderRadius:10,border:'1px solid #796936',cursor:'pointer',
                   background:example === index ? '#E8C547' : 'transparent',color:example === index ? '#111' : '#eee'}}>
@@ -381,12 +386,12 @@ export default function PricingClient({ available }) {
           </dl>
           <div style={{display:'flex',gap:22,flexWrap:'wrap'}}>
             {!paused && <a href="#pro-plan" className="rounded-lg bg-[#E8C547] px-4 py-3 font-bold text-black"
-              onClick={() => trackEvent('plan_example_review_pro', { entry_point: entryPoint(), example: sample.label, plan: annual ? 'annual' : 'monthly' })}>
+              onClick={() => trackEvent('plan_example_review_pro', { entry_point: entryPoint(), placement: placement(), example: sample.label, plan: annual ? 'annual' : 'monthly' })}>
               Review Pro · {annual ? <>${annualPrice}/year</> : <>${monthlyPrice}/month</>}
             </a>}
-            <a href="#plans" onClick={() => trackEvent('plan_example_compare', { entry_point: entryPoint(), example: sample.label })}
+            <a href="#plans" onClick={() => trackEvent('plan_example_compare', { entry_point: entryPoint(), placement: placement(), example: sample.label })}
               style={{color:'#E8C547',fontWeight:700}}>Compare Pro options · ${monthlyPrice}/month or ${annualPrice}/year →</a>
-            <Link href="/tools" style={{color:'white',textDecoration:'underline'}}>Try the free checklist</Link>
+            <Link href="/tools#checklist" style={{color:'white',textDecoration:'underline'}}>Try the free checklist</Link>
           </div>
         </div>
       </section>

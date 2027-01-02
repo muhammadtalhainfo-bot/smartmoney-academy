@@ -56,7 +56,7 @@ export default function ReplayMath({showPreview}) {
       <div className="flex flex-wrap gap-5 underline underline-offset-4">
         <Link href="/lesson/102#replay">Practice combined exposure</Link>
         <Link href="/learn/ict-risk-management">Review risk assumptions</Link>
-        {showPreview && <Link className="text-[#E8C547]" href="/pricing?from=tools#preview"
+        {showPreview && <Link className="text-[#E8C547]" href="/pricing?from=tools&via=calculator#preview"
           onClick={()=>trackEvent('plan_preview_click',{source_page:'tools',placement:'calculator'})}>See a worked Pro review plan</Link>}
       </div>
     </div>
