@@ -145,7 +145,8 @@ export default function HomeStudy({ modules }) {
             <p className={gold + ' font-mono text-xs uppercase tracking-widest'}>Practice routine</p>
             <h2 className="font-display my-3 text-4xl">Plan your next replay</h2>
             <p className="text-sm leading-relaxed text-gray-300">Before revealing the next candle, mark a level and write down what would change your mind. Use the free checklist to review your decision.</p>
-            <Link className="mt-4 inline-block text-sm text-white underline underline-offset-4" href="/tools">Open free checklist →</Link>
+            <Link className="mt-4 inline-block text-sm text-white underline underline-offset-4" href="/tools#checklist">Open free checklist →</Link>
+            <Link className="mt-3 block text-sm text-[#E8C547] underline" href="/tools#calculator">Compare position sizes after costs →</Link>
           </div>
           <div className="rounded-xl border border-[#403a28] bg-[#0b0b0a] p-5">
             <h3 className="text-lg font-semibold">Pro · Seven-part trading plan</h3>

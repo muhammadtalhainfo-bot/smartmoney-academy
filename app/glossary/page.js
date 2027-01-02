@@ -106,10 +106,11 @@ const CAT_STYLE = {
 };
 
 const examples = {
-  BSL: '/learn/ict-liquidity', SSL: '/learn/ict-liquidity', FVG: '/learn/fair-value-gap-trading#exercise',
+  BPR: '/blog/ict-balanced-price-range-bpr#bpr', 'Balanced Price Range': '/blog/ict-balanced-price-range-bpr#bpr',
+  BSL: '/learn/ict-liquidity#sweep-check', SSL: '/learn/ict-liquidity#sweep-check', FVG: '/learn/fair-value-gap-trading#exercise',
   OB: '/learn/ict-order-block', BB: '/learn/ict-breaker-block', MB: '/learn/ict-mitigation-block',
   SMT: '/learn/ict-smt-divergence#exercise', AMD: '/learn/ict-power-of-three', PO3: '/blog/power-of-three-amd-model',
-  OTE: '/learn/ict-ote#exercise', EQ: '/learn/ict-premium-discount#exercise', Killzone: '/blog/ict-killzones-guide',
+  OTE: '/learn/ict-ote#exercise', EQ: '/learn/ict-premium-discount#exercise', Killzone: '/learn/ict-killzones#session-clock',
   BOS: '/learn/ict-market-structure', ChoCH: '/learn/ict-market-structure', MSS: '/learn/ict-market-structure',
   Displacement: '/learn/ict-displacement', IFVG: '/blog/ict-implied-fair-value-gap-ifvg',
   'Judas Swing': '/blog/ict-judas-swing-complete', 'Turtle Soup': '/blog/ict-turtle-soup-pattern-guide',

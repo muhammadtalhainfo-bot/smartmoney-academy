@@ -1,4 +1,5 @@
 'use client';
+import ReplayMath from './ReplayMath';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
@@ -232,11 +233,16 @@ export default function ToolsPage() {
             <span style={{ color: '#D4A843' }}>TOOLS</span>
           </h1>
           <p style={{ color: '#B9C1CC', fontSize: '15px', maxWidth: '480px', margin: '0 auto', lineHeight: 1.6 }}>
-            Professional trading tools for disciplined ICT study. The core checklist is free; the full trading-plan template is a Pro tool.
+            Use the free checklist and calculator to review a simulated trade. Pro adds a seven-part trading plan.
           </p>
         </section>
 
-        {/* TOOL TABS */}
+        <nav aria-label="Jump to a tool" className="flex flex-wrap justify-center gap-6 px-6 text-[#E8C547] underline">
+          <a href="#checklist" onClick={()=>setActiveTool('checklist')}>Free checklist</a>
+          <a href="#calculator">Position size and risk-to-reward calculator</a>
+          <Link href="/learn/ict-killzones#session-clock">Session converter</Link>
+        </nav>
+        <div id="checklist" className="scroll-mt-24" />
         <section style={{ maxWidth: '1000px', margin: '0 auto', padding: '40px 24px' }}>
           <div style={{ display: 'flex', gap: '12px', marginBottom: '40px', flexWrap: 'wrap' }}>
             {[...TOOLS, PRO_TOOL].map(t => (
@@ -396,7 +402,7 @@ export default function ToolsPage() {
           )}
         </section>
 
-        {/* BOTTOM CTA */}
+        <ReplayMath showPreview={!isPro && !proLoading && !loadError} />
         <section style={{ textAlign: 'center', padding: '60px 24px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
           <div className="font-mono-c" style={{ fontSize: '11px', letterSpacing: '3px', color: 'rgba(212,168,67,0.7)', marginBottom: '16px', textTransform: 'uppercase' }}>{'// Apply These Rules'}</div>
           <h2 className="font-display" style={{ fontSize: '48px', color: 'white', marginBottom: '16px' }}>
